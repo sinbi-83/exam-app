@@ -7,7 +7,7 @@ import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import A4SheetPrint, { type PrintBlock } from '@/components/A4SheetPrint'
 import { copyrightNotice } from '@/config/copyright'
-import { SECTION_LABELS, findLevelTestById, isItemCorrect, orderedItems, strengthsAndWeaknesses } from '@/lib/levelTest'
+import { SECTION_LABELS, findLevelTestById, isItemCorrect, levelTestItemPoints, orderedItems, strengthsAndWeaknesses } from '@/lib/levelTest'
 import type { LevelTest, LevelTestResultRow } from '@/types/levelTest'
 
 interface Brand {
@@ -116,10 +116,11 @@ function buildBlocks(row: LevelTestResultRow, test: LevelTest, brand: Brand): Pr
         <div className="grid grid-cols-10 gap-1 text-center text-[12px]">
           {items.map((it, i) => {
             const ok = isItemCorrect(it, row.answers, row.overrides)
+            const earned = levelTestItemPoints(it, row.answers, row.overrides)
             return (
               <div key={it.id} className="rounded border border-gray-300 py-1">
                 <p className="text-[10px] text-gray-400">{i + 1}</p>
-                <p className={`font-bold ${ok ? 'text-blue-600' : 'text-red-500'}`}>{ok ? 'O' : 'X'}</p>
+                <p className={`font-bold ${ok ? 'text-blue-600' : 'text-red-500'}`}>{ok ? 'O' : earned > 0 ? `${earned}/${it.points}` : 'X'}</p>
               </div>
             )
           })}

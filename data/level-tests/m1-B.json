@@ -3,7 +3,7 @@
   "grade": "중1",
   "form": "B",
   "title": "중1 레벨테스트 B형",
-  "description": "중급~고급: 감정·관계·구동사, 동명사·to부정사 목적어·감각동사+형용사·수여동사·If·that절, 할아버지 이야기·결석 이메일 읽기, 배열·영작",
+  "description": "중급~고급: 감정·관계·구동사, 동명사·to부정사·감각동사·수여동사·조건절·that절, 지문 근거 통합, 문장 전환·조건 영작",
   "timeMinutes": 40,
   "passages": [
     {
@@ -17,6 +17,7 @@
       "text": "Dear Ms. Park,\nI'm Jiwoo Lee in Class 1-3. I'm sorry, but I can't come to school tomorrow.\nI have to go to the hospital because I hurt my leg during P.E. class.\nCould you tell me about the homework?\nI will finish it by Friday.\nThank you.\nJiwoo"
     }
   ],
+  "revision": "2026-12-03",
   "items": [
     { "id": "v1", "section": "vocab", "difficulty": 1, "type": "mc", "prompt": "단어의 뜻을 고르세요.", "stimulus": "practice", "choices": ["연습하다", "약속하다", "준비하다", "발표하다"], "answer": 0, "points": 4, "explanation": "practice = 연습하다 (약속하다 promise, 준비하다 prepare, 발표하다 present)" },
     { "id": "v2", "section": "vocab", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 단어를 고르세요.", "stimulus": "I ____ my leg, so I can't run.", "choices": ["fixed", "grew", "hurt", "washed"], "answer": 2, "points": 4, "explanation": "달릴 수 없다 → 다리를 다쳤다(hurt). hurt는 과거형도 hurt이다." },
@@ -38,13 +39,13 @@
     { "id": "r1", "section": "reading", "difficulty": 1, "type": "mc", "passageId": "p1", "prompt": "할아버지가 배우고 있는 것은 무엇인가요?", "choices": ["컴퓨터 타자", "스마트폰 사용하기", "요리하기", "영어 회화"], "answer": 1, "points": 4, "explanation": "'he is learning to use a smartphone.' → 스마트폰 사용법" },
     { "id": "r2", "section": "reading", "difficulty": 2, "type": "mc", "passageId": "p1", "prompt": "처음에 할아버지가 어려워한 점은 무엇인가요?", "choices": ["버튼을 자주 잘못 눌렀다.", "글씨가 잘 안 보였다.", "휴대폰이 없었다.", "배울 시간이 없었다."], "answer": 0, "points": 4, "explanation": "'At first, it was hard for him. He often pressed the wrong buttons.'" },
     { "id": "r3", "section": "reading", "difficulty": 2, "type": "mc", "passageId": "p1", "prompt": "글에서 알 수 있는 할아버지의 성격으로 알맞은 것은 무엇인가요?", "choices": ["게으른", "겁이 많은", "무뚝뚝한", "포기하지 않는"], "answer": 3, "points": 4, "explanation": "'But he never gave up.' → 어려워도 포기하지 않았다. 지금은 매일 아침 사진을 보낸다." },
-    { "id": "r4", "section": "reading", "difficulty": 3, "type": "mc", "passageId": "p1", "prompt": "마지막 문장에 나타난 글쓴이의 심정으로 알맞은 것은 무엇인가요?", "choices": ["angry", "bored", "proud", "scared"], "answer": 2, "points": 4, "explanation": "'it made me feel proud.' → 뿌듯한(proud)" },
+    { "id": "r4", "section": "reading", "difficulty": 3, "type": "mc", "passageId": "p1", "prompt": "글쓴이가 이 경험을 통해 느꼈을 생각으로 가장 알맞은 것은 무엇인가요?", "choices": ["나이가 들면 새로운 기술은 배울 수 없다.", "스마트폰 사용법은 사진을 보내는 것만 배우면 충분하다.", "가르치는 일이 어려워도 상대가 발전하는 모습을 보면 보람을 느낄 수 있다.", "처음에 어려워하면 다른 방법을 시도하지 말고 배움을 그만두어야 한다."], "answer": 2, "points": 4, "explanation": "가르치기가 쉽지 않았다는 마지막 문장과 할아버지가 사진을 보내게 된 변화, 글쓴이의 뿌듯함을 함께 연결하면 ③이 맞습니다. ①·④는 포기하지 않고 배운 내용과 반대이고, ②는 문자의 전송도 배웠다는 내용과 맞지 않습니다." },
     { "id": "r5", "section": "reading", "difficulty": 2, "type": "mc", "passageId": "p2", "prompt": "지우가 이메일을 쓴 목적으로 알맞은 것은 무엇인가요?", "choices": ["숙제를 제출하려고", "결석을 알리고 숙제를 물어보려고", "병원을 추천하려고", "체육 수업 시간을 바꾸려고"], "answer": 1, "points": 4, "explanation": "'I can't come to school tomorrow.' + 'Could you tell me about the homework?'" },
     { "id": "r6", "section": "reading", "difficulty": 3, "type": "mc", "passageId": "p2", "prompt": "이메일의 내용과 일치하지 않는 것을 고르세요.", "choices": ["지우는 1학년 3반이다.", "지우는 체육 시간에 다리를 다쳤다.", "지우는 내일 병원에 가야 한다.", "지우는 숙제를 목요일까지 끝내겠다고 했다."], "answer": 3, "points": 4, "explanation": "'I will finish it by Friday.' → 금요일까지" },
 
-    { "id": "w1", "section": "writing", "difficulty": 1, "type": "write", "prompt": "우리말 뜻에 맞는 영어 단어를 쓰세요.", "stimulus": "연습하다", "hint": "p _ _ _ _ _ _ e", "answer": "practice", "points": 4, "explanation": "연습하다 = practice" },
-    { "id": "w2", "section": "writing", "difficulty": 2, "type": "write", "prompt": "괄호 안의 단어를 알맞은 형태로 바꿔 빈칸에 쓰세요.", "stimulus": "My brother enjoys ______ soccer. (play)", "answer": "playing", "accept": ["My brother enjoys playing soccer"], "points": 4, "explanation": "enjoy + 동명사 → playing" },
-    { "id": "w3", "section": "writing", "difficulty": 3, "type": "write", "prompt": "주어진 말을 바르게 배열하여 문장을 쓰세요.  (나는 그에게 편지 한 통을 보냈다.)", "stimulus": "( sent / a letter / him / I )", "answer": "I sent him a letter.", "points": 4, "explanation": "주어 + 동사 + 사람 + 물건 → I sent him a letter." },
-    { "id": "w4", "section": "writing", "difficulty": 3, "type": "write", "prompt": "우리말에 맞게 영어 문장을 쓰세요.  <조건> want와 to를 사용할 것", "stimulus": "나는 과학자가 되고 싶다.", "answer": "I want to be a scientist.", "accept": ["I want to become a scientist"], "points": 4, "explanation": "want + to부정사 → I want to be a scientist." }
+    { "id": "w1", "section": "writing", "difficulty": 1, "type": "write", "prompt": "우리말 뜻에 맞는 영어 단어를 쓰세요.", "stimulus": "가장 좋아하는 (f로 시작)", "hint": "미국식·영국식 철자를 모두 인정합니다.", "answer": "favorite", "points": 4, "explanation": "가장 좋아하는은 미국식 favorite, 영국식 favourite입니다. 두 철자 모두 정답입니다.", "accept": ["favourite"], "rubric": ["4점: favorite 또는 favourite를 정확히 씀", "2점: 한 글자 누락·추가·교체만 있어 목표 단어가 분명함", "0점: 두 글자 이상 오류, 다른 단어 또는 무응답"] },
+    { "id": "w2", "section": "writing", "difficulty": 2, "type": "write", "prompt": "원문의 뜻이 같도록 영어 한 문장으로 바꾸세요. <조건> My brother로 시작하고 enjoy를 알맞은 형태로 사용할 것. 총 7단어로 쓸 것.", "stimulus": "My brother likes playing soccer very much.", "answer": "My brother enjoys playing soccer very much.", "accept": [], "points": 4, "explanation": "My brother는 3인칭 단수이므로 enjoys를 씁니다. enjoy 뒤에 playing을 연결하고 very much의 의미도 유지합니다. My / brother / enjoys / playing / soccer / very / much의 7단어입니다.", "writingWords": 7, "rubric": ["1점: 주어 My brother를 유지함", "1점: enjoy를 3인칭 단수 enjoys로 씀", "1점: enjoys 뒤에 playing soccer를 올바르게 연결함", "1점: 매우 좋아한다는 의미와 시작·7단어 조건을 충족함"] },
+    { "id": "w3", "section": "writing", "difficulty": 3, "type": "write", "prompt": "우리말에 맞게 영어 한 문장을 쓰세요. <조건> I로 시작하고 send를 과거형으로 바꿀 것. him과 a letter를 각각 한 번 사용하여 총 5단어로 쓸 것.", "stimulus": "나는 그에게 편지 한 통을 보냈다.", "answer": "I sent him a letter.", "points": 4, "explanation": "send의 과거형은 sent입니다. 주어+동사+받는 사람+물건 순서로 I / sent / him / a / letter의 5단어를 씁니다. I sent a letter to him.은 뜻은 맞지만 이 문제의 5단어 조건과 다르므로 조건 항목에서만 감점합니다.", "writingWords": 5, "rubric": ["1점: 보낸 주체 I를 바르게 표현함", "1점: send의 과거형 sent를 씀", "1점: 받는 사람 him과 물건 a letter를 알맞게 연결함", "1점: 뜻과 시작·5단어 조건을 충족함"] },
+    { "id": "w4", "section": "writing", "difficulty": 3, "type": "write", "prompt": "우리말에 맞게 영어 한 문장을 쓰세요. <조건> I로 시작하고 want와 to를 각각 한 번 사용할 것. 총 6단어로 쓸 것.", "stimulus": "나는 과학자가 되고 싶다.", "answer": "I want to be a scientist.", "accept": ["I want to become a scientist"], "points": 4, "explanation": "I want to be a scientist. 또는 I want to become a scientist. 모두 6단어이며 조건과 의미를 충족합니다.", "writingWords": 6, "rubric": ["1점: 주어 I와 현재의 희망을 표현함", "1점: want 뒤에 to부정사를 바르게 연결함", "1점: be/become a scientist로 직업을 바르게 표현함", "1점: 과학자가 되고 싶다는 뜻과 I 시작·6단어 조건을 충족함"] }
   ]
 }

@@ -6,7 +6,8 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
-import { CHOICE_MARKS, SECTION_LABELS, findLevelTestById, isItemCorrect, orderedItems, slugOfGrade, strengthsAndWeaknesses } from '@/lib/levelTest'
+import { CHOICE_MARKS, SECTION_LABELS, findLevelTestById, isItemCorrect, levelTestItemPoints, orderedItems, slugOfGrade, strengthsAndWeaknesses } from '@/lib/levelTest'
+import { PartialCredit } from '@/components/levelTest/PartialCredit'
 import { FormBadge, GradeBadge, givenText } from '@/components/levelTest/LevelTestParts'
 import type { LevelTestOverrides, LevelTestResultRow } from '@/types/levelTest'
 
@@ -55,7 +56,7 @@ export default function LevelTestResultPage() {
     }
   }
 
-  function setOverride(itemId: string, v: boolean | null) {
+  function setOverride(itemId: string, v: boolean | number | null) {
     const next = { ...(row!.overrides ?? {}) }
     if (v === null) delete next[itemId]
     else next[itemId] = v
@@ -160,6 +161,7 @@ export default function LevelTestResultPage() {
           <tbody>
             {items.map((it, i) => {
               const ok = isItemCorrect(it, row.answers, row.overrides)
+              const earned = levelTestItemPoints(it, row.answers, row.overrides)
               return (
                 <tr key={it.id} className="border-t border-gray-100">
                   <td className="px-3 py-2 font-semibold text-gray-700">{i + 1}</td>
@@ -167,7 +169,7 @@ export default function LevelTestResultPage() {
                   <td className="px-3 py-2 text-gray-800">{givenText(it, row.answers[it.id])}</td>
                   <td className="px-3 py-2 text-gray-500">{it.type === 'mc' ? `${CHOICE_MARKS[it.answer as number]} ${it.choices?.[it.answer as number]}` : String(it.answer)}</td>
                   <td className="px-3 py-2 text-center">
-                    <span className={`font-bold ${ok ? 'text-green-600' : 'text-red-500'}`}>{ok ? 'O' : 'X'}</span>
+                    <span className={`font-bold ${ok ? 'text-green-600' : 'text-red-500'}`}>{ok ? 'O' : earned > 0 ? `${earned}/${it.points}점` : 'X'}</span>
                     {it.type === 'write' && (
                       <span className="ml-2 inline-flex overflow-hidden rounded border border-gray-300 align-middle text-[11px]">
                         {([['자동', null], ['맞음', true], ['틀림', false]] as const).map(([label, v]) => {
@@ -180,6 +182,7 @@ export default function LevelTestResultPage() {
                         })}
                       </span>
                     )}
+                    <PartialCredit item={it} number={i+1} override={row.overrides?.[it.id]} disabled={busy} onChange={v => setOverride(it.id, v)} />
                   </td>
                 </tr>
               )

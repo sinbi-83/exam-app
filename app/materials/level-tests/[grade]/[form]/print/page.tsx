@@ -9,7 +9,7 @@ import { useParams, useRouter, useSearchParams } from 'next/navigation'
 import A4SheetPrint, { type PrintBlock } from '@/components/A4SheetPrint'
 import { copyrightNotice } from '@/config/copyright'
 import { LEVEL_TEST_BANDS } from '@/config/levelTestBands'
-import { CHOICE_MARKS, SECTION_ORDER, bandAdvice, findLevelTest, gradeBySlug, orderedItems } from '@/lib/levelTest'
+import { CHOICE_MARKS, SECTION_ORDER, bandAdvice, findLevelTest, gradeBySlug, orderedItems, M1_RECOMMENDATION_NOTE } from '@/lib/levelTest'
 import { ItemHead, PassageBox, PrintChoices, sectionTitle } from '@/components/levelTest/LevelTestParts'
 import type { LevelTest, LevelTestItem } from '@/types/levelTest'
 
@@ -27,6 +27,7 @@ function Header({ test, mode }: { test: LevelTest; mode: Mode }) {
           </p>
           <p className="text-[11px] text-gray-500">
             {test.items.length}문항 · 100점 · {test.timeMinutes}분
+            {test.revision && ` · ${test.revision} 개정`}
           </p>
         </div>
         {mode !== 'key' && (
@@ -60,7 +61,7 @@ function buildBlocks(test: LevelTest, mode: Mode): PrintBlock[] {
     if (list.length === 0) continue
     const first = numOf.get(list[0].id)!
     const last = numOf.get(list[list.length - 1].id)!
-    blocks.push({ key: `s-${section}`, gapMm: 2.5, keepWithNext: true, node: <SectionHead>{sectionTitle(section)} ({first}~{last}번)</SectionHead> })
+    blocks.push({ key: `s-${section}`, gapMm: 2.5, keepWithNext: true, breakBefore: test.grade === '중1' && mode === 'test' && section === 'writing', node: <SectionHead>{sectionTitle(section)} ({first}~{last}번)</SectionHead> })
 
     if (mode === 'test') {
       const shown = new Set<string>()
@@ -91,7 +92,7 @@ function buildBlocks(test: LevelTest, mode: Mode): PrintBlock[] {
               {it.type === 'mc' ? (
                 <PrintChoices choices={it.choices ?? []} />
               ) : (
-                <div className="mt-2 h-8 border-b border-gray-400" />
+                <div><div className="mt-2 h-8 border-b border-gray-400" />{it.writingWords && <div className="mt-2 h-8 border-b border-gray-400" />}</div>
               )}
             </div>
           ),
@@ -130,7 +131,7 @@ function buildBlocks(test: LevelTest, mode: Mode): PrintBlock[] {
             <div className="answer-block flex gap-2 text-[12px] leading-5">
               <span className="w-6 shrink-0 font-semibold">{numOf.get(it.id)}.</span>
               <span className="w-40 shrink-0 font-semibold text-red-600">{answerText(it)}</span>
-              <span className="text-gray-700">{it.explanation}</span>
+              <div className="text-gray-700"><p>{it.explanation}</p>{it.rubric && <p className="mt-1">부분점수: {it.rubric.join(' / ')}. 같은 오류는 중복 감점하지 않습니다.</p>}</div>
             </div>
           ),
         })
@@ -145,9 +146,10 @@ function buildBlocks(test: LevelTest, mode: Mode): PrintBlock[] {
       node: (
         <div className="mt-2 rounded border border-gray-300 p-3 text-[12px]">
           <p className="mb-1 font-semibold text-gray-800">추천 반 기준 ({test.form}형)</p>
+          {test.grade === '중1' && <p className="mb-2 text-gray-700">{M1_RECOMMENDATION_NOTE}</p>}
           {LEVEL_TEST_BANDS[test.form].map((b, i, arr) => (
             <p key={b.min} className="text-gray-700">
-              {b.min}~{i === 0 ? 100 : arr[i - 1].min - 1}점 → <b>{b.band}</b>{bandAdvice(b, test.grade) && ` · ${bandAdvice(b, test.grade)}`}
+              {b.min}~{i === 0 ? 100 : arr[i - 1].min - 1}점 → <b>{b.band}{test.grade === '중1' && b.min >= (test.form === 'A' ? 65 : 60) ? ' 후보' : ''}</b>{test.grade === '중1' && b.min >= (test.form === 'A' ? 65 : 60) ? ' · 독해·영작 조건과 선생님 확인 필요' : bandAdvice(b, test.grade) && ` · ${bandAdvice(b, test.grade)}`}
             </p>
           ))}
         </div>

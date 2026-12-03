@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabaseServer'
-import { findLevelTestById, recommendLevel, scoreLevelTest } from '@/lib/levelTest'
+import { findLevelTestById, recommendLevel, scoreLevelTest, validLevelTestOverrides } from '@/lib/levelTest'
 import { isColumnMissing } from '@/lib/reportStatus'
 import type { LevelTestAnswers, LevelTestOverrides } from '@/types/levelTest'
 
@@ -48,13 +48,14 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
   if (!test) return NextResponse.json({ error: '시험지를 찾을 수 없습니다.' }, { status: 400 })
 
   const answers = (body.answers ?? row.answers) as LevelTestAnswers
-  const overrides = (body.overrides ?? row.overrides) as LevelTestOverrides
+  const overrides = (body.overrides ?? row.overrides ?? {}) as LevelTestOverrides
+  if (!validLevelTestOverrides(test, overrides)) return NextResponse.json({ error: '수동 점수는 쓰기 문항의 배점 범위 안에서 선택해주세요.' }, { status: 400 })
   const score = scoreLevelTest(test, answers, overrides)
   const patch: Record<string, unknown> = {
     answers,
     overrides,
     score,
-    recommendation: recommendLevel(test.form, score.percent, test.grade),
+    recommendation: recommendLevel(test.form, score.percent, test.grade, score),
     updated_at: new Date().toISOString(),
   }
   if (typeof body.student_name === 'string' && body.student_name.trim()) patch.student_name = body.student_name.trim()

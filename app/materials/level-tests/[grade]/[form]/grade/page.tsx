@@ -6,7 +6,8 @@
 import { useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
-import { CHOICE_MARKS, SECTION_LABELS, SECTION_ORDER, findLevelTest, gradeBySlug, isItemCorrect, orderedItems, recommendLevel, scoreLevelTest } from '@/lib/levelTest'
+import { CHOICE_MARKS, SECTION_LABELS, SECTION_ORDER, findLevelTest, gradeBySlug, isItemCorrect, levelTestItemPoints, orderedItems, recommendLevel, scoreLevelTest, M1_RECOMMENDATION_NOTE } from '@/lib/levelTest'
+import { PartialCredit } from '@/components/levelTest/PartialCredit'
 import { FormBadge, StudentPicker } from '@/components/levelTest/LevelTestParts'
 import type { LevelTestAnswers, LevelTestOverrides } from '@/types/levelTest'
 
@@ -29,7 +30,7 @@ export default function LevelTestPaperGradePage() {
 
   const score = useMemo(() => (test ? scoreLevelTest(test, answers, overrides) : null), [test, answers, overrides])
   if (!test || !info || !score) return <p className="py-20 text-center text-sm text-gray-400">시험지를 찾을 수 없습니다.</p>
-  const rec = recommendLevel(test.form, score.percent, test.grade)
+  const rec = recommendLevel(test.form, score.percent, test.grade, score)
   const hasAnswers = Object.values(answers).some(v => v !== '') || Object.keys(overrides).length > 0
 
   function clearItem(id: string) {
@@ -57,7 +58,7 @@ export default function LevelTestPaperGradePage() {
     setNotice('답안과 수동 채점을 초기화했습니다. 학생 정보·응시일·메모는 유지했습니다.')
   }
 
-  function setOverride(id: string, v: boolean | null) {
+  function setOverride(id: string, v: boolean | number | null) {
     setOverrides((o) => {
       const next = { ...o }
       if (v === null) delete next[id]
@@ -96,6 +97,7 @@ export default function LevelTestPaperGradePage() {
         ✏️ 종이 답 입력·채점 <FormBadge form={test.form} />
       </h1>
       <p className="mb-4 text-sm text-gray-500">{test.title} — 학생 답안지를 보며 고른 번호를 누르고, 쓰기 답은 그대로 옮겨 적으세요.</p>
+      {test.grade === '중1' && <p className="mb-4 rounded border border-amber-200 bg-amber-50 p-3 text-xs leading-6 text-amber-900">쓰기 문항은 0~4점으로 부분 채점할 수 있습니다. 자동 비교에서 오답이어도 타당한 다른 답은 맞음 또는 부분점수로 조정해주세요. {M1_RECOMMENDATION_NOTE}</p>}
 
       <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-gray-200 bg-white p-4">
         <StudentPicker name={name} studentId={studentId} onChange={(v) => { setName(v.name); setStudentId(v.studentId) }} />
@@ -122,6 +124,7 @@ export default function LevelTestPaperGradePage() {
                 {list.map((it) => {
                   num++
                   const ok = isItemCorrect(it, answers, overrides)
+                  const earned = levelTestItemPoints(it, answers, overrides)
                   const answered = answers[it.id] !== undefined && answers[it.id] !== ''
                   return (
                     <div key={it.id} role="group" aria-label={`${num}번 답안`} className="flex flex-wrap items-center gap-2 border-b border-gray-100 pb-2 text-sm">
@@ -160,11 +163,12 @@ export default function LevelTestPaperGradePage() {
                             })}
                           </div>
                           <span className="text-xs text-gray-400">모범답: {String(it.answer)}</span>
+                          <PartialCredit item={it} number={num} override={overrides[it.id]} disabled={saving} onChange={v => setOverride(it.id, v)} />
                         </>
                       )}
                       {(answered || it.id in overrides) && <button type="button" disabled={saving} onClick={() => clearItem(it.id)} className="rounded border border-gray-300 px-2 py-1 text-xs text-gray-600 disabled:opacity-40" aria-label={`${num}번 답안 지우기`}>답 지우기</button>}
                       <span className={`ml-auto text-sm font-semibold ${!answered && !(it.id in overrides) ? 'text-gray-300' : ok ? 'text-green-600' : 'text-red-500'}`}>
-                        {!answered && !(it.id in overrides) ? '—' : ok ? 'O' : 'X'}
+                        {!answered && !(it.id in overrides) ? '—' : ok ? 'O' : earned > 0 ? `${earned}/${it.points}점` : 'X'}
                       </span>
                     </div>
                   )
@@ -189,6 +193,7 @@ export default function LevelTestPaperGradePage() {
           {score.sections.map((s) => `${SECTION_LABELS[s.section]} ${s.score}/${s.max}`).join(' · ')}
         </span>
         <span className="rounded bg-blue-50 px-2 py-1 text-sm font-semibold text-blue-700">추천: {rec.band}</span>
+        {test.grade === '중1' && <p className="w-full text-xs text-gray-600">{rec.summary} {rec.advice}</p>}
         <button onClick={save} disabled={saving} className="ml-auto rounded bg-blue-600 px-5 py-2 text-sm font-medium text-white hover:bg-blue-700 disabled:opacity-50">
           {saving ? '저장 중…' : '결과 저장'}
         </button>

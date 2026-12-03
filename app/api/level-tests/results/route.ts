@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabaseServer'
-import { findLevelTestById, recommendLevel, scoreLevelTest } from '@/lib/levelTest'
+import { findLevelTestById, recommendLevel, scoreLevelTest, validLevelTestOverrides } from '@/lib/levelTest'
 import { isColumnMissing } from '@/lib/reportStatus'
 import type { LevelTestAnswers, LevelTestOverrides } from '@/types/levelTest'
 
@@ -56,6 +56,7 @@ export async function POST(request: NextRequest) {
 
   const answers = (body.answers ?? {}) as LevelTestAnswers
   const overrides = (body.overrides ?? {}) as LevelTestOverrides
+  if (!validLevelTestOverrides(test, overrides)) return NextResponse.json({ error: '수동 점수는 쓰기 문항의 배점 범위 안에서 선택해주세요.' }, { status: 400 })
   const score = scoreLevelTest(test, answers, overrides)
   const mode = body.mode === 'online' ? 'online' : 'paper'
   const row = {
@@ -69,7 +70,7 @@ export async function POST(request: NextRequest) {
     answers,
     overrides,
     score,
-    recommendation: recommendLevel(test.form, score.percent, test.grade),
+    recommendation: recommendLevel(test.form, score.percent, test.grade, score),
     memo: body.memo ? String(body.memo) : null,
     taken_at: body.taken_at || new Date().toISOString(),
   }

@@ -101,23 +101,40 @@ export function normalizeWritten(s: string): string {
 }
 
 export function isItemCorrect(item: LevelTestItem, answers: LevelTestAnswers, overrides: LevelTestOverrides = {}): boolean {
-  if (item.id in overrides) return !!overrides[item.id]
+  return levelTestItemPoints(item, answers, overrides) === item.points
+}
+
+export function levelTestItemPoints(item: LevelTestItem, answers: LevelTestAnswers, overrides: LevelTestOverrides = {}): number {
+  const override = overrides[item.id]
+  if (typeof override === 'boolean') return override ? item.points : 0
+  if (typeof override === 'number' && item.type === 'write' && item.rubric && Number.isInteger(override) && override >= 0 && override <= item.points) return override
   const given = answers[item.id]
-  if (given === undefined || given === '') return false
-  if (item.type === 'mc') return Number(given) === item.answer
+  if (given === undefined || given === '') return 0
+  if (item.type === 'mc') return Number(given) === item.answer ? item.points : 0
   const g = normalizeWritten(String(given))
-  return [String(item.answer), ...(item.accept ?? [])].some((a) => normalizeWritten(a) === g)
+  return [String(item.answer), ...(item.accept ?? [])].some((a) => normalizeWritten(a) === g) ? item.points : 0
+}
+
+export function validLevelTestOverrides(test: LevelTest, value: unknown): value is LevelTestOverrides {
+  if (!value || typeof value !== 'object' || Array.isArray(value)) return false
+  return Object.entries(value).every(([id, v]) => {
+    const item = test.items.find(q => q.id === id)
+    return !!item && (typeof v === 'boolean' || (item.type === 'write' && !!item.rubric && typeof v === 'number' && Number.isInteger(v) && v >= 0 && v <= item.points))
+  })
 }
 
 export function scoreLevelTest(test: LevelTest, answers: LevelTestAnswers, overrides: LevelTestOverrides = {}): LevelTestScore {
   const correctIds: string[] = []
+  const itemScores: Record<string, number> = {}
   const sections = SECTION_ORDER.map((section) => {
     const items = test.items.filter((i) => i.section === section)
     let score = 0
     let correct = 0
     for (const it of items) {
-      if (isItemCorrect(it, answers, overrides)) {
-        score += it.points
+      const earned = levelTestItemPoints(it, answers, overrides)
+      itemScores[it.id] = earned
+      score += earned
+      if (earned === it.points) {
         correct++
         correctIds.push(it.id)
       }
@@ -126,7 +143,7 @@ export function scoreLevelTest(test: LevelTest, answers: LevelTestAnswers, overr
   }).filter((s) => s.count > 0)
   const total = sections.reduce((a, s) => a + s.score, 0)
   const max = sections.reduce((a, s) => a + s.max, 0)
-  return { total, max, percent: max ? Math.round((total / max) * 100) : 0, sections, correctIds }
+  return { total, max, percent: max ? Math.round((total / max) * 100) : 0, sections, correctIds, itemScores }
 }
 
 // 기초반 안내(알파벳·기초 단어부터)는 초등용 — 중·고등은 안내 문구를 비운다 (2026-10-26 향미님)
@@ -134,8 +151,24 @@ export function bandAdvice(band: LevelTestBand, grade: string): string {
   return band.band === '기초반' && !grade.startsWith('초') ? '' : band.advice
 }
 
-export function recommendLevel(form: LevelTestForm, percent: number, grade: string): LevelTestRecommendation {
+export const M1_RECOMMENDATION_NOTE = '중1 추천은 검수용 기준입니다. A형 일반·B형 상위 후보는 독해 12/24점·쓰기 4/16점·문장 영작 합계 2점 이상, B형 선행 후보는 독해 16/24점·쓰기 8/16점·두 영작 각각 2점 이상을 함께 확인합니다. 최종 반은 선생님이 결정합니다.'
+
+export function recommendLevel(form: LevelTestForm, percent: number, grade: string, score?: LevelTestScore): LevelTestRecommendation {
   const band = LEVEL_TEST_BANDS[form].find((b) => percent >= b.min) ?? LEVEL_TEST_BANDS[form][LEVEL_TEST_BANDS[form].length - 1]
+  if (grade === '중1' && ((form === 'A' && percent >= 65) || (form === 'B' && percent >= 60))) {
+    const reading = score?.sections.find(s => s.section === 'reading')?.score ?? 0
+    const writing = score?.sections.find(s => s.section === 'writing')?.score ?? 0
+    const compositionIds = form === 'A' ? ['w2', 'w4'] : ['w3', 'w4']
+    const composition = compositionIds.map(id => score?.itemScores?.[id] ?? 0)
+    const basicEvidence = reading >= 12 && writing >= 4 && composition.reduce((a,b) => a+b,0) >= 2
+    const prestudyEvidence = reading >= 16 && writing >= 8 && composition.every(p => p >= 2)
+    if (!basicEvidence || (form === 'B' && percent >= 80 && !prestudyEvidence)) return {
+      band: '추가 확인 필요',
+      summary: `총점은 ${band.band} 범위이나 독해·영작 확인 조건을 아직 충족하지 않았습니다.`,
+      advice: '답안과 부분점수를 확인하고, 새 문장에서 도움 없이 읽고 쓸 수 있는지 선생님이 최종 확인해주세요.'
+    }
+    return { band: `${band.band} 후보`, summary: '총점과 독해·쓰기 확인 조건을 충족한 참고 결과입니다. 확정 반 판정은 아닙니다.', advice: '새 지문과 영작에서 독립 적용을 확인한 뒤 선생님이 최종 반을 결정해주세요.' }
+  }
   return { band: band.band, summary: band.summary, advice: bandAdvice(band, grade) }
 }
 
@@ -163,6 +196,7 @@ export function levelTestProblems(test: LevelTest): string[] {
       if (typeof it.answer !== 'number' || it.answer < 0 || it.answer >= (it.choices?.length ?? 0)) errors.push(`${it.id}: 정답 번호 이상`)
       if (it.choices && new Set(it.choices).size !== it.choices.length) errors.push(`${it.id}: 같은 보기가 있음`)
     } else if (typeof it.answer !== 'string' || !it.answer.trim()) errors.push(`${it.id}: 쓰기 모범답 없음`)
+    if (it.rubric && (it.type !== 'write' || !it.rubric.length || it.rubric.some(r => !r.trim()))) errors.push(`${it.id}: 부분점수 기준 확인 필요`)
   }
   const max = test.items.reduce((a, i) => a + i.points, 0)
   if (max !== 100) errors.push(`총점이 100점이 아니라 ${max}점`)

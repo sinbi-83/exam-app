@@ -41,7 +41,7 @@ export default function LevelTestTakePage() {
   const info = gradeBySlug(slug)
   const test = info ? findLevelTest(info.grade, form) : null
   const items = useMemo(() => (test ? orderedItems(test) : []), [test])
-  const draftKey = `level-test-draft:${test?.id ?? ''}`
+  const draftKey = `level-test-draft:${test?.id ?? ''}${test?.revision ? `:${test.revision}` : ''}`
 
   const [name, setName] = useState('')
   const [studentId, setStudentId] = useState<string | null>(null)
@@ -95,7 +95,7 @@ export default function LevelTestTakePage() {
         if (j.tableMissing) {
           // 저장 표가 없어도 점수는 보여 준다
           const score = scoreLevelTest(test!, answers)
-          setLocalResult({ total: score.total, band: recommendLevel(test!.form, score.percent, test!.grade).band })
+          setLocalResult({ total: score.total, band: recommendLevel(test!.form, score.percent, test!.grade, score).band })
         }
         setError(j.error ?? '저장하지 못했습니다.')
         return

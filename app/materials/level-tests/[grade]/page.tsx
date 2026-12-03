@@ -68,6 +68,7 @@ export default function LevelTestGradePage() {
                 <span className="text-sm text-gray-500">{range}</span>
               </div>
               <p className="mt-2 font-semibold text-gray-800">{test.title}</p>
+              {test.revision && <p className="mt-1 text-xs font-medium text-blue-700">{test.revision} 개정 · 쓰기 부분점수 지원</p>}
               <p className="mt-1 text-sm text-gray-500">{test.description}</p>
               <p className="mt-2 text-xs text-gray-400">
                 {test.items.length}문항 · 100점 · {test.timeMinutes}분 · {sectionCounts.map((x) => `${SECTION_LABELS[x.s]} ${x.n}`).join(' / ')}

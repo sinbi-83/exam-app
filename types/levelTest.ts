@@ -19,6 +19,8 @@ export interface LevelTestItem {
   hint?: string // 쓰기 문항 안내 (예: "첫 글자 c")
   points: number
   explanation: string
+  rubric?: string[] // 쓰기 부분점수 기준. 각 항목에 배점을 명시
+  writingWords?: number // 조건 영작의 단어 수 (문장부호 제외)
 }
 
 export interface LevelTestPassage {
@@ -34,6 +36,7 @@ export interface LevelTest {
   title: string
   description: string
   timeMinutes: number
+  revision?: string // 개정된 문항과 이전 기기 임시 답안을 구분
   passages: LevelTestPassage[]
   items: LevelTestItem[]
 }
@@ -41,7 +44,7 @@ export interface LevelTest {
 // 학생이 고른/쓴 답: mc = 보기 번호, write = 쓴 글자. 안 푼 문항은 없음
 export type LevelTestAnswers = Record<string, number | string>
 // 쓰기 문항을 선생님이 직접 맞음/틀림으로 바꾼 것
-export type LevelTestOverrides = Record<string, boolean>
+export type LevelTestOverrides = Record<string, boolean | number>
 
 export interface LevelTestSectionScore {
   section: LevelTestSection
@@ -57,6 +60,7 @@ export interface LevelTestScore {
   percent: number
   sections: LevelTestSectionScore[]
   correctIds: string[]
+  itemScores?: Record<string, number> // 부분점수 포함. 이전 저장 결과에는 없을 수 있음
 }
 
 export interface LevelTestRecommendation {
