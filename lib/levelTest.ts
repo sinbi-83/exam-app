@@ -152,13 +152,16 @@ export function bandAdvice(band: LevelTestBand, grade: string): string {
 }
 
 export const M1_RECOMMENDATION_NOTE = '중1 추천은 검수용 기준입니다. A형 일반·B형 상위 후보는 독해 12/24점·쓰기 4/16점·문장 영작 합계 2점 이상, B형 선행 후보는 독해 16/24점·쓰기 8/16점·두 영작 각각 2점 이상을 함께 확인합니다. 최종 반은 선생님이 결정합니다.'
+export function levelTestReviewNote(grade: string): string {
+  return grade === '중1' ? M1_RECOMMENDATION_NOTE : grade === '중2' ? M1_RECOMMENDATION_NOTE.replace('중1', '중2') : ''
+}
 
 export function recommendLevel(form: LevelTestForm, percent: number, grade: string, score?: LevelTestScore): LevelTestRecommendation {
   const band = LEVEL_TEST_BANDS[form].find((b) => percent >= b.min) ?? LEVEL_TEST_BANDS[form][LEVEL_TEST_BANDS[form].length - 1]
-  if (grade === '중1' && ((form === 'A' && percent >= 65) || (form === 'B' && percent >= 60))) {
+  if (levelTestReviewNote(grade) && ((form === 'A' && percent >= 65) || (form === 'B' && percent >= 60))) {
     const reading = score?.sections.find(s => s.section === 'reading')?.score ?? 0
     const writing = score?.sections.find(s => s.section === 'writing')?.score ?? 0
-    const compositionIds = form === 'A' ? ['w2', 'w4'] : ['w3', 'w4']
+    const compositionIds = grade === '중1' && form === 'A' ? ['w2', 'w4'] : ['w3', 'w4']
     const composition = compositionIds.map(id => score?.itemScores?.[id] ?? 0)
     const basicEvidence = reading >= 12 && writing >= 4 && composition.reduce((a,b) => a+b,0) >= 2
     const prestudyEvidence = reading >= 16 && writing >= 8 && composition.every(p => p >= 2)

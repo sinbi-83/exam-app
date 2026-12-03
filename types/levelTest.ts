@@ -21,6 +21,8 @@ export interface LevelTestItem {
   explanation: string
   rubric?: string[] // 쓰기 부분점수 기준. 각 항목에 배점을 명시
   writingWords?: number // 조건 영작의 단어 수 (문장부호 제외)
+  writingWordRange?: [number, number] // 대체 구조·축약형을 허용하는 영작의 단어 수 범위
+  acceptedAnswerNote?: string // 긴 허용답 목록 대신 교사용으로 표시할 안내
 }
 
 export interface LevelTestPassage {

@@ -3,7 +3,7 @@
   "grade": "중2",
   "form": "A",
   "title": "중2 레벨테스트 A형",
-  "description": "초급~중급: 환경·학교생활 단어와 구동사, 현재완료·to부정사(명사·형용사)·비교급 강조·because, 재활용 행사 글·여행 대화 읽기",
+  "description": "초급~중급: 환경·학교생활 어휘, 현재완료·to부정사·비교급·이유 표현, 재활용 행사 적용·여행 대화 읽기, 형태 변환·조건 영작",
   "timeMinutes": 35,
   "passages": [
     {
@@ -17,6 +17,7 @@
       "text": "A: Have you ever been to Jeju Island?\nB: Yes, I have. I went there with my family last summer.\nA: What did you do there?\nB: We climbed Hallasan. It was hard, but the view from the top was amazing.\nA: Wow, I'd like to go there someday."
     }
   ],
+  "revision": "2026-12-03",
   "items": [
     { "id": "v1", "section": "vocab", "difficulty": 1, "type": "mc", "prompt": "단어의 뜻을 고르세요.", "stimulus": "exchange", "choices": ["교환하다", "수리하다", "기부하다", "예약하다"], "answer": 0, "points": 4, "explanation": "exchange = 교환하다 (수리하다 repair, 기부하다 donate, 예약하다 book·reserve)" },
     { "id": "v2", "section": "vocab", "difficulty": 1, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "It's cold outside. ____ your coat.", "choices": ["Take off", "Put on", "Turn off", "Give up"], "answer": 1, "points": 4, "explanation": "밖이 춥다 → 코트를 입어라(put on). take off는 '벗다'." },
@@ -38,13 +39,13 @@
     { "id": "r1", "section": "reading", "difficulty": 1, "type": "mc", "passageId": "p1", "prompt": "Recycling Day는 얼마나 자주 열리나요?", "choices": ["매주", "매달", "1년에 한 번", "방학마다"], "answer": 1, "points": 4, "explanation": "'Our school has a Recycling Day every month.' → 매달" },
     { "id": "r2", "section": "reading", "difficulty": 2, "type": "mc", "passageId": "p1", "prompt": "글쓴이가 지난달에 받은 것은 무엇인가요?", "choices": ["만화책", "옷", "축구공", "장난감 자동차"], "answer": 2, "points": 4, "explanation": "'I gave away my old comic books and got a soccer ball.' 만화책은 준 것이다." },
     { "id": "r3", "section": "reading", "difficulty": 2, "type": "mc", "passageId": "p1", "prompt": "글에서 말한 이 행사의 좋은 점은 무엇인가요?", "choices": ["재미있고, 쓰레기를 줄여 준다.", "돈을 벌고, 친구를 사귄다.", "책을 많이 읽고, 운동을 한다.", "선물을 받고, 상을 탄다."], "answer": 0, "points": 4, "explanation": "'This event is fun, and it also helps us reduce waste.'" },
-    { "id": "r4", "section": "reading", "difficulty": 3, "type": "mc", "passageId": "p1", "prompt": "마지막 문장에 나타난 글쓴이의 심정으로 알맞은 것은 무엇인가요?", "choices": ["실망한", "걱정하는", "지루한", "기대하는"], "answer": 3, "points": 4, "explanation": "'I'm looking forward to the next Recycling Day.' → 다음 행사를 기대한다." },
+    { "id": "r4", "section": "reading", "difficulty": 3, "type": "mc", "passageId": "p1", "prompt": "다음 Recycling Day에서 글의 취지에 가장 맞게 행동한 학생은 누구인가요?", "choices": ["새 장난감만 사서 자신의 집에 보관한 학생", "쓸 수 있는 물건도 모두 쓰레기로 버린 학생", "필요 없는 물건을 가져와 새 상품으로만 바꿔 달라고 한 학생", "입지 않는 옷을 가져와 필요한 장난감과 바꾼 학생"], "answer": 3, "points": 4, "explanation": "학생들은 안 쓰는 책·옷·장난감을 가져와 필요한 물건과 교환하며 쓰레기를 줄입니다. 이 취지를 생활에 적용한 ④가 맞습니다. 새 상품으로만 바꿔 준다는 내용은 없습니다." },
     { "id": "r5", "section": "reading", "difficulty": 2, "type": "mc", "passageId": "p2", "prompt": "B가 제주도에 간 때는 언제인가요?", "choices": ["지난겨울", "지난여름", "작년 봄", "올해 가을"], "answer": 1, "points": 4, "explanation": "'I went there with my family last summer.'" },
-    { "id": "r6", "section": "reading", "difficulty": 3, "type": "mc", "passageId": "p2", "prompt": "대화의 내용과 일치하는 것을 고르세요.", "choices": ["A는 제주도에 가 본 적이 있다.", "B는 친구들과 제주도에 갔다.", "B는 한라산 정상의 경치가 멋졌다고 했다.", "B는 한라산 등반이 쉬웠다고 했다."], "answer": 2, "points": 4, "explanation": "'It was hard, but the view from the top was amazing.' A는 언젠가 가 보고 싶다고 했고, B는 가족과 갔으며 등반은 힘들었다." },
+    { "id": "r6", "section": "reading", "difficulty": 3, "type": "mc", "passageId": "p2", "prompt": "대화의 내용과 일치하는 것을 고르세요.", "choices": ["A는 제주도에 가 본 적이 있다.", "B는 친구들과 제주도에 갔다.", "B는 한라산 정상의 경치가 멋졌다고 했다.", "B는 한라산 등반이 쉬웠다고 했다."], "answer": 2, "points": 4, "explanation": "B는 the view from the top was amazing이라고 했으므로 ③이 맞습니다. B는 가족과 갔고 등반은 힘들었다고 했습니다. A가 언젠가 가고 싶다는 말만으로 과거 방문 여부를 확정할 수는 없으므로 ①은 글에서 확인되지 않습니다." },
 
-    { "id": "w1", "section": "writing", "difficulty": 1, "type": "write", "prompt": "우리말 뜻에 맞는 영어 단어를 쓰세요.", "stimulus": "쓰레기", "hint": "t _ _ _ h", "answer": "trash", "accept": ["garbage", "waste", "rubbish"], "points": 4, "explanation": "쓰레기 = trash (garbage, waste, rubbish도 정답)" },
-    { "id": "w2", "section": "writing", "difficulty": 2, "type": "write", "prompt": "괄호 안의 단어를 알맞은 형태로 바꿔 빈칸에 쓰세요.", "stimulus": "I have already ______ my homework. (finish)", "answer": "finished", "accept": ["I have already finished my homework"], "points": 4, "explanation": "현재완료 have + 과거분사 → finished" },
-    { "id": "w3", "section": "writing", "difficulty": 3, "type": "write", "prompt": "주어진 말을 바르게 배열하여 문장을 쓰세요.  (나는 마실 물이 좀 필요하다.)", "stimulus": "( need / some water / to drink / I )", "answer": "I need some water to drink.", "points": 4, "explanation": "명사(some water) 뒤에서 꾸미는 to부정사 → some water to drink(마실 물)" },
-    { "id": "w4", "section": "writing", "difficulty": 3, "type": "write", "prompt": "우리말에 맞게 영어 문장을 쓰세요.  <조건> ever를 사용할 것", "stimulus": "너는 제주도에 가 본 적이 있니?", "answer": "Have you ever been to Jeju Island?", "accept": ["Have you ever been to Jeju", "Have you ever been to Jejudo", "Have you ever visited Jeju Island", "Have you ever visited Jeju"], "points": 4, "explanation": "경험을 묻는 현재완료 → Have you ever been to ~?(~에 가 본 적이 있니?)" }
+    { "id": "w1", "section": "writing", "difficulty": 1, "type": "write", "prompt": "우리말 뜻에 맞는 영어 단어를 쓰세요.", "stimulus": "초대하다", "hint": "첫 글자: i", "answer": "invite", "accept": [], "points": 4, "explanation": "초대하다는 invite입니다. i-n-v-i-t-e의 철자를 확인합니다.", "rubric": ["4점: invite를 정확히 씀", "2점: 한 글자 누락·추가·교체만 있어 목표 단어가 분명함", "0점: 두 글자 이상 오류·다른 단어·무응답"] },
+    { "id": "w2", "section": "writing", "difficulty": 2, "type": "write", "prompt": "괄호 안의 단어를 알맞은 형태로 바꿔 빈칸에 쓰세요.", "stimulus": "She has already ______ the letter. (write)", "answer": "written", "accept": ["She has already written the letter"], "points": 4, "explanation": "현재완료 has + 과거분사이므로 write의 과거분사 written을 씁니다. write-wrote-written을 구별합니다.", "rubric": ["4점: written 또는 주어진 문장 전체를 정확히 씀", "2점: writen처럼 과거분사 형태를 의도했으나 한 글자 철자 오류가 있음", "0점: write·writes·wrote 등 다른 형태 또는 무응답"] },
+    { "id": "w3", "section": "writing", "difficulty": 3, "type": "write", "prompt": "우리말에 맞게 영어 한 문장을 쓰세요. <조건> I로 시작하고 need, some water, drink를 각각 한 번 사용할 것. to부정사로 water를 꾸며 총 6단어로 쓸 것.", "stimulus": "나는 마실 물이 좀 필요하다.", "answer": "I need some water to drink.", "points": 4, "explanation": "마실 대상 some water 뒤에 to drink를 붙입니다. I / need / some / water / to / drink의 6단어입니다. I need to drink some water.도 문법적으로 가능하지만, to drink가 need의 목적어 역할을 하므로 water를 꾸미라는 이 문제의 조건에는 맞지 않습니다.", "writingWords": 6, "rubric": ["1점: I need로 필요한 대상을 표현함", "1점: some water를 알맞게 연결함", "1점: to drink로 water를 수식함", "1점: 의미와 시작·6단어 조건을 충족함"] },
+    { "id": "w4", "section": "writing", "difficulty": 3, "type": "write", "prompt": "우리말에 맞게 영어 한 문장을 쓰세요. <조건> Has로 시작하고 your sister, ever, sushi를 각각 한 번 사용할 것. eat를 알맞은 과거분사로 바꾸어 총 6단어로 쓸 것.", "stimulus": "너의 여동생은 초밥을 먹어 본 적이 있니?", "answer": "Has your sister ever eaten sushi?", "accept": [], "points": 4, "explanation": "경험을 묻는 현재완료 의문문이며 eat의 과거분사는 eaten입니다. Has / your / sister / ever / eaten / sushi의 6단어입니다.", "writingWords": 6, "rubric": ["1점: Has your sister로 의문문의 주어·조동사를 올바르게 구성함", "1점: 경험을 나타내는 ever를 알맞게 사용함", "1점: eat의 과거분사 eaten과 sushi를 연결함", "1점: 경험을 묻는 뜻과 시작·6단어 조건을 충족함"] }
   ]
 }
