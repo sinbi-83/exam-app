@@ -11,6 +11,7 @@ for(const g of lib.LEVEL_TEST_GRADES)for(const form of ['A','B']){
  check(`${g.slug}${form}: 구조`,lib.levelTestProblems(t).length===0);
  check(`${g.slug}${form}: 전부 정답100`,lib.scoreLevelTest(t,all).total===100);
  check(`${g.slug}${form}: 무응답0`,lib.scoreLevelTest(t,{}).total===0);
+ if(g.slug==='m3') continue; // 중3 개정본은 test-level-test-m3.cjs에서 검증
  if(g.slug!=='m2'){
   check(`${g.slug}${form}: 원본 JSON 보존`,JSON.stringify(JSON.parse(show(`data/level-tests/${g.slug}-${form}.json`)))===JSON.stringify(t));
   for(const a of [all,{},Object.fromEntries(items.filter(q=>q.type==='mc').map(q=>[q.id,q.answer]))]){

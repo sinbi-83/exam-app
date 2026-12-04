@@ -153,7 +153,7 @@ export function bandAdvice(band: LevelTestBand, grade: string): string {
 
 export const M1_RECOMMENDATION_NOTE = '중1 추천은 검수용 기준입니다. A형 일반·B형 상위 후보는 독해 12/24점·쓰기 4/16점·문장 영작 합계 2점 이상, B형 선행 후보는 독해 16/24점·쓰기 8/16점·두 영작 각각 2점 이상을 함께 확인합니다. 최종 반은 선생님이 결정합니다.'
 export function levelTestReviewNote(grade: string): string {
-  return grade === '중1' ? M1_RECOMMENDATION_NOTE : grade === '중2' ? M1_RECOMMENDATION_NOTE.replace('중1', '중2') : ''
+  return ['중1', '중2', '중3'].includes(grade) ? M1_RECOMMENDATION_NOTE.replace('중1', grade) : ''
 }
 
 export function recommendLevel(form: LevelTestForm, percent: number, grade: string, score?: LevelTestScore): LevelTestRecommendation {
