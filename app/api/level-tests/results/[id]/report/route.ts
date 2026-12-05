@@ -54,6 +54,7 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
   if (body.action === 'confirm' && body.reviewed !== true) return NextResponse.json({ error: '분석 근거와 공개 의견을 확인한 뒤 확정해주세요.' }, { status: 400 })
   try {
     const current = levelTestReportView(test, row)
+    if (body.action === 'confirm' && current.needsRegrade) return NextResponse.json({ error: '기존 저장 점수와 현재 시험지 분석이 다릅니다. 사용한 시험지와 채점을 대조하고 현재 채점으로 다시 저장한 뒤 확정해주세요.' }, { status: 409 })
     if (body.expectedUpdatedAt !== row.updated_at || body.expectedSourceKey !== current.sourceKey) {
       return NextResponse.json({ error: '채점이나 의견이 다른 화면에서 변경되었습니다. 최신 내용을 다시 불러온 뒤 확인해주세요.' }, { status: 409 })
     }

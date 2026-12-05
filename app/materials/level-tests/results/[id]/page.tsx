@@ -107,7 +107,8 @@ export default function LevelTestResultPage() {
               채점 확인 완료
             </button>
           ))}
-        <Link href={`/materials/level-tests/results/${id}/report`} className="ml-auto rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+        <button disabled={busy} onClick={() => patch({ overrides: row.overrides ?? {} }, '현재 시험지 기준으로 확인한 채점을 다시 저장했어요.')} className="ml-auto rounded border border-gray-300 px-3 py-2 text-sm disabled:opacity-50">확인한 채점 다시 저장</button>
+        <Link href={`/materials/level-tests/results/${id}/report`} className="rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
           📋 학부모 분석 보고서
         </Link>
       </div>

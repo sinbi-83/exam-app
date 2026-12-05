@@ -58,7 +58,7 @@ export default function LevelTestParentReportPage() {
   }
 
   const latest = view?.versions.at(-1)
-  const confirmed = !!view && view.status === 'confirmed' && !publicDirty
+  const confirmed = !!view && view.status === 'confirmed' && !publicDirty && !view.needsRegrade
   const status = view ? publicDirty ? latest ? '재검수 필요' : '검수 중' : { draft: '초안', review: '검수 중', confirmed: '확정', stale: '재검수 필요' }[view.status] : ''
   const blocks = useMemo(() => {
     if (!view) return []
@@ -79,8 +79,10 @@ export default function LevelTestParentReportPage() {
       <Link href={`/materials/level-tests/results/${id}`} target="_blank" rel="noopener noreferrer" className="ml-auto rounded border border-gray-300 bg-white px-3 py-2 text-sm">채점 보기·수정 ↗</Link>
     </div>
     {!view.storageReady && <p className="mb-4 rounded border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">보고서 저장 준비가 아직 끝나지 않았습니다. 담당자에게 알려주세요. 입력한 의견은 저장 준비 후 확정할 수 있습니다.</p>}
+    {view.warnings.length > 0 && <div role="note" className="mb-4 rounded border border-amber-300 bg-amber-50 p-3 text-sm leading-6 text-amber-900">{view.warnings.map(text => <p key={text}>{text}</p>)}{view.needsRegrade && <p className="mt-2">‘채점 보기·수정’에서 문항을 대조하고 ‘확인한 채점 다시 저장’을 눌러주세요. 이후 이 화면의 최신 내용을 다시 불러와주세요.</p>}</div>}
     {(view.status === 'stale' || publicDirty && latest) && <p className="mb-4 rounded border border-amber-300 bg-amber-50 p-3 text-sm leading-6 text-amber-900">채점 또는 공개 내용이 바뀌었습니다. 현재 초안은 {view.analysis.total}점이며, 기존 확정본은 그대로 보존됩니다. 수정 내용을 검수한 뒤 새 확정본을 만들어주세요.</p>}
     {error && <div role="alert" className="mb-4 rounded border border-red-200 bg-red-50 p-3 text-sm text-red-700"><p>{error}</p><button disabled={busy || loading} onClick={() => void load(true)} className="mt-2 underline">입력한 의견을 유지하고 최신 내용 불러오기</button></div>}
+    {!error && <button disabled={busy || loading} onClick={() => void load(true)} className="mb-4 text-xs text-gray-500 underline">입력한 의견을 유지하고 최신 채점 불러오기</button>}
     {message && <p role="status" className="mb-4 text-sm text-green-800">{message}</p>}
     <div role="tablist" aria-label="분석 보고서 보기" className="mb-5 flex flex-wrap gap-2">{([
       ['preview', '학부모용 미리보기'], ['details', '문항별 근거'], ['review', '의견·확정'],
@@ -101,7 +103,7 @@ export default function LevelTestParentReportPage() {
         <label className="mt-5 block text-sm font-semibold text-gray-700">초기 지도 계획<textarea aria-label="초기 지도 계획" disabled={busy} maxLength={3000} rows={5} value={planText} onChange={e => { setPlanText(e.target.value); setReviewed(false); setMessage('') }} className="mt-2 w-full rounded border border-gray-300 p-3 text-base font-normal leading-6" /></label>
         <button disabled={busy} onClick={() => { setPlanText(view.analysis.suggestedPlan); setReviewed(false); setMessage('최신 답안으로 계획 초안을 갱신했습니다. 공개 의견과 내부 메모는 유지했습니다.') }} className="mt-2 text-xs text-blue-700 underline">최신 답안으로 계획 초안 갱신</button>
         <label className="mt-5 flex items-start gap-2 text-sm text-gray-800"><input type="checkbox" checked={reviewed} disabled={busy} onChange={e => setReviewed(e.target.checked)} className="mt-1" /><span>분석 근거, 부분점수·미입력 항목과 공개 내용을 확인했습니다.</span></label>
-        <div className="mt-4 flex flex-wrap gap-3"><button disabled={busy || !view.storageReady} onClick={() => void save('save')} className="rounded border border-gray-300 px-4 py-2 text-sm disabled:opacity-50">{busy ? '저장 중…' : '초안·메모 저장'}</button><button disabled={busy || !view.storageReady || !reviewed || confirmed && !dirty} onClick={() => void save('confirm')} className="rounded bg-[#1c344c] px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">{busy ? '저장 중…' : '보고서 확정'}</button>{dirty && <span className="self-center text-xs text-amber-800">저장하지 않은 수정 내용이 있어요.</span>}</div>
+        <div className="mt-4 flex flex-wrap gap-3"><button disabled={busy || !view.storageReady} onClick={() => void save('save')} className="rounded border border-gray-300 px-4 py-2 text-sm disabled:opacity-50">{busy ? '저장 중…' : '초안·메모 저장'}</button><button disabled={busy || !view.storageReady || view.needsRegrade || !reviewed || confirmed && !dirty} onClick={() => void save('confirm')} className="rounded bg-[#1c344c] px-4 py-2 text-sm font-semibold text-white disabled:opacity-40">{busy ? '저장 중…' : '보고서 확정'}</button>{dirty && <span className="self-center text-xs text-amber-800">저장하지 않은 수정 내용이 있어요.</span>}</div>
         <div className="mt-6 flex flex-wrap items-center gap-3 border-t border-gray-200 pt-4"><label className="flex items-center gap-2 text-sm"><input type="checkbox" checked={includeDetails} onChange={e => setIncludeDetails(e.target.checked)} />출력에 문항별 상세 부록 포함</label>{confirmed && latest && <Link href={`/materials/level-tests/results/${id}/report/print?version=${latest.version}&details=${includeDetails ? 1 : 0}`} className="ml-auto rounded bg-blue-600 px-4 py-2 text-sm font-semibold text-white">학부모용 인쇄·PDF</Link>}</div>
         <p className="mt-2 text-xs text-gray-500">기본은 핵심 요약입니다. 의견이 길면 A4에 맞춰 다음 쪽으로 이어집니다.</p>
       </div>

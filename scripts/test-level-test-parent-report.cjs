@@ -79,6 +79,8 @@ async function apiTests() {
   await patch.PATCH(req({ overrides: { w1: 4 } }), p); check('기존 채점 수정과 연결', (await api.GET(req(), p)).body.data.status === 'stale');
   await post('confirm'); check('수정후 새확정72/이전70 유지', stored.analysis_report.versions.length === 2 && stored.analysis_report.versions[1].analysis.total === 72 && (await api.GET(req(null, '?version=1'), p)).body.data.analysis.total === 70);
   await post('save', { publicNote: '공개 내용 변경' }); check('공개 의견 변경도 재검수', (await api.GET(req(), p)).body.data.status === 'stale');
+  stored.score.total=99; check('오래된 채점 결과는 확정 차단', (await api.GET(req(), p)).body.data.needsRegrade && (await post('confirm')).status === 409);
+  await patch.PATCH(req({overrides: stored.overrides}),p); check('교사가 재채점 저장 후에는 확정 가능', (await post('confirm')).status === 200);
   const missing = { ...stored }; delete missing.analysis_report; stored = missing; check('저장 칸 없는 상태503', (await post('save')).status === 503);
   stored = { ...stored, analysis_report: { schemaVersion: 99 } }; check('잘못된 이력 덮어쓰기 방지', (await api.GET(req(), p)).status === 500);
   console.log(JSON.stringify({ passed, scope: '20종 시험 분석 / 실제 제출·채점·보고서 API / 소유자 권한 / 동시수정 / 이력·개인메모 분리' }));

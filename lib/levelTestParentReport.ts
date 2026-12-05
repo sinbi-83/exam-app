@@ -40,8 +40,15 @@ export function levelTestReportView(test: LevelTest, row: LevelTestResultRow): L
   const latest = store?.versions.at(-1)
   const identical = latest && latest.sourceKey === sourceKey && latest.publicNote === draft.publicNote && latest.planText === draft.planText
   const status = latest ? identical ? 'confirmed' : 'stale' : store ? 'review' : 'draft'
+  const correctIds = analysis.items.filter(q => q.status === 'correct').map(q => q.id).sort()
+  const needsRegrade = row.score.total !== analysis.total || row.score.max !== analysis.max ||
+    canonical([...(row.score.correctIds ?? [])].sort()) !== canonical(correctIds) ||
+    !!row.score.itemScores && analysis.items.some(q => row.score.itemScores?.[q.id] !== q.score)
+  const warnings: string[] = []
+  if (needsRegrade) warnings.push(`기존 저장 점수(${row.score.total}점)와 현재 시험지 기준 분석(${analysis.total}점)이 다릅니다. 사용한 시험지와 채점을 대조한 뒤 현재 채점으로 다시 저장해주세요.`)
+  if (test.revision && row.taken_at.slice(0, 10) < test.revision) warnings.push('응시일이 현재 시험지 개정일보다 앞섭니다. 사용한 종이 시험지와 현재 문항이 같은지 대조해주세요. 당시 시험지 원본을 자동 복원한 분석은 아닙니다.')
   return { analysis, sourceKey, updatedAt: row.updated_at, storageReady: 'analysis_report' in row,
-    status, draft, versions: (store?.versions ?? []).map(v => ({ version: v.version, confirmedAt: v.confirmedAt, total: v.analysis.total })) }
+    status, needsRegrade, warnings, draft, versions: (store?.versions ?? []).map(v => ({ version: v.version, confirmedAt: v.confirmedAt, total: v.analysis.total })) }
 }
 
 export function publicLevelTestReportSnapshot(snapshot: LevelTestReportSnapshot): LevelTestReportSnapshot {

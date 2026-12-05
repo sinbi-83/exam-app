@@ -79,6 +79,8 @@ export interface LevelTestReportView {
   updatedAt: string
   storageReady: boolean
   status: 'draft' | 'review' | 'confirmed' | 'stale'
+  needsRegrade: boolean
+  warnings: string[]
   draft: LevelTestReportDraft
   versions: { version: number; confirmedAt: string; total: number }[]
 }
