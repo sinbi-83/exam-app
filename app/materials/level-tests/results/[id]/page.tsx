@@ -104,11 +104,11 @@ export default function LevelTestResultPage() {
               onClick={() => patch({ reviewed: true }, '확인함으로 표시했어요.')}
               className="ml-2 rounded border border-amber-300 bg-amber-50 px-2.5 py-1 text-xs font-medium text-amber-700 hover:bg-amber-100 disabled:opacity-50"
             >
-              확인 완료
+              채점 확인 완료
             </button>
           ))}
-        <Link href={`/materials/level-tests/results/${id}/print`} className="ml-auto rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
-          🖨️ 상담용 결과지
+        <Link href={`/materials/level-tests/results/${id}/report`} className="ml-auto rounded bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">
+          📋 학부모 분석 보고서
         </Link>
       </div>
 
@@ -192,8 +192,8 @@ export default function LevelTestResultPage() {
       </div>
 
       <div className="rounded-lg border border-gray-200 bg-white p-4">
-        <p className="mb-2 text-sm font-semibold text-gray-700">상담 메모</p>
-        <textarea value={memo} onChange={(e) => setMemo(e.target.value)} rows={3} className="w-full rounded border border-gray-300 p-2 text-sm" placeholder="응시 태도, 학부모 요청 등 (상담용 결과지에도 나옵니다)" />
+        <p className="mb-2 text-sm font-semibold text-gray-700">선생님 내부 메모</p>
+        <textarea value={memo} onChange={(e) => setMemo(e.target.value)} rows={3} className="w-full rounded border border-gray-300 p-2 text-sm" placeholder="응시 태도, 상담 준비 등. 학부모 보고서에는 포함하지 않습니다." />
         <div className="mt-2 flex items-center gap-3">
           <button disabled={busy} onClick={() => patch({ memo }, '메모를 저장했어요.')} className="rounded border border-gray-300 px-3 py-1.5 text-sm hover:bg-gray-50">메모 저장</button>
           {message && <span className="text-sm text-green-700">{message}</span>}

@@ -96,7 +96,8 @@ export default function LevelTestPaperGradePage() {
       <h1 className="mb-1 flex items-center gap-2 text-xl font-semibold text-gray-800">
         ✏️ 종이 답 입력·채점 <FormBadge form={test.form} />
       </h1>
-      <p className="mb-4 text-sm text-gray-500">{test.title} — 학생 답안지를 보며 고른 번호를 누르고, 쓰기 답은 그대로 옮겨 적으세요.</p>
+      <p className="mb-2 text-sm text-gray-500">{test.title} — 학생 답안지를 보며 고른 번호를 누르고, 쓰기 답은 그대로 옮겨 적으세요.</p>
+      <p className="mb-4 text-xs text-blue-700">답안을 입력하고 아래 ‘결과 저장’을 누르면, 결과 화면에서 ‘학부모 분석 보고서’를 만들고 검수할 수 있습니다.</p>
       {levelTestReviewNote(test.grade) && <p className="mb-4 rounded border border-amber-200 bg-amber-50 p-3 text-xs leading-6 text-amber-900">쓰기 문항은 0~4점으로 부분 채점할 수 있습니다. 자동 비교에서 오답이어도 타당한 다른 답은 맞음 또는 부분점수로 조정해주세요. {levelTestReviewNote(test.grade)}</p>}
 
       <div className="mb-4 flex flex-wrap items-center gap-3 rounded-lg border border-gray-200 bg-white p-4">

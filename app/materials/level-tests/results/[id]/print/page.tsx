@@ -29,7 +29,7 @@ function buildBlocks(row: LevelTestResultRow, test: LevelTest, brand: Brand): Pr
       <div className="flex items-center justify-between border-b-2 border-gray-800 pb-3">
         <div>
           <p className="text-[11px] text-gray-500">{academy}</p>
-          <p className="text-xl font-bold text-gray-900">레벨테스트 결과 안내</p>
+          <p className="text-xl font-bold text-gray-900">레벨테스트 채점 요약 · 검수용</p>
         </div>
         {/* eslint-disable-next-line @next/next/no-img-element */}
         <img src={brand.logo_url ?? '/brand/logo.png'} alt="" className="h-14 w-auto object-contain" />
@@ -136,7 +136,6 @@ function buildBlocks(row: LevelTestResultRow, test: LevelTest, brand: Brand): Pr
       <div className="rounded border border-gray-300 p-3 text-[13px] leading-6">
         <p className="mb-1 font-semibold text-gray-800">선생님 의견</p>
         {row.recommendation.advice && <p className="text-gray-800">{row.recommendation.advice}</p>}
-        {row.memo && <p className="mt-1 whitespace-pre-line text-gray-700">{row.memo}</p>}
       </div>
     ),
   })
@@ -183,7 +182,7 @@ export default function LevelTestResultPrintPage() {
       fileName={`레벨테스트 결과 ${row.student_name}`}
       footerText={copyrightNotice('report')}
       padTopMm={20}
-      controls={<Link href={`/materials/level-tests/results/${id}`} className="text-sm text-gray-500 hover:underline">← 결과 화면</Link>}
+      controls={<div className="flex flex-wrap gap-4"><Link href={`/materials/level-tests/results/${id}`} className="text-sm text-gray-500 hover:underline">← 결과 화면</Link><Link href={`/materials/level-tests/results/${id}/report`} className="text-sm text-blue-700 underline">학부모 분석 보고서 검수·확정</Link></div>}
     />
   )
 }
