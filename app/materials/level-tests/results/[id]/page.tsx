@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
 import { useParams, useRouter } from 'next/navigation'
-import { CHOICE_MARKS, SECTION_LABELS, findLevelTestById, isItemCorrect, levelTestItemPoints, orderedItems, slugOfGrade, strengthsAndWeaknesses } from '@/lib/levelTest'
+import { CHOICE_MARKS, SECTION_LABELS, findLevelTestById, highSchoolReadiness, isItemCorrect, levelTestItemPoints, orderedItems, slugOfGrade, strengthsAndWeaknesses } from '@/lib/levelTest'
 import { PartialCredit } from '@/components/levelTest/PartialCredit'
 import { FormBadge, GradeBadge, givenText } from '@/components/levelTest/LevelTestParts'
 import type { LevelTestOverrides, LevelTestResultRow } from '@/types/levelTest'
@@ -127,6 +127,7 @@ export default function LevelTestResultPage() {
       </div>
 
       <div className="mb-4 rounded-lg border border-gray-200 bg-white p-5">
+        {test.profile && <p className="mb-3 text-sm leading-6 text-slate-700">{highSchoolReadiness(test, row.score)}</p>}
         <p className="mb-3 text-sm font-semibold text-gray-700">영역별 점수</p>
         <div className="space-y-2">
           {row.score.sections.map((s) => {

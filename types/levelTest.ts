@@ -4,7 +4,7 @@
 export type LevelTestForm = 'A' | 'B'
 export type LevelTestSection = 'vocab' | 'grammar' | 'reading' | 'writing'
 
-// 문항 하나. mc = 객관식(보기 4개, answer = 정답 보기 번호 0~3) / write = 단어 쓰기·짧은 영작 (answer = 모범답, accept = 정답으로 인정할 답들)
+// mc = 객관식(초·중등 4지, 개정 고등 5지) / write = 단어 쓰기·조건 영작
 export interface LevelTestItem {
   id: string // 시험지 안에서 고유 (예: "v1")
   section: LevelTestSection
@@ -23,6 +23,7 @@ export interface LevelTestItem {
   writingWords?: number // 조건 영작의 단어 수 (문장부호 제외)
   writingWordRange?: [number, number] // 대체 구조·축약형을 허용하는 영작의 단어 수 범위
   acceptedAnswerNote?: string // 긴 허용답 목록 대신 교사용으로 표시할 안내
+  learningTarget?: { label: string; concept: string; point: string; practice: string }
 }
 
 export interface LevelTestPassage {
@@ -39,6 +40,8 @@ export interface LevelTest {
   description: string
   timeMinutes: number
   revision?: string // 개정된 문항과 이전 기기 임시 답안을 구분
+  reference?: { title: string; url: string } // 유형 참고 자료. 새 지문의 원문 출처가 아님
+  profile?: string // 이 시험에서 확인하는 범위
   passages: LevelTestPassage[]
   items: LevelTestItem[]
 }

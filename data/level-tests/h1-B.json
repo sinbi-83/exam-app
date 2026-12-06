@@ -1,50 +1,663 @@
 {
-  "id": "h1-B",
+  "id": "h1-B-v20261206",
   "grade": "고1",
   "form": "B",
   "title": "고1 레벨테스트 B형",
-  "description": "중급~고급: 고1 모의고사 어휘·구동사, 관계사 whose·계속적 용법·가정법 과거완료·분사구문·Not only 도치·수 일치, 멀티태스킹 글(요지·빈칸)·인물 전기 읽기, 배열·영작",
-  "timeMinutes": 45,
+  "description": "응용~심화: 내신 학습 준비도(어휘·어법·문장 전환·조건 영작)와 모의고사형 독해(목적·심경·요지·조건·함축·빈칸·삽입·무관문장·요약·추론)를 함께 확인합니다.",
+  "timeMinutes": 50,
   "passages": [
     {
       "id": "p1",
-      "title": "The Myth of Multitasking",
-      "text": "People often believe that multitasking helps them get more done.\nIn reality, the brain cannot focus on two difficult tasks at the same time.\nInstead, it switches quickly from one task to another.\nEach switch costs time and energy, and mistakes increase.\nFor example, a student who checks messages while writing an essay may take much longer to finish it.\nTherefore, if you want to work efficiently, you should ____________."
+      "text": "Dear Club Leaders, Last month's activity fair was lively, but several new students said they could not find the clubs they were interested in. For the next fair, please send us a two-sentence introduction to your club and the name of one member who can answer questions. We will place this information on a map at the entrance. Please reply by Tuesday. We are not changing club membership rules; we are trying to make the fair easier to explore."
     },
     {
       "id": "p2",
-      "title": "Marie Curie",
-      "text": "Marie Curie was born in Warsaw, Poland, in 1867.\nAt that time, women were not allowed to attend university in Poland, so she moved to Paris in 1891 to study.\nThere, she studied physics and mathematics at the Sorbonne.\nTogether with her husband Pierre, she researched radioactivity.\nIn 1903, she became the first woman to win a Nobel Prize.\nIn 1911, she won a second Nobel Prize, this time in chemistry.\nShe is still the only person to have won Nobel Prizes in two different sciences."
+      "text": "While checking the school newspaper, Yuna noticed that a photograph had been printed with the wrong name. She imagined an angry message from the student in the picture and delayed opening her email. Eventually she wrote to apologize and offered to correct the online edition immediately. The reply arrived within minutes: \"Thanks for telling me first. Please use my correct name in the next issue too.\" Yuna's shoulders relaxed. The mistake still needed fixing, but she no longer feared the conversation."
+    },
+    {
+      "id": "p3",
+      "text": "People sometimes ask for feedback only when a project is almost complete. At that point, even helpful suggestions can feel like threats because accepting them would mean throwing away hours of work. Asking earlier changes the situation. A rough plan is easier to replace than a finished product, and a question about its purpose may prevent unnecessary work. Early feedback is not a demand to follow every opinion. It is an opportunity to discover a serious problem while changing direction is still inexpensive."
+    },
+    {
+      "id": "p4",
+      "text": "Student Audio Tour Project\nWe are looking for teams of two or three to create a five-minute recording about a place on campus. Submit a written outline by May 8; the finished recording is due May 22. Recordings may include interviews, but every person interviewed must give permission. Use your own music or music that you have permission to use. A quiet recording room is available after school by reservation. You do not need professional recording equipment."
+    },
+    {
+      "id": "p5",
+      "text": "A group of students made a beautiful poster explaining how to borrow sports equipment. They placed it high on a wall, where it fitted neatly beside a photograph. A week later, students were still asking the same questions. The group moved the poster beside the equipment desk and rewrote its longest sentences. Questions decreased. Their teacher said, \"Your first poster spoke mainly to the wall.\" The problem had not been the students' lack of interest but the distance between the message and the moment it was needed."
+    },
+    {
+      "id": "p6",
+      "text": "A teacher gave a class two versions of a practice sheet. One included a worked example beside every question. The other placed the examples on a separate page that students could turn to when necessary. Students using the first sheet finished more quickly. Yet, when both groups received new questions without examples, the second group explained their choices more clearly. The examples themselves were not harmful. The difference was that the second design encouraged students to ______ before looking for support."
+    },
+    {
+      "id": "p7",
+      "text": "The school shop originally put the same number of sandwiches on sale each day. (A) By Friday, many were left over, although everything often sold out on Monday. (B) The shop manager decided to record daily sales for a month. (C) The records showed a clear weekly pattern rather than random changes. (D) This new schedule reduced waste without leaving Monday customers hungry. (E) The manager continued recording sales in case the pattern changed."
+    },
+    {
+      "id": "p8",
+      "text": "A fair group discussion needs more than a rule that everyone may speak. (A) A few confident members can fill the available time before others decide how to begin. (B) Asking everyone to write one idea first gives quieter members something ready to share. (C) The group can then compare the written ideas without judging them by the speaker's speed. (D) Fast readers often finish a novel before its film version is released. (E) Such a procedure changes who gets heard, even when the group's membership stays the same."
+    },
+    {
+      "id": "p9",
+      "text": "A museum offered visitors either a list of facts to read or a question to investigate while looking at an object. The fact list contained more information, and some visitors enjoyed it. However, those given a question stayed longer with the object and discussed details with one another. The museum did not remove all factual labels. Instead, it added a short question beside selected objects, treating information as a starting point for attention rather than a substitute for it."
+    },
+    {
+      "id": "p10",
+      "text": "A school tested a new homework reminder with one class for two weeks. More students submitted work on time than in the previous two weeks. The head teacher was pleased but noticed that the new period contained shorter assignments and no school festival. She asked for another trial with comparable assignments before using the reminder in every class. She did not deny that the tool might help. She wanted to distinguish its effect from other changes that happened at the same time."
     }
   ],
   "items": [
-    { "id": "v1", "section": "vocab", "difficulty": 1, "type": "mc", "prompt": "단어의 뜻을 고르세요.", "stimulus": "efficiently", "choices": ["천천히", "우연히", "효율적으로", "정확하지 않게"], "answer": 2, "points": 4, "explanation": "efficiently = 효율적으로 (형용사 efficient 효율적인)" },
-    { "id": "v2", "section": "vocab", "difficulty": 2, "type": "mc", "prompt": "문장 속 switch의 뜻으로 알맞은 것을 고르세요.", "stimulus": "The brain switches quickly from one task to another.", "choices": ["전환하다, 바꾸다", "포기하다", "기록하다", "저장하다"], "answer": 0, "points": 4, "explanation": "switch from A to B = A에서 B로 전환하다" },
-    { "id": "v3", "section": "vocab", "difficulty": 2, "type": "mc", "prompt": "문맥상 빈칸에 알맞은 단어를 고르세요.", "stimulus": "At that time, women were not ____ to attend university, so many of them could not get higher education.", "choices": ["forced", "allowed", "afraid", "eager"], "answer": 1, "points": 4, "explanation": "많은 여성이 고등 교육을 받지 못했다 → 대학에 다니는 것이 허락되지(allowed) 않았다. be allowed to ~ = ~하는 것이 허용되다" },
-    { "id": "v4", "section": "vocab", "difficulty": 2, "type": "mc", "prompt": "다음 설명에 알맞은 단어를 고르세요.", "stimulus": "a strong feeling of wanting to know or learn about something", "choices": ["anxiety", "jealousy", "patience", "curiosity"], "answer": 3, "points": 4, "explanation": "무언가를 알고 배우고 싶은 강한 마음 = curiosity(호기심) (anxiety 불안, jealousy 질투, patience 인내)" },
-    { "id": "v5", "section": "vocab", "difficulty": 3, "type": "mc", "prompt": "문맥상 단어의 쓰임이 어색한 문장을 고르세요.", "choices": ["The new policy had a positive effect on sales.", "His argument was so persuasive that everyone disagreed with him.", "The doctor prescribed some medicine for my cold.", "We need to conserve energy for future generations."], "answer": 1, "points": 4, "explanation": "설득력 있는(persuasive) 주장인데 모두가 반대했다는 것은 어색하다. → everyone agreed with him" },
-    { "id": "v6", "section": "vocab", "difficulty": 3, "type": "mc", "prompt": "빈칸에 알맞은 단어를 고르세요.", "stimulus": "Despite his ____ efforts, he failed the exam.", "choices": ["considerable", "careless", "lazy", "tiny"], "answer": 0, "points": 4, "explanation": "Despite(~에도 불구하고) → 상당한(considerable) 노력에도 불구하고 시험에 떨어졌다. 역접 관계가 되려면 '큰 노력'이어야 한다." },
-    { "id": "v7", "section": "vocab", "difficulty": 3, "type": "mc", "prompt": "문장 속 postponed와 뜻이 가장 가까운 것을 고르세요.", "stimulus": "The meeting was postponed because of the storm.", "choices": ["called off", "carried out", "put off", "set up"], "answer": 2, "points": 4, "explanation": "postpone = 미루다, 연기하다 = put off (call off 취소하다, carry out 수행하다, set up 설립하다)" },
-    { "id": "v8", "section": "vocab", "difficulty": 3, "type": "mc", "prompt": "두 문장의 빈칸에 공통으로 들어갈 말을 고르세요.", "stimulus": "It's up ____ you.  /  I'm used ____ getting up early.", "choices": ["for", "with", "of", "to"], "answer": 3, "points": 4, "explanation": "be up to ~ = ~에게 달려 있다 / be used to -ing = ~하는 데 익숙하다" },
-
-    { "id": "g1", "section": "grammar", "difficulty": 1, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "The man ____ car was stolen called the police.", "choices": ["who", "whose", "which", "whom"], "answer": 1, "points": 4, "explanation": "'그의 차가' 도난당한 남자 → 소유격 관계대명사 whose + 명사(car)" },
-    { "id": "g2", "section": "grammar", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "If she had studied harder, she ____ the exam.", "choices": ["will pass", "would pass", "would have passed", "had passed"], "answer": 2, "points": 4, "explanation": "가정법 과거완료(과거 사실의 반대): If + had p.p., would have p.p." },
-    { "id": "g3", "section": "grammar", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "____ tired, I went to bed early.", "choices": ["Feel", "Feeling", "Felt", "To feel"], "answer": 1, "points": 4, "explanation": "이유의 분사구문 (= Because I felt tired) → 주어 I가 피곤함을 '느끼는' 능동 → Feeling" },
-    { "id": "g4", "section": "grammar", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "I visited Paris, ____ is famous for the Eiffel Tower.", "choices": ["that", "what", "where", "which"], "answer": 3, "points": 4, "explanation": "콤마 뒤 계속적 용법 + 주어 역할 → which. that은 계속적 용법에 쓸 수 없고, where 뒤에는 완전한 문장이 와야 한다." },
-    { "id": "g5", "section": "grammar", "difficulty": 3, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "Not only ____ she speak English, but she also speaks French.", "choices": ["does", "do", "did", "is"], "answer": 0, "points": 4, "explanation": "부정어 Not only가 문장 앞에 오면 도치 → 조동사 + 주어. 현재·3인칭 단수이므로 does she speak" },
-    { "id": "g6", "section": "grammar", "difficulty": 3, "type": "mc", "prompt": "어법상 틀린 문장을 고르세요.", "choices": ["The news was surprising to everyone.", "Each of the students has a laptop.", "She suggested that he see a doctor.", "I am used to get up early."], "answer": 3, "points": 4, "explanation": "be used to + 동명사(~에 익숙하다) → I am used to getting up early. (used to + 동사원형은 '~하곤 했다')" },
-    { "id": "g7", "section": "grammar", "difficulty": 3, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "It is very kind ____ you to help me.", "choices": ["of", "for", "to", "with"], "answer": 0, "points": 4, "explanation": "사람의 성격을 나타내는 형용사(kind, nice, wise…) 뒤의 의미상 주어는 of + 목적격" },
-
-    { "id": "r1", "section": "reading", "difficulty": 2, "type": "mc", "passageId": "p1", "prompt": "글의 요지로 알맞은 것은 무엇인가요?", "choices": ["멀티태스킹은 일의 효율을 높인다.", "뇌는 어려운 두 가지 일을 동시에 하지 못하므로 한 번에 한 가지에 집중해야 한다.", "메시지는 받는 즉시 확인해야 한다.", "에세이는 가능한 한 빨리 써야 한다."], "answer": 1, "points": 4, "explanation": "통념(멀티태스킹이 효율적) → In reality(사실은) 뇌는 전환할 뿐이며 시간·에너지가 들고 실수가 는다 → Therefore 한 가지에 집중하라" },
-    { "id": "r2", "section": "reading", "difficulty": 3, "type": "mc", "passageId": "p1", "prompt": "글의 빈칸에 들어갈 말로 가장 알맞은 것을 고르세요.", "choices": ["check your messages more often", "switch tasks as quickly as possible", "focus on one task at a time", "do several things at once"], "answer": 2, "points": 4, "explanation": "작업을 전환할 때마다 손해가 생기므로 효율적으로 일하려면 한 번에 한 가지 일에 집중해야(focus on one task at a time) 한다." },
-    { "id": "r3", "section": "reading", "difficulty": 2, "type": "mc", "passageId": "p1", "prompt": "글에서 작업 전환의 결과로 언급되지 않은 것을 고르세요.", "choices": ["시간이 든다.", "에너지가 든다.", "실수가 늘어난다.", "기억력이 좋아진다."], "answer": 3, "points": 4, "explanation": "'Each switch costs time and energy, and mistakes increase.' 기억력에 대한 말은 없다." },
-    { "id": "r4", "section": "reading", "difficulty": 1, "type": "mc", "passageId": "p2", "prompt": "Marie Curie가 1891년 파리로 간 까닭은 무엇인가요?", "choices": ["폴란드에서는 여성이 대학에 다닐 수 없어서 공부하려고", "남편 Pierre를 만나려고", "연구소에 취직하려고", "노벨상 시상식에 참석하려고"], "answer": 0, "points": 4, "explanation": "'women were not allowed to attend university in Poland, so she moved to Paris in 1891 to study.'" },
-    { "id": "r5", "section": "reading", "difficulty": 2, "type": "mc", "passageId": "p2", "prompt": "글의 내용과 일치하지 않는 것을 고르세요.", "choices": ["1867년 바르샤바에서 태어났다.", "소르본에서 물리학과 수학을 공부했다.", "1903년 여성 최초로 노벨상을 받았다.", "1911년 두 번째 노벨상을 물리학 분야에서 받았다."], "answer": 3, "points": 4, "explanation": "'In 1911, she won a second Nobel Prize, this time in chemistry.' → 두 번째는 화학상" },
-    { "id": "r6", "section": "reading", "difficulty": 3, "type": "mc", "passageId": "p2", "prompt": "마지막 문장이 뜻하는 것으로 알맞은 것은 무엇인가요?", "choices": ["그녀는 노벨상을 가장 많이 받은 사람이다.", "서로 다른 두 과학 분야에서 노벨상을 받은 사람은 지금도 그녀뿐이다.", "그녀는 과학 분야 노벨상을 처음 만든 사람이다.", "그녀 이후로 여성 과학자는 노벨상을 받지 못했다."], "answer": 1, "points": 4, "explanation": "'the only person to have won Nobel Prizes in two different sciences' → 두 과학 분야(물리학·화학)에서 노벨상을 받은 유일한 사람" },
-
-    { "id": "w1", "section": "writing", "difficulty": 1, "type": "write", "prompt": "우리말 뜻에 맞는 영어 단어를 쓰세요.", "stimulus": "효율적인", "hint": "e _ _ _ _ _ _ _ t", "answer": "efficient", "points": 4, "explanation": "효율적인 = efficient (부사 efficiently)" },
-    { "id": "w2", "section": "writing", "difficulty": 2, "type": "write", "prompt": "괄호 안의 단어를 알맞은 형태로 바꿔 빈칸에 쓰세요.", "stimulus": "The boy ______ by the window is my brother. (stand)", "answer": "standing", "accept": ["The boy standing by the window is my brother"], "points": 4, "explanation": "창가에 '서 있는' 소년 → 능동의 현재분사 standing이 뒤에서 명사를 꾸민다." },
-    { "id": "w3", "section": "writing", "difficulty": 3, "type": "write", "prompt": "주어진 말을 바르게 배열하여 문장을 쓰세요.  (그녀가 더 열심히 공부했다면, 시험에 합격했을 텐데.)", "stimulus": "( had / she / studied harder / if / , she would have passed the exam )", "answer": "If she had studied harder, she would have passed the exam.", "accept": ["If she had studied harder she would have passed the exam"], "points": 4, "explanation": "가정법 과거완료: If + 주어 + had p.p. ~, 주어 + would have p.p." },
-    { "id": "w4", "section": "writing", "difficulty": 3, "type": "write", "prompt": "우리말에 맞게 영어 문장을 쓰세요.  <조건> It ~ for ~ to 구문을 사용할 것", "stimulus": "내가 그 문제를 푸는 것은 어렵다.", "answer": "It is difficult for me to solve the problem.", "accept": ["It's difficult for me to solve the problem", "It is hard for me to solve the problem", "It's hard for me to solve the problem", "It is difficult for me to solve that problem", "It's difficult for me to solve that problem", "It is hard for me to solve that problem", "It's hard for me to solve that problem", "It is difficult for me to solve this problem", "It is hard for me to solve this problem"], "points": 4, "explanation": "가주어 It + 형용사 + for + 의미상 주어 + to부정사(진주어)" }
-  ]
+    {
+      "id": "v1",
+      "section": "vocab",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "단어의 뜻을 고르세요.",
+      "stimulus": "efficiently",
+      "choices": [
+        "천천히",
+        "우연히",
+        "효율적으로",
+        "정확하지 않게",
+        "규칙적으로"
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "efficiently = 효율적으로 (형용사 efficient 효율적인)",
+      "learningTarget": {
+        "label": "어휘·문맥: efficiently",
+        "concept": "어휘·문맥: efficiently",
+        "point": "efficiently = 효율적으로 (형용사 efficient 효율적인)",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v2",
+      "section": "vocab",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "문장 속 switch의 뜻으로 알맞은 것을 고르세요.",
+      "stimulus": "The brain switches quickly from one task to another.",
+      "choices": [
+        "포기하다",
+        "기록하다",
+        "저장하다",
+        "축적하다",
+        "전환하다, 바꾸다"
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "switch from A to B = A에서 B로 전환하다",
+      "learningTarget": {
+        "label": "어휘·문맥: The brain switches quickly from one task to another.",
+        "concept": "어휘·문맥: The brain switches quickly from one task to another.",
+        "point": "switch from A to B = A에서 B로 전환하다",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v3",
+      "section": "vocab",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "문맥상 빈칸에 알맞은 단어를 고르세요.",
+      "stimulus": "At that time, women were not ____ to attend university, so many of them could not get higher education.",
+      "choices": [
+        "forced",
+        "allowed",
+        "afraid",
+        "eager",
+        "required"
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "많은 여성이 고등 교육을 받지 못했다 → 대학에 다니는 것이 허락되지(allowed) 않았다. be allowed to ~ = ~하는 것이 허용되다",
+      "learningTarget": {
+        "label": "어휘·문맥: At that time, women were not ____ to attend university, so many of them could not get higher education.",
+        "concept": "어휘·문맥: At that time, women were not ____ to attend university, so many of them could not get higher education.",
+        "point": "많은 여성이 고등 교육을 받지 못했다 → 대학에 다니는 것이 허락되지(allowed) 않았다. be allowed to ~ = ~하는 것이 허용되다",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v4",
+      "section": "vocab",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "다음 설명에 알맞은 단어를 고르세요.",
+      "stimulus": "a strong feeling of wanting to know or learn about something",
+      "choices": [
+        "anxiety",
+        "jealousy",
+        "patience",
+        "curiosity",
+        "gratitude"
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "무언가를 알고 배우고 싶은 강한 마음 = curiosity(호기심) (anxiety 불안, jealousy 질투, patience 인내)",
+      "learningTarget": {
+        "label": "어휘·문맥: a strong feeling of wanting to know or learn about something",
+        "concept": "어휘·문맥: a strong feeling of wanting to know or learn about something",
+        "point": "무언가를 알고 배우고 싶은 강한 마음 = curiosity(호기심) (anxiety 불안, jealousy 질투, patience 인내)",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v5",
+      "section": "vocab",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 단어를 고르세요.",
+      "choices": [
+        "replaced",
+        "repeated",
+        "ignored",
+        "preserved",
+        "folded"
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "낡아 부정확한 지도를 새 도로가 있는 지도로 교체했다는 맥락이므로 replaced입니다. repeat는 반복하다, ignore는 무시하다, preserve는 보존하다로 교체 행위와 다릅니다.",
+      "stimulus": "The old map was no longer accurate, so the guide ____ it with one showing the new roads.",
+      "learningTarget": {
+        "label": "어휘·문맥: The old map was no longer accurate, so the guide ____ it with one showing the new roads.",
+        "concept": "어휘·문맥: The old map was no longer accurate, so the guide ____ it with one showing the new roads.",
+        "point": "낡아 부정확한 지도를 새 도로가 있는 지도로 교체했다는 맥락이므로 replaced입니다. repeat는 반복하다, ignore는 무시하다, preserve는 보존하다로 교체 행위와 다릅니다.",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "g1",
+      "section": "grammar",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "The man ____ car was stolen called the police.",
+      "choices": [
+        "who",
+        "which",
+        "whose",
+        "whom",
+        "where"
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "'그의 차가' 도난당한 남자 → 소유격 관계대명사 whose + 명사(car)",
+      "learningTarget": {
+        "label": "어법: '그의 차가' 도난당한 남자 ",
+        "concept": "어법: '그의 차가' 도난당한 남자 ",
+        "point": "'그의 차가' 도난당한 남자 → 소유격 관계대명사 whose + 명사(car)",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g2",
+      "section": "grammar",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "If she had studied harder for last week’s exam, she ____ it.",
+      "choices": [
+        "will pass",
+        "passes",
+        "had pass",
+        "would have pass",
+        "would have passed"
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "가정법 과거완료(과거 사실의 반대): If + had p.p., would have p.p.",
+      "learningTarget": {
+        "label": "어법: 가정법 과거완료(과거 사실의 반대): If + had p.p., would have p.p.",
+        "concept": "어법: 가정법 과거완료(과거 사실의 반대): If + had p.p., would have p.p.",
+        "point": "가정법 과거완료(과거 사실의 반대): If + had p.p., would have p.p.",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g3",
+      "section": "grammar",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "____ tired, I went to bed early.",
+      "choices": [
+        "Feel",
+        "Feeling",
+        "Felt",
+        "To feel",
+        "Felt being"
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "이유의 분사구문 (= Because I felt tired) → 주어 I가 피곤함을 '느끼는' 능동 → Feeling",
+      "learningTarget": {
+        "label": "어법: 이유의 분사구문 (= Because I felt tired) ",
+        "concept": "어법: 이유의 분사구문 (= Because I felt tired) ",
+        "point": "이유의 분사구문 (= Because I felt tired) → 주어 I가 피곤함을 '느끼는' 능동 → Feeling",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g4",
+      "section": "grammar",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "I visited Paris, ____ is famous for the Eiffel Tower.",
+      "choices": [
+        "that",
+        "what",
+        "where",
+        "which",
+        "whom"
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "콤마 뒤 계속적 용법 + 주어 역할 → which. that은 계속적 용법에 쓸 수 없고, where 뒤에는 완전한 문장이 와야 한다.",
+      "learningTarget": {
+        "label": "어법: 콤마 뒤 계속적 용법 + 주어 역할 ",
+        "concept": "어법: 콤마 뒤 계속적 용법 + 주어 역할 ",
+        "point": "콤마 뒤 계속적 용법 + 주어 역할 → which. that은 계속적 용법에 쓸 수 없고, where 뒤에는 완전한 문장이 와야 한다.",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g5",
+      "section": "grammar",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "Not only ____ she speak English, but she also speaks French.",
+      "choices": [
+        "does",
+        "do",
+        "doing",
+        "is",
+        "has"
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "부정어 Not only가 문장 앞에 오면 도치 → 조동사 + 주어. 현재·3인칭 단수이므로 does she speak",
+      "learningTarget": {
+        "label": "어법: 부정어 Not only가 문장 앞에 오면 도치 ",
+        "concept": "어법: 부정어 Not only가 문장 앞에 오면 도치 ",
+        "point": "부정어 Not only가 문장 앞에 오면 도치 → 조동사 + 주어. 현재·3인칭 단수이므로 does she speak",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g6",
+      "section": "grammar",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "어법상 틀린 문장을 고르세요.",
+      "choices": [
+        "The news was surprising to everyone.",
+        "Each of the students has a laptop.",
+        "I am used to get up early.",
+        "She suggested that he see a doctor.",
+        "They avoided making the same mistake."
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "be used to + 동명사(~에 익숙하다) → I am used to getting up early. (used to + 동사원형은 '~하곤 했다')",
+      "learningTarget": {
+        "label": "어법: be used to + 동명사(~에 익숙하다) ",
+        "concept": "어법: be used to + 동명사(~에 익숙하다) ",
+        "point": "be used to + 동명사(~에 익숙하다) → I am used to getting up early. (used to + 동사원형은 '~하곤 했다')",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "r1",
+      "section": "reading",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "글의 목적으로 가장 적절한 것을 고르세요.",
+      "passageId": "p1",
+      "choices": [
+        "동아리 가입 규칙을 강화하려고",
+        "활동 박람회 취소를 통보하려고",
+        "신입생에게 회장 선거 참여를 권하려고",
+        "동아리 안내 지도에 실을 정보를 요청하려고",
+        "지난 행사 참가비를 환불하려고"
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "신입생이 동아리를 찾기 어렵다는 문제에 대해 소개·담당자 정보를 요청합니다. 가입 규칙 변경은 명시적으로 부정합니다.",
+      "learningTarget": {
+        "label": "글의 목적",
+        "concept": "글의 목적",
+        "point": "신입생이 동아리를 찾기 어렵다는 문제에 대해 소개·담당자 정보를 요청합니다. 가입 규칙 변경은 명시적으로 부정합니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r2",
+      "section": "reading",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "Yuna의 심경 변화로 가장 적절한 것을 고르세요.",
+      "passageId": "p2",
+      "choices": [
+        "indifferent → furious",
+        "worried → relieved",
+        "hopeful → hopeless",
+        "confident → jealous",
+        "delighted → embarrassed"
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "오류에 대한 항의를 두려워하다가 상대의 차분한 답장에 안도합니다. 오류 수정이 남아 있으므로 완벽한 해결과 혼동하지 않습니다.",
+      "learningTarget": {
+        "label": "심경 변화",
+        "concept": "심경 변화",
+        "point": "오류에 대한 항의를 두려워하다가 상대의 차분한 답장에 안도합니다. 오류 수정이 남아 있으므로 완벽한 해결과 혼동하지 않습니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r3",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "글의 주제로 가장 적절한 것을 고르세요.",
+      "passageId": "p3",
+      "choices": [
+        "the need to accept every suggestion from an experienced person",
+        "the advantage of protecting completed work from criticism",
+        "the reason rough plans should never be shown to others",
+        "the importance of spending more hours on every project",
+        "the value of seeking feedback before a project becomes costly to change"
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "수정 비용이 낮은 초기 피드백의 가치를 설명합니다. 모든 의견 수용이나 완성본 비판 회피로 일반화하면 마지막 두 문장의 제한을 놓칩니다.",
+      "learningTarget": {
+        "label": "주제·조건 구별",
+        "concept": "주제·조건 구별",
+        "point": "수정 비용이 낮은 초기 피드백의 가치를 설명합니다. 모든 의견 수용이나 완성본 비판 회피로 일반화하면 마지막 두 문장의 제한을 놓칩니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r4",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "안내에 맞는 계획으로 가장 적절한 것을 고르세요.",
+      "passageId": "p4",
+      "choices": [
+        "혼자 참가하여 5월 22일에 개요만 제출한다.",
+        "인기 노래이므로 허락 없이 배경 음악으로 쓴다.",
+        "두 명이 5월 8일까지 개요를 내고, 동의를 받은 인터뷰를 녹음한다.",
+        "방송실을 예약 없이 아무 때나 사용한다.",
+        "전문 장비가 없으므로 반드시 참가를 포기한다."
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "팀 인원·개요 마감·동의를 모두 충족하는 계획입니다. 녹음 완성본과 개요 마감을 구별해야 합니다.",
+      "learningTarget": {
+        "label": "안내문 조건 적용",
+        "concept": "안내문 조건 적용",
+        "point": "팀 인원·개요 마감·동의를 모두 충족하는 계획입니다. 녹음 완성본과 개요 마감을 구별해야 합니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r5",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "밑줄 대신 인용한 “spoke mainly to the wall”의 함축 의미로 가장 적절한 것을 고르세요.",
+      "passageId": "p5",
+      "choices": [
+        "보기 좋게 전시했지만 실제 이용자에게 필요한 정보를 효과적으로 전달하지 못했다.",
+        "벽의 재료가 소리를 흡수하여 안내 방송을 막았다.",
+        "학생들은 모든 그림보다 글을 더 좋아했다.",
+        "운동기구 대여 규칙 자체가 필요 없어졌다.",
+        "포스터 내용이 너무 쉬워 학생들이 질문을 멈췄다."
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "위치·문장 길이 때문에 필요한 순간에 읽히지 않은 안내를 비유합니다. 학생 무관심이 원인이라는 해석은 끝 문장과 반대입니다.",
+      "learningTarget": {
+        "label": "함축 의미",
+        "concept": "함축 의미",
+        "point": "위치·문장 길이 때문에 필요한 순간에 읽히지 않은 안내를 비유합니다. 학생 무관심이 원인이라는 해석은 끝 문장과 반대입니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r6",
+      "section": "reading",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "빈칸에 들어갈 말로 가장 적절한 것을 고르세요.",
+      "passageId": "p6",
+      "choices": [
+        "copy the nearest completed solution",
+        "measure learning only by finishing speed",
+        "avoid asking for help under any circumstances",
+        "attempt to retrieve a method independently",
+        "memorize the position of each answer"
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "예시를 보기 전에 스스로 방법을 떠올리는 시도가 독립 적용을 도왔다는 추론입니다. 도움 자체를 금지하거나 속도가 곧 학습이라고 해석하면 안 됩니다.",
+      "learningTarget": {
+        "label": "빈칸·인과 추론",
+        "concept": "빈칸·인과 추론",
+        "point": "예시를 보기 전에 스스로 방법을 떠올리는 시도가 독립 적용을 도왔다는 추론입니다. 도움 자체를 금지하거나 속도가 곧 학습이라고 해석하면 안 됩니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r7",
+      "section": "reading",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "주어진 문장이 들어가기에 가장 적절한 곳을 고르세요.",
+      "stimulus": "Using that pattern, the manager prepared more sandwiches for Mondays and fewer for Fridays.",
+      "passageId": "p7",
+      "choices": [
+        "(A)",
+        "(D)",
+        "(B)",
+        "(C)",
+        "(E)"
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "판매 기록으로 패턴을 확인한 뒤 수량을 조절해야 This new schedule이 구체적으로 가리키는 대상이 생깁니다. (C)는 아직 패턴을 알기 전이고 (E)는 효과가 먼저 나옵니다.",
+      "learningTarget": {
+        "label": "문장 삽입·전환과 지시어",
+        "concept": "문장 삽입·전환과 지시어",
+        "point": "판매 기록으로 패턴을 확인한 뒤 수량을 조절해야 This new schedule이 구체적으로 가리키는 대상이 생깁니다. (C)는 아직 패턴을 알기 전이고 (E)는 효과가 먼저 나옵니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r8",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "전체 흐름과 관계 없는 문장을 고르세요.",
+      "passageId": "p8",
+      "choices": [
+        "(A)",
+        "(B)",
+        "(C)",
+        "(E)",
+        "(D)"
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "토론 절차가 발언 기회를 바꾸는 흐름입니다. (D)는 속도라는 단어만 연결되고 토론 참여 기회와는 무관합니다.",
+      "learningTarget": {
+        "label": "무관한 문장",
+        "concept": "무관한 문장",
+        "point": "토론 절차가 발언 기회를 바꾸는 흐름입니다. (D)는 속도라는 단어만 연결되고 토론 참여 기회와는 무관합니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r9",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "요약문의 (A), (B)에 들어갈 말로 적절한 것을 고르세요.",
+      "stimulus": "A useful question can promote (A) attention, while factual information should support rather than (B) that attention.",
+      "passageId": "p9",
+      "choices": [
+        "brief — encourage",
+        "complete — measure",
+        "focused — replace",
+        "passive — deepen",
+        "accurate — attract"
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "질문이 주의 집중을 이끌고, 정보가 주의 자체를 대신하지 않도록 쓴다는 결론입니다. 사실 설명 전체가 나쁘다는 뜻은 아닙니다.",
+      "learningTarget": {
+        "label": "요약·대조 통합",
+        "concept": "요약·대조 통합",
+        "point": "질문이 주의 집중을 이끌고, 정보가 주의 자체를 대신하지 않도록 쓴다는 결론입니다. 사실 설명 전체가 나쁘다는 뜻은 아닙니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r10",
+      "section": "reading",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "글에 근거한 판단으로 가장 적절한 것을 고르세요.",
+      "passageId": "p10",
+      "choices": [
+        "알림의 효과를 판단하려면 과제 길이 등 다른 조건도 고려해야 한다.",
+        "제출률이 높아졌으므로 알림 효과가 완전히 입증되었다.",
+        "교장은 새 도구가 절대로 효과 없다고 결론 내렸다.",
+        "학교 축제는 항상 숙제 제출률을 높인다.",
+        "시범 수업을 길게 할수록 비교 조건은 중요하지 않다."
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "비교 기간의 과제·학교 행사가 달라 한 요인의 효과로 단정할 수 없습니다. 추가 시험 요청과 효과 부정은 구별합니다.",
+      "learningTarget": {
+        "label": "추론·결과의 범위",
+        "concept": "추론·결과의 범위",
+        "point": "비교 기간의 과제·학교 행사가 달라 한 요인의 효과로 단정할 수 없습니다. 추가 시험 요청과 효과 부정은 구별합니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "w1",
+      "section": "writing",
+      "difficulty": 1,
+      "type": "write",
+      "prompt": "관계절을 과거분사구로 줄여 같은 뜻의 문장을 쓰세요. The pictures로 시작하고 taken을 사용하세요.",
+      "stimulus": "The pictures which were taken by Mina are beautiful.",
+      "answer": "The pictures taken by Mina are beautiful.",
+      "accept": [],
+      "points": 4,
+      "explanation": "사진은 찍는 주체가 아니라 찍힌 대상이므로 taken by Mina가 pictures를 수식합니다. 주절의 동사는 are이며 그대로 유지합니다.",
+      "rubric": [
+        "which were를 생략하고 taken by Mina 구성 (2점)",
+        "The pictures·are beautiful의 주절 의미 유지 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWords": 7,
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "과거분사의 명사 수식 전환",
+        "concept": "과거분사의 명사 수식 전환",
+        "point": "사진은 찍는 주체가 아니라 찍힌 대상이므로 taken by Mina가 pictures를 수식합니다. 주절의 동사는 are이며 그대로 유지합니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    },
+    {
+      "id": "w2",
+      "section": "writing",
+      "difficulty": 2,
+      "type": "write",
+      "prompt": "같은 뜻이 되도록 문장을 바꾸세요. This box로 시작하고 not, light, enough를 각각 한 번 사용하세요.",
+      "stimulus": "This box is too heavy for me to lift.",
+      "answer": "This box is not light enough for me to lift.",
+      "accept": [],
+      "points": 4,
+      "explanation": "너무 무거워 들 수 없다는 뜻을 들 만큼 충분히 가볍지 않다고 바꿉니다. not light enough와 for me to lift를 함께 유지해야 합니다.",
+      "rubric": [
+        "is not light enough 구조 구성 (2점)",
+        "for me to lift로 의미상 주어·동작 유지 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWords": 10,
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "too ~ to와 not ~ enough to 전환",
+        "concept": "too ~ to와 not ~ enough to 전환",
+        "point": "너무 무거워 들 수 없다는 뜻을 들 만큼 충분히 가볍지 않다고 바꿉니다. not light enough와 for me to lift를 함께 유지해야 합니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    },
+    {
+      "id": "w3",
+      "section": "writing",
+      "difficulty": 2,
+      "type": "write",
+      "prompt": "두 절의 인과관계를 유지해 바꾸세요. Because로 시작하고 한 문장으로 쓰세요.",
+      "stimulus": "I was tired, so I stopped working.",
+      "answer": "Because I was tired, I stopped working.",
+      "accept": [
+        "Because I was tired I stopped working."
+      ],
+      "points": 4,
+      "explanation": "이유인 I was tired를 Because절에 놓고 결과인 I stopped working을 주절에 둡니다. stop working은 일을 멈추다이며 stop to work로 바꾸면 의미가 달라집니다.",
+      "rubric": [
+        "Because I was tired 이유절 구성 (2점)",
+        "I stopped working 결과·동명사 의미 유지 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWords": 7,
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "이유 접속사·동명사 문장 전환",
+        "concept": "이유 접속사·동명사 문장 전환",
+        "point": "이유인 I was tired를 Because절에 놓고 결과인 I stopped working을 주절에 둡니다. stop working은 일을 멈추다이며 stop to work로 바꾸면 의미가 달라집니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    },
+    {
+      "id": "w4",
+      "section": "writing",
+      "difficulty": 3,
+      "type": "write",
+      "prompt": "우리말을 영작하세요. If로 시작하고 leave, catch를 알맞은 형태로, would를 한 번 사용하세요.",
+      "stimulus": "그가 더 일찍 떠났더라면, 그 버스를 탔을 텐데.",
+      "answer": "If he had left earlier, he would have caught the bus.",
+      "accept": [
+        "If he had left earlier he would have caught the bus."
+      ],
+      "points": 4,
+      "explanation": "과거의 사실에 반대되는 가정이므로 If + had left, would have caught를 씁니다. leave–left–left와 catch–caught–caught의 형태도 확인합니다.",
+      "rubric": [
+        "If he had left earlier 가정절 구성 (2점)",
+        "he would have caught the bus 결과절 구성 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWords": 11,
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "가정법 과거완료 영작",
+        "concept": "가정법 과거완료 영작",
+        "point": "과거의 사실에 반대되는 가정이므로 If + had left, would have caught를 씁니다. leave–left–left와 catch–caught–caught의 형태도 확인합니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    }
+  ],
+  "revision": "2026-12-06",
+  "reference": {
+    "title": "2025년 9월 고1 전국연합학력평가 영어",
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20250903/go1/eng_1_mun_11LNMPIC.pdf"
+  },
+  "profile": "내신 준비 문항 60점 + 모의고사형 독해 40점. 공식 기출의 유형을 참고해 새로 만든 단축 진단이며, 듣기·전체 모의고사 시간 운용·수능 등급은 측정하지 않습니다. 검수 후 사용해주세요."
 }

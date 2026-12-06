@@ -1,50 +1,661 @@
 {
-  "id": "h3-A",
+  "id": "h3-A-v20261206",
   "grade": "고3",
   "form": "A",
   "title": "고3 레벨테스트 A형",
-  "description": "초급~중급: 수능 기본 어휘·숙어((A)/(B) 고르기 포함), 관계대명사·동명사·미래 수동태·I wish·as if·It ~ that 강조·수 일치, 실패에 관한 글(요지·추론)·마라톤 안내문 읽기",
-  "timeMinutes": 40,
+  "description": "기본~응용: 내신 학습 준비도(어휘·어법·문장 전환·조건 영작)와 모의고사형 독해(목적·심경·요지·조건·함축·빈칸·삽입·무관문장·요약·추론)를 함께 확인합니다.",
+  "timeMinutes": 50,
   "passages": [
     {
       "id": "p1",
-      "title": "Learning from Failure",
-      "text": "Failure is often seen as something to avoid at all costs.\nHowever, many successful people say that their failures taught them more than their successes.\nWhen we fail, we are forced to look at what went wrong and find better ways.\nThomas Edison reportedly tested thousands of materials before he found one that worked for the light bulb.\nInstead of fearing failure, we should treat it as a valuable step toward success."
+      "text": "Dear Residents, The first version of our neighborhood walking map was based on routes suggested by experienced walkers. Several older residents have since pointed out steep steps and missing benches that were not marked. Before we print the revised map, we invite you to join a short route check on Sunday at ten. You may walk only part of the route, and written comments are equally welcome if you cannot attend. We are particularly interested in obstacles that are easy for a frequent walker to overlook. The aim is to make the map useful to a wider range of residents, not to identify the fastest route."
     },
     {
       "id": "p2",
-      "title": "Riverside City Marathon",
-      "text": "• Date: Sunday, November 15\n• Courses: 5 km / 10 km / Half marathon (21 km)\n• Registration: Online only, until October 31\n• Fee: 5 km – 20,000 won / 10 km – 30,000 won / Half – 40,000 won\n• All runners will receive a T-shirt and a medal.\n• Runners under 15 can join the 5 km course only."
+      "text": "On the morning of the scholarship interview, Leo discovered that the folder containing his certificates was missing. He pictured the interviewers interpreting its absence as carelessness. At the reception desk, however, he learned that the committee had already received digital copies and wanted him to discuss a project rather than repeat the documents. When he entered the room, his hands were still slightly unsteady, but he could think again about the questions he hoped to ask. What had seemed an immediate disaster had become a manageable inconvenience."
+    },
+    {
+      "id": "p3",
+      "text": "A rule can make a decision consistent without making it appropriate in every case. Consider a library that charges the same late fee for every borrowed item. The rule is easy to explain and prevents favoritism, yet a resident whose only bus was canceled may face a barrier that other readers do not. A carefully defined exception need not destroy fairness. It can acknowledge a relevant difference while requiring the same evidence from anyone in the same situation. The challenge is to distinguish a principled exception from a private favor, rather than to assume that any departure from identical treatment is unfair."
+    },
+    {
+      "id": "p4",
+      "text": "Public Data Fellowship\nThis six-week program is open to final-year high school students interested in explaining local statistics to the public. Applicants need not know programming, but they must submit a one-page interpretation of the provided chart. The program meets online on Wednesdays and in person on two Saturdays. Participants must attend both Saturday sessions. Travel support is available only for those who apply for it before accepting a place. Each participant will produce an original public guide; copying a published guide as a final project is not allowed. Applications close on October 6."
+    },
+    {
+      "id": "p5",
+      "text": "A school compared its reading scores with those of a neighboring school and celebrated a small advantage. A teacher asked whether the students had taken the same version under similar conditions. She also wanted to know how widely scores varied within each school. \"We are trying to describe a landscape with one height measurement,\" she said. An average could begin a useful conversation, but it could not show whether most students were close to that average or whether two very different groups happened to balance each other."
+    },
+    {
+      "id": "p6",
+      "text": "An explanation that fits everything we already know may feel convincing. Yet several different explanations can describe the same familiar facts. A useful next step is to ask what each explanation predicts in a situation not yet examined. If they predict different outcomes, the new situation gives us a way to choose between them. Repeating old observations more confidently will not do that work. What strengthens an explanation is not merely its ability to retell the past but its willingness to ______. This requires stating clearly what result would count against it before that result is known."
+    },
+    {
+      "id": "p7",
+      "text": "The university's advice page listed every available support service in alphabetical order. (A) Staff assumed this neutral arrangement would make information easy to find. (B) New students, however, often did not know the official name of the service they needed. (C) Searches for ordinary phrases such as \"I cannot afford my books\" returned no useful result. (D) Students could then begin with their situation and reach the appropriate office without first learning its title. (E) The alphabetical list remained available for users who already knew a service's name."
+    },
+    {
+      "id": "p8",
+      "text": "An explanation can become less useful when it removes every difficulty for the learner. (A) If a worked solution supplies not only each step but also the decision to use it, the learner may never practice choosing a method. (B) Gradually withholding selected hints creates room for that decision. (C) The aim is not to make learners fail without support, but to transfer responsibility as their understanding grows. (D) Some historical textbooks were printed using methods that required separate metal letters. (E) Appropriate guidance therefore changes over time instead of remaining equally detailed at every stage."
+    },
+    {
+      "id": "p9",
+      "text": "A town offered free reusable shopping bags, expecting residents to use fewer disposable ones. Many bags were taken home, but follow-up conversations showed that they were often forgotten on the next shopping trip. A later trial placed a small reminder near the place where residents kept their keys. Those residents brought bags more often. The original program had increased possession of an alternative without ensuring that the alternative was available at the moment of choice. The later trial addressed the link between intention and timely use rather than simply distributing more objects."
+    },
+    {
+      "id": "p10",
+      "text": "A school found that students who borrowed more library books tended to score higher in reading. Some members of the school board proposed requiring every student to borrow five books a week. The librarian supported wider access to books but questioned the proposed conclusion. Skilled readers might naturally borrow more, and family support could influence both borrowing and performance. She suggested a smaller trial that provided time and help for actual reading, not merely a target for checking books out. The observed association was a reason to investigate, not yet a complete explanation of what produced the scores."
     }
   ],
   "items": [
-    { "id": "v1", "section": "vocab", "difficulty": 1, "type": "mc", "prompt": "단어의 뜻을 고르세요.", "stimulus": "valuable", "choices": ["위험한", "소중한, 가치 있는", "쓸모없는", "값싼"], "answer": 1, "points": 4, "explanation": "valuable = 소중한, 가치 있는 (쓸모없는 useless, 값싼 cheap)" },
-    { "id": "v2", "section": "vocab", "difficulty": 1, "type": "mc", "prompt": "단어의 뜻을 고르세요.", "stimulus": "registration", "choices": ["등록, 신청", "취소", "대회", "결과"], "answer": 0, "points": 4, "explanation": "registration = 등록, 신청 (동사 register)" },
-    { "id": "v3", "section": "vocab", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 단어를 고르세요.", "stimulus": "We were ____ to cancel the trip because of the storm.", "choices": ["allowed", "excited", "forced", "pleased"], "answer": 2, "points": 4, "explanation": "폭풍 때문에 → 여행을 취소할 수밖에 없었다(be forced to ~ = 어쩔 수 없이 ~하다)" },
-    { "id": "v4", "section": "vocab", "difficulty": 2, "type": "mc", "prompt": "다음 설명에 알맞은 단어를 고르세요.", "stimulus": "to stay away from something or someone", "choices": ["approach", "accept", "attend", "avoid"], "answer": 3, "points": 4, "explanation": "무엇·누구에게서 멀리 떨어져 있다 = avoid(피하다) (approach 다가가다, attend 참석하다)" },
-    { "id": "v5", "section": "vocab", "difficulty": 2, "type": "mc", "prompt": "at all costs와 뜻이 가장 가까운 것을 고르세요.", "stimulus": "something to avoid at all costs", "choices": ["no matter what", "by mistake", "for free", "at last"], "answer": 0, "points": 4, "explanation": "at all costs = 무슨 수를 써서라도 ≒ no matter what (by mistake 실수로, for free 무료로, at last 마침내)" },
-    { "id": "v6", "section": "vocab", "difficulty": 3, "type": "mc", "prompt": "문맥상 단어의 쓰임이 어색한 문장을 고르세요.", "choices": ["He was humble even after winning the award.", "The company went bankrupt because its profits rose sharply.", "The plan was flexible enough to change.", "She remained calm during the emergency."], "answer": 1, "points": 4, "explanation": "이익이 급격히 늘어서(rose sharply) 파산했다(went bankrupt)는 어색하다. → its profits fell sharply" },
-    { "id": "v7", "section": "vocab", "difficulty": 3, "type": "mc", "prompt": "(A), (B)에 들어갈 말이 바르게 짝지어진 것을 고르세요.", "stimulus": "Instead of (A) [fearing / welcoming] failure, we should (B) [treat / ignore] it as a valuable step toward success.", "choices": ["fearing – treat", "fearing – ignore", "welcoming – treat", "welcoming – ignore"], "answer": 0, "points": 4, "explanation": "(A) Instead of(~ 대신에) 뒤 → 실패를 두려워하는(fearing) 대신 (B) 성공으로 가는 소중한 단계로 여겨야(treat A as B) 한다." },
-    { "id": "v8", "section": "vocab", "difficulty": 3, "type": "mc", "prompt": "빈칸에 알맞은 단어를 고르세요.", "stimulus": "The results were ____: some were good, and some were bad.", "choices": ["perfect", "mixed", "terrible", "identical"], "answer": 1, "points": 4, "explanation": "좋은 것도 나쁜 것도 있었다 → 결과가 엇갈렸다(mixed) (identical 똑같은)" },
-
-    { "id": "g1", "section": "grammar", "difficulty": 1, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "He tested many materials before he found one ____ worked.", "choices": ["that", "what", "who", "where"], "answer": 0, "points": 4, "explanation": "선행사 one(= a material) + 주격 관계대명사 that" },
-    { "id": "g2", "section": "grammar", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "Instead of ____ failure, treat it as a lesson.", "choices": ["fear", "fearing", "to fear", "feared"], "answer": 1, "points": 4, "explanation": "전치사 of 뒤 → 동명사 fearing" },
-    { "id": "g3", "section": "grammar", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "T-shirts ____ to all runners after the race.", "choices": ["give", "will give", "will be given", "giving"], "answer": 2, "points": 4, "explanation": "티셔츠는 '주어지는' 것 → 미래 수동태 will be given" },
-    { "id": "g4", "section": "grammar", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "I wish I ____ more time to practice.", "choices": ["have", "will have", "having", "had"], "answer": 3, "points": 4, "explanation": "I wish + 가정법 과거(현재 이루기 어려운 소망) → had" },
-    { "id": "g5", "section": "grammar", "difficulty": 3, "type": "mc", "prompt": "어법상 틀린 문장을 고르세요.", "choices": ["Failure teaches us more than success does.", "It is important that he be on time.", "The number of runners have increased.", "Having finished the race, she drank some water."], "answer": 2, "points": 4, "explanation": "The number of ~는 단수 취급 → The number of runners has increased." },
-    { "id": "g6", "section": "grammar", "difficulty": 3, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "She looked at me as if she ____ me, but we had never met.", "choices": ["knows", "knew", "has known", "will know"], "answer": 1, "points": 4, "explanation": "as if + 가정법 과거(사실은 모르는데 아는 것처럼) → knew" },
-    { "id": "g7", "section": "grammar", "difficulty": 3, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "It was my brother ____ broke the window.", "choices": ["what", "which", "that", "where"], "answer": 2, "points": 4, "explanation": "It is/was ~ that … 강조 구문 → 창문을 깬 것은 바로 내 남동생(형)이었다. 사람을 강조할 때 that 대신 who도 쓸 수 있다." },
-
-    { "id": "r1", "section": "reading", "difficulty": 2, "type": "mc", "passageId": "p1", "prompt": "글의 요지로 알맞은 것은 무엇인가요?", "choices": ["실패는 무슨 수를 써서라도 피해야 한다.", "성공한 사람은 실패를 숨긴다.", "실패를 두려워하지 말고 성공으로 가는 소중한 단계로 여겨야 한다.", "에디슨은 한 번도 실패하지 않았다."], "answer": 2, "points": 4, "explanation": "통념(실패는 피해야 한다) → However 실패가 더 많이 가르쳐 준다 → 마지막 문장이 요지" },
-    { "id": "r2", "section": "reading", "difficulty": 2, "type": "mc", "passageId": "p1", "prompt": "글에 따르면 실패했을 때 우리는 무엇을 하게 되나요?", "choices": ["더 이상 도전하지 않게 된다.", "무엇이 잘못되었는지 살피고 더 나은 방법을 찾게 된다.", "다른 사람을 탓하게 된다.", "운이 좋아진다."], "answer": 1, "points": 4, "explanation": "'When we fail, we are forced to look at what went wrong and find better ways.'" },
-    { "id": "r3", "section": "reading", "difficulty": 3, "type": "mc", "passageId": "p1", "prompt": "에디슨의 예가 뒷받침하는 내용으로 알맞은 것은 무엇인가요?", "choices": ["발명은 한 번에 이루어진다.", "전구는 위험한 발명품이다.", "재료가 비쌀수록 결과가 좋다.", "여러 번의 실패를 거쳐 성공에 이를 수 있다."], "answer": 3, "points": 4, "explanation": "수천 가지 재료를 시험한(실패를 거듭한) 끝에 맞는 재료를 찾았다 → 실패가 성공으로 가는 단계라는 주장의 근거" },
-    { "id": "r4", "section": "reading", "difficulty": 1, "type": "mc", "passageId": "p2", "prompt": "마라톤 대회가 열리는 날은 언제인가요?", "choices": ["10월 31일 토요일", "11월 15일 일요일", "11월 16일 월요일", "11월 15일 토요일"], "answer": 1, "points": 4, "explanation": "'Date: Sunday, November 15' 10월 31일은 등록 마감일이다." },
-    { "id": "r5", "section": "reading", "difficulty": 2, "type": "mc", "passageId": "p2", "prompt": "15세인 학생이 10km 코스에 참가할 때 내야 하는 참가비는 얼마인가요?", "choices": ["20,000원", "40,000원", "30,000원", "무료"], "answer": 2, "points": 4, "explanation": "15세는 15세 '미만(under 15)'이 아니므로 10km 코스에 참가할 수 있다. '10 km – 30,000 won'" },
-    { "id": "r6", "section": "reading", "difficulty": 3, "type": "mc", "passageId": "p2", "prompt": "안내문의 내용과 일치하지 않는 것을 고르세요.", "choices": ["온라인으로만 등록할 수 있다.", "모든 참가자에게 티셔츠와 메달을 준다.", "15세 미만은 5km 코스에만 참가할 수 있다.", "하프 코스 참가비는 30,000원이다."], "answer": 3, "points": 4, "explanation": "'Half – 40,000 won' → 하프 코스는 40,000원" },
-
-    { "id": "w1", "section": "writing", "difficulty": 1, "type": "write", "prompt": "우리말 뜻에 맞는 영어 단어를 쓰세요.", "stimulus": "피하다", "hint": "a _ _ _ d", "answer": "avoid", "points": 4, "explanation": "피하다 = avoid (avoid + 동명사: avoid making mistakes)" },
-    { "id": "w2", "section": "writing", "difficulty": 2, "type": "write", "prompt": "괄호 안의 단어를 알맞은 형태로 바꿔 빈칸에 쓰세요.", "stimulus": "I wish I ______ how to swim. (know)", "answer": "knew", "accept": ["I wish I knew how to swim"], "points": 4, "explanation": "I wish + 가정법 과거 → know의 과거형 knew" },
-    { "id": "w3", "section": "writing", "difficulty": 3, "type": "write", "prompt": "주어진 말을 바르게 배열하여 문장을 쓰세요.  (실패를 두려워하는 대신, 그것을 소중한 단계로 여겨라.)", "stimulus": "( of / instead / fearing failure / , treat it as a valuable step )", "answer": "Instead of fearing failure, treat it as a valuable step.", "accept": ["Instead of fearing failure treat it as a valuable step"], "points": 4, "explanation": "Instead of + 동명사(~하는 대신), 명령문 treat A as B(A를 B로 여겨라)" },
-    { "id": "w4", "section": "writing", "difficulty": 3, "type": "write", "prompt": "우리말에 맞게 영어 문장을 쓰세요.  <조건> as if를 사용할 것", "stimulus": "그는 마치 모든 것을 아는 것처럼 말한다.", "answer": "He talks as if he knew everything.", "accept": ["He speaks as if he knew everything"], "points": 4, "explanation": "사실은 다 알지 못한다 → as if + 가정법 과거 knew" }
-  ]
+    {
+      "id": "v1",
+      "section": "vocab",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "단어의 뜻을 고르세요.",
+      "stimulus": "valuable",
+      "choices": [
+        "위험한",
+        "쓸모없는",
+        "값싼",
+        "소중한, 가치 있는",
+        "흔한"
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "valuable = 소중한, 가치 있는 (쓸모없는 useless, 값싼 cheap)",
+      "learningTarget": {
+        "label": "어휘·문맥: valuable",
+        "concept": "어휘·문맥: valuable",
+        "point": "valuable = 소중한, 가치 있는 (쓸모없는 useless, 값싼 cheap)",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v2",
+      "section": "vocab",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "단어의 뜻을 고르세요.",
+      "stimulus": "registration",
+      "choices": [
+        "등록, 신청",
+        "취소",
+        "대회",
+        "결과",
+        "설명"
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "registration = 등록, 신청 (동사 register)",
+      "learningTarget": {
+        "label": "어휘·문맥: registration",
+        "concept": "어휘·문맥: registration",
+        "point": "registration = 등록, 신청 (동사 register)",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v3",
+      "section": "vocab",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 단어를 고르세요.",
+      "stimulus": "We were ____ to cancel the trip because of the storm.",
+      "choices": [
+        "allowed",
+        "excited",
+        "forced",
+        "pleased",
+        "forbidden"
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "폭풍 때문에 → 여행을 취소할 수밖에 없었다(be forced to ~ = 어쩔 수 없이 ~하다)",
+      "learningTarget": {
+        "label": "어휘·문맥: We were ____ to cancel the trip because of the storm.",
+        "concept": "어휘·문맥: We were ____ to cancel the trip because of the storm.",
+        "point": "폭풍 때문에 → 여행을 취소할 수밖에 없었다(be forced to ~ = 어쩔 수 없이 ~하다)",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v4",
+      "section": "vocab",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "다음 설명에 알맞은 단어를 고르세요.",
+      "stimulus": "to stay away from something or someone",
+      "choices": [
+        "approach",
+        "accept",
+        "attend",
+        "preserve",
+        "avoid"
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "무엇·누구에게서 멀리 떨어져 있다 = avoid(피하다) (approach 다가가다, attend 참석하다)",
+      "learningTarget": {
+        "label": "어휘·문맥: to stay away from something or someone",
+        "concept": "어휘·문맥: to stay away from something or someone",
+        "point": "무엇·누구에게서 멀리 떨어져 있다 = avoid(피하다) (approach 다가가다, attend 참석하다)",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v5",
+      "section": "vocab",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "at all costs와 뜻이 가장 가까운 것을 고르세요.",
+      "stimulus": "something to avoid at all costs",
+      "choices": [
+        "by mistake",
+        "no matter what",
+        "for free",
+        "at last",
+        "with great care"
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "at all costs = 무슨 수를 써서라도 ≒ no matter what (by mistake 실수로, for free 무료로, at last 마침내)",
+      "learningTarget": {
+        "label": "어휘·문맥: something to avoid at all costs",
+        "concept": "어휘·문맥: something to avoid at all costs",
+        "point": "at all costs = 무슨 수를 써서라도 ≒ no matter what (by mistake 실수로, for free 무료로, at last 마침내)",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "g1",
+      "section": "grammar",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "He tested many materials before he found one ____ worked.",
+      "choices": [
+        "what",
+        "who",
+        "where",
+        "that",
+        "whom"
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "선행사 one(= a material) + 주격 관계대명사 that",
+      "learningTarget": {
+        "label": "어법: 선행사 one(= a material) + 주격 관계대명사 that",
+        "concept": "어법: 선행사 one(= a material) + 주격 관계대명사 that",
+        "point": "선행사 one(= a material) + 주격 관계대명사 that",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g2",
+      "section": "grammar",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "Instead of ____ failure, treat it as a lesson.",
+      "choices": [
+        "fearing",
+        "fear",
+        "to fear",
+        "feared",
+        "to fearing"
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "전치사 of 뒤 → 동명사 fearing",
+      "learningTarget": {
+        "label": "어법: 전치사 of 뒤 ",
+        "concept": "어법: 전치사 of 뒤 ",
+        "point": "전치사 of 뒤 → 동명사 fearing",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g3",
+      "section": "grammar",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "According to tomorrow’s schedule, T-shirts ____ to all runners after the race.",
+      "choices": [
+        "give",
+        "will give",
+        "will be given",
+        "giving",
+        "have given"
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "티셔츠는 '주어지는' 것 → 미래 수동태 will be given",
+      "learningTarget": {
+        "label": "어법: 티셔츠는 '주어지는' 것 ",
+        "concept": "어법: 티셔츠는 '주어지는' 것 ",
+        "point": "티셔츠는 '주어지는' 것 → 미래 수동태 will be given",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g4",
+      "section": "grammar",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "I wish I ____ more time to practice.",
+      "choices": [
+        "have",
+        "will have",
+        "having",
+        "has",
+        "had"
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "I wish + 가정법 과거(현재 이루기 어려운 소망) → had",
+      "learningTarget": {
+        "label": "어법: I wish + 가정법 과거(현재 이루기 어려운 소망) ",
+        "concept": "어법: I wish + 가정법 과거(현재 이루기 어려운 소망) ",
+        "point": "I wish + 가정법 과거(현재 이루기 어려운 소망) → had",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g5",
+      "section": "grammar",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "어법상 틀린 문장을 고르세요.",
+      "choices": [
+        "Failure teaches us more than success does.",
+        "The number of runners have increased.",
+        "It is important that he be on time.",
+        "Having finished the race, she drank some water.",
+        "She avoided answering the question."
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "The number of ~는 단수 취급 → The number of runners has increased.",
+      "learningTarget": {
+        "label": "어법: The number of ~는 단수 취급 ",
+        "concept": "어법: The number of ~는 단수 취급 ",
+        "point": "The number of ~는 단수 취급 → The number of runners has increased.",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g6",
+      "section": "grammar",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "실제로는 나를 모르는 상황을 가정하여, 어법상 빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "She looked at me as if she ____ me, but we had never met.",
+      "choices": [
+        "knows",
+        "has known",
+        "will know",
+        "knew",
+        "to know"
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "as if + 가정법 과거(사실은 모르는데 아는 것처럼) → knew",
+      "learningTarget": {
+        "label": "어법: as if + 가정법 과거(사실은 모르는데 아는 것처럼) ",
+        "concept": "어법: as if + 가정법 과거(사실은 모르는데 아는 것처럼) ",
+        "point": "as if + 가정법 과거(사실은 모르는데 아는 것처럼) → knew",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "r1",
+      "section": "reading",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "글의 목적으로 가장 적절한 것을 고르세요.",
+      "passageId": "p1",
+      "choices": [
+        "가장 빠른 보행자를 선발하는 대회를 알리려고",
+        "고령 주민에게 전체 코스 완주를 의무화하려고",
+        "기존 지도의 인쇄 부수를 늘리려는 모금을 하려고",
+        "다양한 보행자의 필요를 반영할 지도 수정 점검에 참여를 요청하려고",
+        "걷지 못하는 주민의 서면 의견을 거절하려고"
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "자주 걷는 사람이 놓치는 계단·벤치 문제를 점검해 지도의 이용 대상을 넓히려는 요청입니다. 전체 완주나 속도 경쟁은 요구하지 않습니다.",
+      "learningTarget": {
+        "label": "글의 목적",
+        "concept": "글의 목적",
+        "point": "자주 걷는 사람이 놓치는 계단·벤치 문제를 점검해 지도의 이용 대상을 넓히려는 요청입니다. 전체 완주나 속도 경쟁은 요구하지 않습니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r2",
+      "section": "reading",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "Leo의 심경 변화로 가장 적절한 것을 고르세요.",
+      "passageId": "p2",
+      "choices": [
+        "indifferent → resentful",
+        "panicked → relieved",
+        "optimistic → devastated",
+        "amused → suspicious",
+        "jealous → grateful"
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "서류 분실을 재앙처럼 느끼다가 디지털 사본이 있음을 알고 대화 준비가 가능해집니다. 약간의 긴장이 남아도 전체 변화는 안도입니다.",
+      "learningTarget": {
+        "label": "심경 변화·정황 근거",
+        "concept": "심경 변화·정황 근거",
+        "point": "서류 분실을 재앙처럼 느끼다가 디지털 사본이 있음을 알고 대화 준비가 가능해집니다. 약간의 긴장이 남아도 전체 변화는 안도입니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r3",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "글의 요지로 가장 적절한 것을 고르세요.",
+      "passageId": "p3",
+      "choices": [
+        "공정한 제도는 모든 사람에게 어떤 경우에도 똑같은 결과를 줘야 한다.",
+        "규칙이 복잡할수록 사적 특혜가 사라진다.",
+        "대중교통 이용자에게는 모든 도서관 규칙을 면제해야 한다.",
+        "예외는 판단 없이 자동으로 허용해야 한다.",
+        "관련 차이를 일관된 근거로 고려하는 예외는 공정성과 양립할 수 있다."
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "원칙 있는 예외와 사적 특혜를 구별하며, 같은 상황에 같은 증거 기준을 적용해야 한다는 주장입니다. 모든 예외 허용이나 모든 동일 대우 부정이 아닙니다.",
+      "learningTarget": {
+        "label": "요지·대조와 한정",
+        "concept": "요지·대조와 한정",
+        "point": "원칙 있는 예외와 사적 특혜를 구별하며, 같은 상황에 같은 증거 기준을 적용해야 한다는 주장입니다. 모든 예외 허용이나 모든 동일 대우 부정이 아닙니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r4",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "안내에 맞는 지원자 계획으로 가장 적절한 것을 고르세요.",
+      "passageId": "p4",
+      "choices": [
+        "프로그래밍 경력이 있으므로 도표 해석 제출을 생략한다.",
+        "모든 모임이 온라인이라고 보고 토요일 참석을 거절한다.",
+        "프로그래밍 경험 없이 도표 해석을 제출하고 토요일 두 차례 참석할 준비를 한다.",
+        "참가 확정 수락 후에만 교통 지원을 신청한다.",
+        "기존 출판 안내서를 복사해 최종 과제로 낸다."
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "프로그래밍은 필수가 아니지만 도표 해석과 대면 토요일 참석은 필수입니다. 교통비 신청은 참가 수락 전이라는 시간 조건도 구별해야 합니다.",
+      "learningTarget": {
+        "label": "안내문 조건·부정 정보",
+        "concept": "안내문 조건·부정 정보",
+        "point": "프로그래밍은 필수가 아니지만 도표 해석과 대면 토요일 참석은 필수입니다. 교통비 신청은 참가 수락 전이라는 시간 조건도 구별해야 합니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r5",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "인용한 말의 함축 의미로 가장 적절한 것을 고르세요.",
+      "passageId": "p5",
+      "choices": [
+        "평균 하나만으로 집단의 분포와 비교 조건까지 충분히 설명할 수 없다.",
+        "측정 대상 학교는 반드시 높은 지대에 위치해야 한다.",
+        "평균 점수는 어떠한 비교에도 도움이 되지 않는다.",
+        "점수 차이가 작으면 두 학교의 모든 학생 실력이 동일하다.",
+        "한 학생의 높은 점수만으로 전체 학교의 수준을 정할 수 있다."
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "하나의 높이는 분포를 보이지 못한다는 비유입니다. 평균의 제한을 지적하면서도 대화의 출발점으로서 가치는 인정합니다.",
+      "learningTarget": {
+        "label": "함축 의미·한계 인식",
+        "concept": "함축 의미·한계 인식",
+        "point": "하나의 높이는 분포를 보이지 못한다는 비유입니다. 평균의 제한을 지적하면서도 대화의 출발점으로서 가치는 인정합니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r6",
+      "section": "reading",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "빈칸에 들어갈 말로 가장 적절한 것을 고르세요.",
+      "passageId": "p6",
+      "choices": [
+        "avoid comparison with competing accounts",
+        "reinterpret every possible outcome as support",
+        "replace a prediction with a familiar story",
+        "risk being contradicted by a new observation",
+        "collect only facts that have already been explained"
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "새 상황에서 설명별 예측을 대조하고 반대 증거 조건을 미리 밝힌다는 논리입니다. 결과를 무엇이든 지지로 재해석하면 구별 검증이 불가능합니다.",
+      "learningTarget": {
+        "label": "빈칸·논증 구조",
+        "concept": "빈칸·논증 구조",
+        "point": "새 상황에서 설명별 예측을 대조하고 반대 증거 조건을 미리 밝힌다는 논리입니다. 결과를 무엇이든 지지로 재해석하면 구별 검증이 불가능합니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r7",
+      "section": "reading",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "주어진 문장이 들어가기에 가장 적절한 곳을 고르세요.",
+      "stimulus": "To address this gap, staff added a set of everyday questions linked to the relevant services.",
+      "passageId": "p7",
+      "choices": [
+        "(A)",
+        "(D)",
+        "(B)",
+        "(C)",
+        "(E)"
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "검색 실패 사례 뒤에 상황별 질문을 연결하는 해결책이 와야 Students could then의 결과가 생깁니다. 공식 명칭을 아는 사람의 기존 경로는 마지막에 보존됩니다.",
+      "learningTarget": {
+        "label": "문장 삽입·문제 해결",
+        "concept": "문장 삽입·문제 해결",
+        "point": "검색 실패 사례 뒤에 상황별 질문을 연결하는 해결책이 와야 Students could then의 결과가 생깁니다. 공식 명칭을 아는 사람의 기존 경로는 마지막에 보존됩니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r8",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "전체 흐름과 관계 없는 문장을 고르세요.",
+      "passageId": "p8",
+      "choices": [
+        "(A)",
+        "(B)",
+        "(C)",
+        "(E)",
+        "(D)"
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "이해가 늘면 단서를 줄여 방법 선택을 학생에게 넘기는 지도 흐름입니다. (D)는 인쇄 기술 역사로 설명의 단서량과 무관합니다.",
+      "learningTarget": {
+        "label": "무관한 문장",
+        "concept": "무관한 문장",
+        "point": "이해가 늘면 단서를 줄여 방법 선택을 학생에게 넘기는 지도 흐름입니다. (D)는 인쇄 기술 역사로 설명의 단서량과 무관합니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r9",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "요약문의 (A), (B)에 들어갈 말로 적절한 것을 고르세요.",
+      "stimulus": "Having a useful alternative involves more than (A); effective support can also help its (B) when action is required.",
+      "passageId": "p9",
+      "choices": [
+        "popularity — production",
+        "quality — disposal",
+        "possession — retrieval",
+        "price — competition",
+        "variety — decoration"
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "대안을 소유(possession)하는 것과 필요 시 떠올려 가져오는 것(retrieval)을 구별합니다. 가격·품질 차이는 사례에 없습니다.",
+      "learningTarget": {
+        "label": "요약·상반 조건 통합",
+        "concept": "요약·상반 조건 통합",
+        "point": "대안을 소유(possession)하는 것과 필요 시 떠올려 가져오는 것(retrieval)을 구별합니다. 가격·품질 차이는 사례에 없습니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r10",
+      "section": "reading",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "글을 바탕으로 가장 타당하게 추론한 것을 고르세요.",
+      "passageId": "p10",
+      "choices": [
+        "대출 권수와 점수의 관련성만으로 의무 대출이 점수를 높인다고 확정할 수 없다.",
+        "대출 권수가 많으면 읽지 않아도 점수가 반드시 높아진다.",
+        "사서는 학생에게 책을 제공하는 데 반대한다.",
+        "가족 지원이 유일한 원인임이 증명되었다.",
+        "관찰된 관련성은 추가 연구의 근거로도 사용할 수 없다."
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "역인과·공통 요인이 가능해 의무 대출의 효과를 곧장 결론 내릴 수 없습니다. 관련성을 무가치하게 보는 것도 마지막 문장과 다릅니다.",
+      "learningTarget": {
+        "label": "추론·관찰과 원인",
+        "concept": "추론·관찰과 원인",
+        "point": "역인과·공통 요인이 가능해 의무 대출의 효과를 곧장 결론 내릴 수 없습니다. 관련성을 무가치하게 보는 것도 마지막 문장과 다릅니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "w1",
+      "section": "writing",
+      "difficulty": 1,
+      "type": "write",
+      "prompt": "어법상 틀린 한 단어를 고쳐 문장 전체를 쓰세요. 다른 단어는 바꾸지 마세요.",
+      "stimulus": "One of the answers are correct.",
+      "answer": "One of the answers is correct.",
+      "accept": [],
+      "points": 4,
+      "explanation": "주어의 중심은 복수명사 answers가 아니라 단수 One이므로 동사를 is로 고칩니다.",
+      "rubric": [
+        "are를 is로 수정 (2점)",
+        "나머지 요소·의미 유지 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWords": 6,
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "one of + 복수명사의 수 일치",
+        "concept": "one of + 복수명사의 수 일치",
+        "point": "주어의 중심은 복수명사 answers가 아니라 단수 One이므로 동사를 is로 고칩니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    },
+    {
+      "id": "w2",
+      "section": "writing",
+      "difficulty": 2,
+      "type": "write",
+      "prompt": "같은 뜻의 수동태로 바꾸세요. The thief로 시작하고 행위자는 생략하세요.",
+      "stimulus": "Someone saw the thief enter the house.",
+      "answer": "The thief was seen to enter the house.",
+      "accept": [],
+      "points": 4,
+      "explanation": "능동태 saw + 목적어 + 동사원형 enter를 수동태로 바꾸면 was seen to enter입니다. 수동태에서 원형 enter 앞의 to를 복원합니다.",
+      "rubric": [
+        "The thief was seen 수동태 구성 (2점)",
+        "to enter the house로 원형부정사의 수동태 전환 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWords": 8,
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "지각동사 5형식의 수동태",
+        "concept": "지각동사 5형식의 수동태",
+        "point": "능동태 saw + 목적어 + 동사원형 enter를 수동태로 바꾸면 was seen to enter입니다. 수동태에서 원형 enter 앞의 to를 복원합니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    },
+    {
+      "id": "w3",
+      "section": "writing",
+      "difficulty": 2,
+      "type": "write",
+      "prompt": "우리말을 영작하세요. What matters로 시작하고 not, but, how fast you read, how well you understand를 각각 한 번 사용하세요.",
+      "stimulus": "중요한 것은 얼마나 빨리 읽느냐가 아니라 얼마나 잘 이해하느냐이다.",
+      "answer": "What matters is not how fast you read but how well you understand.",
+      "accept": [],
+      "points": 4,
+      "explanation": "What matters가 주어이며 단수 동사 is를 씁니다. how fast you read와 how well you understand를 not A but B로 병렬 연결합니다.",
+      "rubric": [
+        "What matters is 주어절·동사 구성 (2점)",
+        "not how fast you read but how well you understand 병렬·의미 구성 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWords": 13,
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "what 명사절·not A but B 병렬",
+        "concept": "what 명사절·not A but B 병렬",
+        "point": "What matters가 주어이며 단수 동사 is를 씁니다. how fast you read와 how well you understand를 not A but B로 병렬 연결합니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    },
+    {
+      "id": "w4",
+      "section": "writing",
+      "difficulty": 3,
+      "type": "write",
+      "prompt": "우리말을 영작하세요. If로 시작하고 take, happy를 알맞은 형태로, would를 한 번 사용하세요. now를 끝에 쓰세요.",
+      "stimulus": "내가 네 충고를 받아들였더라면, 지금 더 행복할 텐데.",
+      "answer": "If I had taken your advice, I would be happier now.",
+      "accept": [
+        "If I had taken your advice I would be happier now."
+      ],
+      "points": 4,
+      "explanation": "과거의 충고 수용은 had taken, 현재의 결과는 would be happier now로 나타냅니다. would have been happier로 쓰면 현재 결과 조건을 충족하지 않습니다.",
+      "rubric": [
+        "If I had taken your advice 과거 반대 가정 (2점)",
+        "I would be happier now 현재 결과·비교급 구성 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWords": 11,
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "과거 가정·현재 결과의 혼합 가정법",
+        "concept": "과거 가정·현재 결과의 혼합 가정법",
+        "point": "과거의 충고 수용은 had taken, 현재의 결과는 would be happier now로 나타냅니다. would have been happier로 쓰면 현재 결과 조건을 충족하지 않습니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    }
+  ],
+  "revision": "2026-12-06",
+  "reference": {
+    "title": "2025년 3월 고3 전국연합학력평가 영어",
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20250326/go3/eng_mun_EH21D6QP.pdf"
+  },
+  "profile": "내신 준비 문항 60점 + 모의고사형 독해 40점. 공식 기출의 유형을 참고해 새로 만든 단축 진단이며, 듣기·전체 모의고사 시간 운용·수능 등급은 측정하지 않습니다. 검수 후 사용해주세요."
 }

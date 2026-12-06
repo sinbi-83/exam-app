@@ -32,6 +32,14 @@ import h2A from '@/data/level-tests/h2-A.json'
 import h2B from '@/data/level-tests/h2-B.json'
 import h3A from '@/data/level-tests/h3-A.json'
 import h3B from '@/data/level-tests/h3-B.json'
+import previousE6A from '@/data/level-tests/archive/20261206/e6-A.json'
+import previousE6B from '@/data/level-tests/archive/20261206/e6-B.json'
+import previousH1A from '@/data/level-tests/archive/20261206/h1-A.json'
+import previousH1B from '@/data/level-tests/archive/20261206/h1-B.json'
+import previousH2A from '@/data/level-tests/archive/20261206/h2-A.json'
+import previousH2B from '@/data/level-tests/archive/20261206/h2-B.json'
+import previousH3A from '@/data/level-tests/archive/20261206/h3-A.json'
+import previousH3B from '@/data/level-tests/archive/20261206/h3-B.json'
 
 // 학년 폴더 (주소에는 slug 를 쓴다: /materials/level-tests/e3)
 export const LEVEL_TEST_GRADES = [
@@ -75,7 +83,9 @@ export function findLevelTest(grade: string, form: string): LevelTest | null {
   return LEVEL_TESTS.find((t) => t.grade === grade && t.form === form) ?? null
 }
 export function findLevelTestById(id: string): LevelTest | null {
-  return LEVEL_TESTS.find((t) => t.id === id) ?? null
+  // 새 응시는 새 ID, 저장된 과거 응시는 당시 ID의 정의로 읽고 채점한다.
+  return LEVEL_TESTS.find((t) => t.id === id) ??
+    ([previousE6A, previousE6B, previousH1A, previousH1B, previousH2A, previousH2B, previousH3A, previousH3B] as LevelTest[]).find(t => t.id === id) ?? null
 }
 export function levelTestsOfGrade(grade: string): LevelTest[] {
   return LEVEL_TESTS.filter((t) => t.grade === grade)
@@ -158,6 +168,14 @@ export function levelTestReviewNote(grade: string): string {
 
 export function recommendLevel(form: LevelTestForm, percent: number, grade: string, score?: LevelTestScore): LevelTestRecommendation {
   const band = LEVEL_TEST_BANDS[form].find((b) => percent >= b.min) ?? LEVEL_TEST_BANDS[form][LEVEL_TEST_BANDS[form].length - 1]
+  if (grade.startsWith('고') && score?.sections.find(s => s.section === 'reading')?.max === 40) {
+    const reading = score?.sections.find(s => s.section === 'reading')
+    const writing = score?.sections.find(s => s.section === 'writing')
+    const supported = !!reading && !!writing && reading.score >= reading.max * .5 && writing.score >= writing.max * .5
+    return { band: supported ? `${band.band} 후보` : '추가 확인 필요',
+      summary: supported ? '이번 답안의 총점·독해·쓰기 수행을 함께 본 검수용 후보입니다.' : '총점과 별도로 독해·직접 쓰기의 수행을 더 확인해야 합니다.',
+      advice: '내신 준비 문항과 모의고사형 독해를 나누어 확인하고 선생님이 최종 판단합니다. 듣기·전체 모의고사 운영·수능 등급을 확정하는 결과는 아닙니다.' }
+  }
   if (levelTestReviewNote(grade) && ((form === 'A' && percent >= 65) || (form === 'B' && percent >= 60))) {
     const reading = score?.sections.find(s => s.section === 'reading')?.score ?? 0
     const writing = score?.sections.find(s => s.section === 'writing')?.score ?? 0
@@ -173,6 +191,13 @@ export function recommendLevel(form: LevelTestForm, percent: number, grade: stri
     return { band: `${band.band} 후보`, summary: '총점과 독해·쓰기 확인 조건을 충족한 참고 결과입니다. 확정 반 판정은 아닙니다.', advice: '새 지문과 영작에서 독립 적용을 확인한 뒤 선생님이 최종 반을 결정해주세요.' }
   }
   return { band: band.band, summary: band.summary, advice: bandAdvice(band, grade) }
+}
+
+export function highSchoolReadiness(test: LevelTest, score: Pick<LevelTestScore, 'sections'>): string {
+  if (!test.profile || !test.grade.startsWith('고')) return ''
+  const reading = score.sections.find(s => s.section === 'reading')
+  const school = score.sections.filter(s => s.section !== 'reading')
+  return `내신 학습 준비 문항 ${school.reduce((n,s) => n+s.score,0)}/${school.reduce((n,s) => n+s.max,0)}점 · 모의고사형 독해 ${reading?.score ?? 0}/${reading?.max ?? 0}점. 듣기·전체 시험 시간 운용·수능 등급은 이 결과로 판단하지 않습니다.`
 }
 
 // 영역별 강점·약점 (영역 백분율 기준)
@@ -195,7 +220,8 @@ export function levelTestProblems(test: LevelTest): string[] {
     if (!it.explanation) errors.push(`${it.id}: 해설 없음`)
     if (it.passageId && !passageIds.has(it.passageId)) errors.push(`${it.id}: 지문 ${it.passageId} 없음`)
     if (it.type === 'mc') {
-      if (!Array.isArray(it.choices) || it.choices.length !== 4) errors.push(`${it.id}: 보기가 4개가 아님`)
+      const choiceCount = test.grade.startsWith('고') && test.id.includes('-v20261206') ? 5 : 4
+      if (!Array.isArray(it.choices) || it.choices.length !== choiceCount) errors.push(`${it.id}: 보기가 ${choiceCount}개가 아님`)
       if (typeof it.answer !== 'number' || it.answer < 0 || it.answer >= (it.choices?.length ?? 0)) errors.push(`${it.id}: 정답 번호 이상`)
       if (it.choices && new Set(it.choices).size !== it.choices.length) errors.push(`${it.id}: 같은 보기가 있음`)
     } else if (typeof it.answer !== 'string' || !it.answer.trim()) errors.push(`${it.id}: 쓰기 모범답 없음`)

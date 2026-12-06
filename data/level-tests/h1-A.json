@@ -1,50 +1,666 @@
 {
-  "id": "h1-A",
+  "id": "h1-A-v20261206",
   "grade": "고1",
   "form": "A",
   "title": "고1 레벨테스트 A형",
-  "description": "초급~중급: 고1 기본 어휘·숙어, 자동사·관계대명사·동명사·가정법 과거·분사·수 일치, 수면 설명문·교환 요청 이메일 읽기(주제·목적·일치)",
-  "timeMinutes": 40,
+  "description": "기본~응용: 내신 학습 준비도(어휘·어법·문장 전환·조건 영작)와 모의고사형 독해(목적·심경·요지·조건·함축·빈칸·삽입·무관문장·요약·추론)를 함께 확인합니다.",
+  "timeMinutes": 45,
   "passages": [
     {
       "id": "p1",
-      "title": "Sleep and Learning",
-      "text": "Sleep is not just a time for rest.\nWhile we sleep, our brain organizes the information we learned during the day.\nThat is why students who sleep well often remember more.\nUnfortunately, many teenagers do not get enough sleep because of homework and smartphones.\nDoctors recommend that teenagers sleep eight to ten hours a night.\nIf you want to study better, start by going to bed earlier."
+      "text": "Dear Students, Our library is opening a quiet study room next Monday. Before we decide its evening hours, we need to know when you would use it. Please complete the short form on the school website by Friday. It asks about your preferred days and times, not the books you want us to buy. The results will help us make a schedule that is useful to more students. Thank you for sharing your ideas."
     },
     {
       "id": "p2",
-      "title": "Wrong Size",
-      "text": "Dear Manager,\nI bought a pair of running shoes from your online store last week.\nWhen the package arrived, I found that the shoes were the wrong size.\nI ordered size 250, but I received size 270.\nI would like to exchange them for the correct size.\nPlease let me know how to send them back.\nSincerely,\nMinho Kim"
+      "text": "Jina stood outside the classroom holding her speech notes. She had practiced at home, but now she could not remember the opening sentence. Her hands felt cold. When she finally began, her voice shook. Then a classmate smiled and nodded at her. Jina paused, took a breath, and found the next line. At the end, several students asked interested questions. Walking back to her seat, she thought, \"I would like to try this again.\""
+    },
+    {
+      "id": "p3",
+      "text": "When you learn a new word, reading its meaning once may feel enough. However, recognizing a word on a list is different from using it. Try writing a short message with the word. Then explain your message to a friend without looking at the list. You may discover that you remember the meaning but cannot choose the right form. Such small attempts reveal what still needs practice. They also give the word a place in your own experience."
+    },
+    {
+      "id": "p4",
+      "text": "School Repair Workshop\nSaturday, 10 a.m.–noon, in Room 204. Students may bring one broken desk lamp or small radio. Phones and kitchen machines are not accepted. The workshop is free, but there are only twelve places. Sign up at the school office by Thursday. Bring your item and a bag to carry it home. A teacher will guide the work, so no repair experience is needed. Students must not open their items before the session."
+    },
+    {
+      "id": "p5",
+      "text": "A student asked an art teacher which pencil would make her drawings better. The teacher placed an expensive pencil and an ordinary one on the desk. \"Both can draw a line,\" he said. \"A new tool may help, but it cannot notice the shape of a leaf for you. Before buying another pencil, spend ten minutes looking carefully at one leaf.\" Later the student wrote in her notebook, \"I had been trying to buy better eyes.\""
+    },
+    {
+      "id": "p6",
+      "text": "A science club built two paper bridges. The first looked neat because its makers copied a picture exactly. The second looked less attractive, but its makers tested it after adding each piece. They noticed weak points and changed the design. During the final test, the second bridge held more coins. The students learned that a good model is not always the one that looks finished first. It may be the one that has had more chances to ______."
+    },
+    {
+      "id": "p7",
+      "text": "Our club first planted seeds in ordinary paper cups. (A) We put the cups on a sunny shelf and watered them every day. (B) After a week, water had made the bottoms soft. (C) The roots began to push through those weak bottoms. (D) Each replacement pot had a firm base and small holes for extra water. (E) The plants grew well in their new homes."
+    },
+    {
+      "id": "p8",
+      "text": "Planning a school trip is easier when each student has a clear job. (A) One student can check the bus schedule while another finds the entrance fees. (B) Sharing these small tasks keeps one person from doing everything. (C) Students should then bring their information together before making a final plan. (D) Some birds travel thousands of kilometers to find warmer weather. (E) In this way, the class can notice missing information and make a plan everyone understands."
+    },
+    {
+      "id": "p9",
+      "text": "Two students wanted to improve their running. One ran as fast as possible on the first day and was too tired to run for the next three days. The other began with a short, comfortable distance and added a little each week. After a month, the second student was running more regularly and enjoying it more. This example does not mean effort is unimportant. It shows why a plan must be demanding enough to help us grow and manageable enough to continue."
+    },
+    {
+      "id": "p10",
+      "text": "A class placed a box near the door for questions students did not want to ask aloud. At first, only a few notes appeared. The teacher answered every note without mentioning who had written it. She also thanked students for questions about basic ideas. Soon the box filled more quickly. The class had not suddenly become less knowledgeable. Instead, students were learning that a question would lead to help rather than embarrassment."
     }
   ],
   "items": [
-    { "id": "v1", "section": "vocab", "difficulty": 1, "type": "mc", "prompt": "단어의 뜻을 고르세요.", "stimulus": "recommend", "choices": ["추천하다, 권하다", "거절하다", "기억하다", "보고하다"], "answer": 0, "points": 4, "explanation": "recommend = 추천하다, 권하다 (거절하다 refuse, 기억하다 remember, 보고하다 report)" },
-    { "id": "v2", "section": "vocab", "difficulty": 1, "type": "mc", "prompt": "단어의 뜻을 고르세요.", "stimulus": "organize", "choices": ["파괴하다", "정리하다", "잊어버리다", "복사하다"], "answer": 1, "points": 4, "explanation": "organize = 정리하다, 조직하다" },
-    { "id": "v3", "section": "vocab", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 단어를 고르세요.", "stimulus": "The shoes were the wrong size, so I asked for an ____.", "choices": ["discount", "invitation", "exchange", "address"], "answer": 2, "points": 4, "explanation": "사이즈가 틀렸다 → 교환(exchange)을 요청했다." },
-    { "id": "v4", "section": "vocab", "difficulty": 2, "type": "mc", "prompt": "다음 설명에 알맞은 단어를 고르세요.", "stimulus": "to bring or send something back to the place it came from", "choices": ["borrow", "return", "deliver", "receive"], "answer": 1, "points": 4, "explanation": "원래 있던 곳으로 되돌려 보내다 = return(반품하다, 돌려주다) (deliver 배달하다, receive 받다)" },
-    { "id": "v5", "section": "vocab", "difficulty": 2, "type": "mc", "prompt": "단어의 뜻을 고르세요.", "stimulus": "unfortunately", "choices": ["다행히", "분명히", "놀랍게도", "불행히도, 안타깝게도"], "answer": 3, "points": 4, "explanation": "unfortunately = 불행히도, 안타깝게도 (다행히 fortunately, 분명히 clearly, 놀랍게도 surprisingly)" },
-    { "id": "v6", "section": "vocab", "difficulty": 3, "type": "mc", "prompt": "문맥상 단어의 쓰임이 어색한 문장을 고르세요.", "choices": ["He was exhausted after running a marathon.", "The rumor turned out to be true.", "She is reliable, so I often worry about her promises.", "The museum attracts many visitors."], "answer": 2, "points": 4, "explanation": "믿을 만한(reliable) 사람인데 약속을 자주 걱정한다는 것은 어색하다. → so I trust her promises" },
-    { "id": "v7", "section": "vocab", "difficulty": 3, "type": "mc", "prompt": "빈칸에 알맞은 단어를 고르세요.", "stimulus": "Regular exercise can ____ the risk of heart disease.", "choices": ["reduce", "increase", "create", "ignore"], "answer": 0, "points": 4, "explanation": "규칙적인 운동은 심장병 위험을 줄일(reduce) 수 있다." },
-    { "id": "v8", "section": "vocab", "difficulty": 3, "type": "mc", "prompt": "주어진 문장과 뜻이 가장 가까운 것을 고르세요.", "stimulus": "She is likely to win the race.", "choices": ["She wants to win the race.", "She already won the race.", "She hates winning races.", "She will probably win the race."], "answer": 3, "points": 4, "explanation": "be likely to ~ = ~할 것 같다 → will probably(아마 ~할 것이다)" },
-
-    { "id": "g1", "section": "grammar", "difficulty": 1, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "The package ____ yesterday.", "choices": ["arrive", "arrived", "was arrived", "arriving"], "answer": 1, "points": 4, "explanation": "arrive는 목적어가 없는 자동사라 수동태로 쓰지 않는다 → The package arrived." },
-    { "id": "g2", "section": "grammar", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "Students ____ sleep well often remember more.", "choices": ["who", "which", "whose", "what"], "answer": 0, "points": 4, "explanation": "선행사 Students(사람) + 주격 관계대명사 who" },
-    { "id": "g3", "section": "grammar", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "I'm looking forward to ____ you again.", "choices": ["see", "seeing", "saw", "be seen"], "answer": 1, "points": 4, "explanation": "look forward to의 to는 전치사 → 뒤에 동명사 seeing" },
-    { "id": "g4", "section": "grammar", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "If I ____ more time, I would help you.", "choices": ["have", "will have", "had", "having"], "answer": 2, "points": 4, "explanation": "가정법 과거(현재 사실의 반대): If + 과거형, would + 동사원형 → had" },
-    { "id": "g5", "section": "grammar", "difficulty": 3, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "The book ____ on the desk is mine.", "choices": ["lie", "lain", "to lie", "lying"], "answer": 3, "points": 4, "explanation": "책상 위에 '놓여 있는' 책 → 능동의 현재분사 lying이 뒤에서 명사를 꾸민다 (lie – lay – lain, 현재분사 lying)" },
-    { "id": "g6", "section": "grammar", "difficulty": 3, "type": "mc", "prompt": "어법상 틀린 문장을 고르세요.", "choices": ["I found the movie boring.", "He has lived here since he was ten.", "The number of students are increasing.", "She let me use her phone."], "answer": 2, "points": 4, "explanation": "The number of ~(~의 수)는 단수 취급 → The number of students is increasing." },
-    { "id": "g7", "section": "grammar", "difficulty": 3, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "I don't know what ____ next.", "choices": ["to do", "doing", "do", "done"], "answer": 0, "points": 4, "explanation": "의문사 + to부정사 = ~해야 할지 → what to do(무엇을 해야 할지)" },
-
-    { "id": "r1", "section": "reading", "difficulty": 1, "type": "mc", "passageId": "p1", "prompt": "글의 주제로 알맞은 것은 무엇인가요?", "choices": ["스마트폰 중독의 위험", "잠과 학습의 관계", "좋은 침대 고르는 법", "꿈의 의미"], "answer": 1, "points": 4, "explanation": "자는 동안 뇌가 정보를 정리 → 잘 자는 학생이 더 많이 기억 → 공부를 잘하려면 일찍 자라." },
-    { "id": "r2", "section": "reading", "difficulty": 2, "type": "mc", "passageId": "p1", "prompt": "글에 따르면 잠자는 동안 뇌가 하는 일은 무엇인가요?", "choices": ["새로운 정보를 지운다.", "아무 일도 하지 않고 쉰다.", "낮에 배운 정보를 정리한다.", "꿈을 오래 기억한다."], "answer": 2, "points": 4, "explanation": "'While we sleep, our brain organizes the information we learned during the day.'" },
-    { "id": "r3", "section": "reading", "difficulty": 2, "type": "mc", "passageId": "p1", "prompt": "많은 십대가 잠이 부족한 까닭으로 글에 나온 것은 무엇인가요?", "choices": ["숙제와 스마트폰", "운동 부족", "카페인 음료", "밤의 소음"], "answer": 0, "points": 4, "explanation": "'many teenagers do not get enough sleep because of homework and smartphones.'" },
-    { "id": "r4", "section": "reading", "difficulty": 3, "type": "mc", "passageId": "p1", "prompt": "글쓴이가 마지막에 제안한 것은 무엇인가요?", "choices": ["낮잠을 자라.", "밤늦게 복습하라.", "잠들기 전에 스마트폰을 꺼라.", "더 일찍 잠자리에 들어라."], "answer": 3, "points": 4, "explanation": "'start by going to bed earlier.' 스마트폰을 끄라는 말은 직접 나오지 않는다." },
-    { "id": "r5", "section": "reading", "difficulty": 2, "type": "mc", "passageId": "p2", "prompt": "이메일을 쓴 목적으로 알맞은 것은 무엇인가요?", "choices": ["환불을 요청하려고", "맞는 사이즈로 교환을 요청하려고", "배송이 늦은 것을 항의하려고", "주문을 취소하려고"], "answer": 1, "points": 4, "explanation": "'I would like to exchange them for the correct size.'" },
-    { "id": "r6", "section": "reading", "difficulty": 3, "type": "mc", "passageId": "p2", "prompt": "이메일의 내용과 일치하지 않는 것을 고르세요.", "choices": ["지난주 온라인 상점에서 운동화를 샀다.", "250 사이즈를 주문했다.", "270 사이즈를 받았다.", "돈을 돌려받고 싶다고 했다."], "answer": 3, "points": 4, "explanation": "돈을 돌려받는 환불(refund)이 아니라 맞는 사이즈로 교환(exchange)을 원한다." },
-
-    { "id": "w1", "section": "writing", "difficulty": 1, "type": "write", "prompt": "우리말 뜻에 맞는 영어 단어를 쓰세요.", "stimulus": "추천하다, 권하다", "hint": "r _ _ _ _ _ _ _ d", "answer": "recommend", "points": 4, "explanation": "추천하다 = recommend (c 하나, m 둘)" },
-    { "id": "w2", "section": "writing", "difficulty": 2, "type": "write", "prompt": "괄호 안의 단어를 알맞은 형태로 바꿔 빈칸에 쓰세요.", "stimulus": "I'm interested in ______ abroad. (study)", "answer": "studying", "accept": ["I'm interested in studying abroad", "I am interested in studying abroad"], "points": 4, "explanation": "전치사 in 뒤에는 동명사 → studying" },
-    { "id": "w3", "section": "writing", "difficulty": 3, "type": "write", "prompt": "주어진 말을 바르게 배열하여 문장을 쓰세요.  (그는 내가 믿을 수 있는 사람이다.)", "stimulus": "( I / he / a person / can trust / is / who )", "answer": "He is a person who I can trust.", "points": 4, "explanation": "선행사 a person + 목적격 관계대명사 who(m) + 주어 I + 동사 can trust" },
-    { "id": "w4", "section": "writing", "difficulty": 3, "type": "write", "prompt": "우리말에 맞게 영어 문장을 쓰세요.  <조건> If와 had를 사용할 것", "stimulus": "내가 돈이 더 있다면, 그 컴퓨터를 살 텐데.", "answer": "If I had more money, I would buy the computer.", "accept": ["If I had more money I would buy the computer", "I would buy the computer if I had more money", "If I had more money, I could buy the computer", "If I had more money I could buy the computer", "I could buy the computer if I had more money", "If I had more money, I would buy that computer", "If I had more money I would buy that computer"], "points": 4, "explanation": "현재 사실의 반대 → 가정법 과거: If + 주어 + had ~, 주어 + would + 동사원형" }
-  ]
+    {
+      "id": "v1",
+      "section": "vocab",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "단어의 뜻을 고르세요.",
+      "stimulus": "recommend",
+      "choices": [
+        "거절하다",
+        "추천하다, 권하다",
+        "기억하다",
+        "보고하다",
+        "기부하다"
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "recommend = 추천하다, 권하다 (거절하다 refuse, 기억하다 remember, 보고하다 report)",
+      "learningTarget": {
+        "label": "어휘·문맥: recommend",
+        "concept": "어휘·문맥: recommend",
+        "point": "recommend = 추천하다, 권하다 (거절하다 refuse, 기억하다 remember, 보고하다 report)",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v2",
+      "section": "vocab",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "단어의 뜻을 고르세요.",
+      "stimulus": "organize",
+      "choices": [
+        "파괴하다",
+        "잊어버리다",
+        "복사하다",
+        "정리하다",
+        "설명하다"
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "organize = 정리하다, 조직하다",
+      "learningTarget": {
+        "label": "어휘·문맥: organize",
+        "concept": "어휘·문맥: organize",
+        "point": "organize = 정리하다, 조직하다",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v3",
+      "section": "vocab",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 단어를 고르세요.",
+      "stimulus": "The shoes were the wrong size, so I asked for an ____.",
+      "choices": [
+        "exchange",
+        "discount",
+        "invitation",
+        "address",
+        "appointment"
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "사이즈가 틀렸다 → 교환(exchange)을 요청했다.",
+      "learningTarget": {
+        "label": "어휘·문맥: The shoes were the wrong size, so I asked for an ____.",
+        "concept": "어휘·문맥: The shoes were the wrong size, so I asked for an ____.",
+        "point": "사이즈가 틀렸다 → 교환(exchange)을 요청했다.",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v4",
+      "section": "vocab",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "다음 설명에 알맞은 단어를 고르세요.",
+      "stimulus": "to bring or send something back to the place it came from",
+      "choices": [
+        "borrow",
+        "deliver",
+        "return",
+        "receive",
+        "invent"
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "원래 있던 곳으로 되돌려 보내다 = return(반품하다, 돌려주다) (deliver 배달하다, receive 받다)",
+      "learningTarget": {
+        "label": "어휘·문맥: to bring or send something back to the place it came from",
+        "concept": "어휘·문맥: to bring or send something back to the place it came from",
+        "point": "원래 있던 곳으로 되돌려 보내다 = return(반품하다, 돌려주다) (deliver 배달하다, receive 받다)",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v5",
+      "section": "vocab",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "단어의 뜻을 고르세요.",
+      "stimulus": "unfortunately",
+      "choices": [
+        "다행히",
+        "분명히",
+        "놀랍게도",
+        "동시에",
+        "불행히도, 안타깝게도"
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "unfortunately = 불행히도, 안타깝게도 (다행히 fortunately, 분명히 clearly, 놀랍게도 surprisingly)",
+      "learningTarget": {
+        "label": "어휘·문맥: unfortunately",
+        "concept": "어휘·문맥: unfortunately",
+        "point": "unfortunately = 불행히도, 안타깝게도 (다행히 fortunately, 분명히 clearly, 놀랍게도 surprisingly)",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "g1",
+      "section": "grammar",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "The package ____ yesterday.",
+      "choices": [
+        "arrive",
+        "arrived",
+        "was arrived",
+        "arriving",
+        "have arrived"
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "arrive는 목적어가 없는 자동사라 수동태로 쓰지 않는다 → The package arrived.",
+      "learningTarget": {
+        "label": "어법: arrive는 목적어가 없는 자동사라 수동태로 쓰지 않는다 ",
+        "concept": "어법: arrive는 목적어가 없는 자동사라 수동태로 쓰지 않는다 ",
+        "point": "arrive는 목적어가 없는 자동사라 수동태로 쓰지 않는다 → The package arrived.",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g2",
+      "section": "grammar",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "Students ____ sleep well often remember more.",
+      "choices": [
+        "which",
+        "whose",
+        "what",
+        "who",
+        "whom"
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "선행사 Students(사람) + 주격 관계대명사 who",
+      "learningTarget": {
+        "label": "어법: 선행사 Students(사람) + 주격 관계대명사 who",
+        "concept": "어법: 선행사 Students(사람) + 주격 관계대명사 who",
+        "point": "선행사 Students(사람) + 주격 관계대명사 who",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g3",
+      "section": "grammar",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "I'm looking forward to ____ you again.",
+      "choices": [
+        "seeing",
+        "see",
+        "saw",
+        "be seen",
+        "to see"
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "look forward to의 to는 전치사 → 뒤에 동명사 seeing",
+      "learningTarget": {
+        "label": "어법: look forward to의 to는 전치사 ",
+        "concept": "어법: look forward to의 to는 전치사 ",
+        "point": "look forward to의 to는 전치사 → 뒤에 동명사 seeing",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g4",
+      "section": "grammar",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "If I ____ more time, I would help you.",
+      "choices": [
+        "have",
+        "will have",
+        "had",
+        "having",
+        "has"
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "가정법 과거(현재 사실의 반대): If + 과거형, would + 동사원형 → had",
+      "learningTarget": {
+        "label": "어법: 가정법 과거(현재 사실의 반대): If + 과거형, would + 동사원형 ",
+        "concept": "어법: 가정법 과거(현재 사실의 반대): If + 과거형, would + 동사원형 ",
+        "point": "가정법 과거(현재 사실의 반대): If + 과거형, would + 동사원형 → had",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g5",
+      "section": "grammar",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "The book ____ on the desk is mine.",
+      "choices": [
+        "lie",
+        "lain",
+        "has lain",
+        "lies",
+        "lying"
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "The book 뒤에서 능동의 현재분사 lying이 책의 상태를 설명합니다. 주절 동사는 is입니다. lie–lay–lain 중 lain은 여기서 수식하는 형태로 쓸 수 없습니다.",
+      "learningTarget": {
+        "label": "어법: The book 뒤에서 능동의 현재분사 lying이 책의 상태를 설명합니다. 주절 동사는 is입니다. lie–lay–",
+        "concept": "어법: The book 뒤에서 능동의 현재분사 lying이 책의 상태를 설명합니다. 주절 동사는 is입니다. lie–lay–",
+        "point": "The book 뒤에서 능동의 현재분사 lying이 책의 상태를 설명합니다. 주절 동사는 is입니다. lie–lay–lain 중 lain은 여기서 수식하는 형태로 쓸 수 없습니다.",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g6",
+      "section": "grammar",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "어법상 틀린 문장을 고르세요.",
+      "choices": [
+        "I found the movie boring.",
+        "The number of students are increasing.",
+        "He has lived here since he was ten.",
+        "She let me use her phone.",
+        "They avoided discussing the issue."
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "The number of ~(~의 수)는 단수 취급 → The number of students is increasing.",
+      "learningTarget": {
+        "label": "어법: The number of ~(~의 수)는 단수 취급 ",
+        "concept": "어법: The number of ~(~의 수)는 단수 취급 ",
+        "point": "The number of ~(~의 수)는 단수 취급 → The number of students is increasing.",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "r1",
+      "section": "reading",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "다음 글의 목적으로 가장 적절한 것을 고르세요.",
+      "passageId": "p1",
+      "choices": [
+        "학습실 이용 규칙 위반을 경고하려고",
+        "학습실 운영 시간 결정을 위한 설문 참여를 요청하려고",
+        "도서 구입 신청 마감을 알리려고",
+        "도서관 휴관을 통보하려고",
+        "이미 확정된 야간 운영 시간을 안내하려고"
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "운영 시간을 정하기 전에 선호 요일·시간을 묻는 설문을 요청합니다. 개관 안내는 배경이며, 시간표는 아직 확정되지 않았습니다.",
+      "learningTarget": {
+        "label": "글의 목적",
+        "concept": "글의 목적",
+        "point": "운영 시간을 정하기 전에 선호 요일·시간을 묻는 설문을 요청합니다. 개관 안내는 배경이며, 시간표는 아직 확정되지 않았습니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r2",
+      "section": "reading",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "Jina의 심경 변화로 가장 적절한 것을 고르세요.",
+      "passageId": "p2",
+      "choices": [
+        "excited → disappointed",
+        "bored → jealous",
+        "angry → ashamed",
+        "relieved → frightened",
+        "anxious → confident"
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "시작할 문장을 잊고 손이 차가워지는 긴장에서, 발표를 마치고 다시 도전하고 싶은 자신감으로 바뀝니다. 질문을 받는 것을 실패로 해석하지 않습니다.",
+      "learningTarget": {
+        "label": "심경 변화",
+        "concept": "심경 변화",
+        "point": "시작할 문장을 잊고 손이 차가워지는 긴장에서, 발표를 마치고 다시 도전하고 싶은 자신감으로 바뀝니다. 질문을 받는 것을 실패로 해석하지 않습니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r3",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "글의 주제로 가장 적절한 것을 고르세요.",
+      "passageId": "p3",
+      "choices": [
+        "the benefits of memorizing longer word lists",
+        "the reasons friends should correct every spelling error",
+        "using new words to discover and improve gaps in learning",
+        "the need to avoid writing until vocabulary is perfect",
+        "the importance of translating every message into Korean"
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "뜻을 알아보는 것과 실제 사용을 구별하고, 직접 쓰고 설명하며 부족한 부분을 찾는 것이 중심입니다. 목록 길이·모든 철자 수정은 핵심이 아닙니다.",
+      "learningTarget": {
+        "label": "주제·핵심과 사례 구별",
+        "concept": "주제·핵심과 사례 구별",
+        "point": "뜻을 알아보는 것과 실제 사용을 구별하고, 직접 쓰고 설명하며 부족한 부분을 찾는 것이 중심입니다. 목록 길이·모든 철자 수정은 핵심이 아닙니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r4",
+      "section": "reading",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "안내에 맞게 참가하려는 학생의 행동으로 적절한 것을 고르세요.",
+      "passageId": "p4",
+      "choices": [
+        "수리 경험이 없는 학생이 목요일까지 신청하고 탁상용 전등 하나를 가져간다.",
+        "토요일 현장에서 휴대전화 두 개를 접수한다.",
+        "수리할 물건을 미리 분해한 뒤 가져간다.",
+        "교사 없이 주방 기기를 수리한다.",
+        "무료 행사이므로 신청하지 않고 참가한다."
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "신청 기한·물건 종류·개수·경험 조건을 함께 적용합니다. 무료와 사전 신청 불필요는 같은 뜻이 아닙니다.",
+      "learningTarget": {
+        "label": "안내문 조건 적용",
+        "concept": "안내문 조건 적용",
+        "point": "신청 기한·물건 종류·개수·경험 조건을 함께 적용합니다. 무료와 사전 신청 불필요는 같은 뜻이 아닙니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r5",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "마지막 문장의 함축 의미로 가장 적절한 것을 고르세요.",
+      "passageId": "p5",
+      "choices": [
+        "눈에 문제가 있어 미술 수업을 그만두려 했다.",
+        "비싼 연필은 잎의 모양을 바르게 그릴 수 없다.",
+        "그림 실력은 타고나므로 연습이 필요 없다고 믿었다.",
+        "도구를 사면 관찰 능력까지 저절로 좋아질 것이라고 생각했다.",
+        "새 도구를 살 때마다 실제 잎을 함께 사야 했다."
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "도구 구입으로 스스로 해야 할 관찰 연습을 대신하려 했음을 비유적으로 표현합니다. 도구가 전혀 쓸모없다는 주장도 아닙니다.",
+      "learningTarget": {
+        "label": "함축 의미",
+        "concept": "함축 의미",
+        "point": "도구 구입으로 스스로 해야 할 관찰 연습을 대신하려 했음을 비유적으로 표현합니다. 도구가 전혀 쓸모없다는 주장도 아닙니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r6",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 들어갈 말로 가장 적절한 것을 고르세요.",
+      "passageId": "p6",
+      "choices": [
+        "hide its weak points from the class",
+        "reveal problems and be improved",
+        "match the picture without any changes",
+        "use appearance as the only test",
+        "avoid being tested until the end"
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "반복 시험→약점 발견→설계 수정이 성공의 이유입니다. 그림과 동일함·시험 회피는 첫 다리의 한계와 연결되는 오답입니다.",
+      "learningTarget": {
+        "label": "빈칸·대조 논리",
+        "concept": "빈칸·대조 논리",
+        "point": "반복 시험→약점 발견→설계 수정이 성공의 이유입니다. 그림과 동일함·시험 회피는 첫 다리의 한계와 연결되는 오답입니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r7",
+      "section": "reading",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "주어진 문장이 들어가기에 가장 적절한 곳을 고르세요.",
+      "stimulus": "We therefore moved the plants into stronger plastic pots.",
+      "passageId": "p7",
+      "choices": [
+        "(A)",
+        "(B)",
+        "(C)",
+        "(E)",
+        "(D)"
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "weak bottoms의 문제 다음에 교체 행동이 와야 Each replacement pot과 new homes의 대상이 생깁니다. (C)는 those weak bottoms의 바로 앞 근거를 끊고, (E)는 replacement pot이 먼저 등장하게 합니다.",
+      "learningTarget": {
+        "label": "문장 삽입·지시어 연결",
+        "concept": "문장 삽입·지시어 연결",
+        "point": "weak bottoms의 문제 다음에 교체 행동이 와야 Each replacement pot과 new homes의 대상이 생깁니다. (C)는 those weak bottoms의 바로 앞 근거를 끊고, (E)는 replacement pot이 먼저 등장하게 합니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r8",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "전체 흐름과 관계 없는 문장을 고르세요.",
+      "passageId": "p8",
+      "choices": [
+        "(A)",
+        "(B)",
+        "(D)",
+        "(C)",
+        "(E)"
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "학교 여행 계획에서 역할 분담·정보 통합을 설명합니다. (D)의 철새 이동은 travel과 관련된 단어만 공유하며 계획 과정과 연결되지 않습니다.",
+      "learningTarget": {
+        "label": "무관한 문장",
+        "concept": "무관한 문장",
+        "point": "학교 여행 계획에서 역할 분담·정보 통합을 설명합니다. (D)의 철새 이동은 travel과 관련된 단어만 공유하며 계획 과정과 연결되지 않습니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r9",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "요약문의 (A), (B)에 들어갈 말로 적절한 것을 고르세요.",
+      "stimulus": "A useful practice plan should (A) us while remaining possible to (B).",
+      "passageId": "p9",
+      "choices": [
+        "challenge — sustain",
+        "speed — abandon",
+        "repeat — avoid",
+        "comfort — stop",
+        "delay — compare"
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "성장할 만큼 도전적이되 계속할 수 있어야 한다는 두 조건을 함께 담습니다. 편안함만 추구하거나 중단하는 뜻은 결론과 다릅니다.",
+      "learningTarget": {
+        "label": "요약·정보 통합",
+        "concept": "요약·정보 통합",
+        "point": "성장할 만큼 도전적이되 계속할 수 있어야 한다는 두 조건을 함께 담습니다. 편안함만 추구하거나 중단하는 뜻은 결론과 다릅니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r10",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "글에 근거해 추론한 내용으로 가장 적절한 것을 고르세요.",
+      "passageId": "p10",
+      "choices": [
+        "질문이 늘어난 것은 모든 학생의 지식이 줄었다는 확실한 증거다.",
+        "교사는 질문자의 이름을 공개해야 참여를 늘릴 수 있다.",
+        "질문 상자는 어려운 내용만 다루어야 효과가 있다.",
+        "기초 질문도 존중하는 반응이 학생들의 질문 참여를 높였을 수 있다.",
+        "익명 질문은 교사가 답하지 않아도 계속 늘어난다."
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "기초 질문을 환영하고 익명을 지킨 반응과 참여 증가를 연결합니다. 학생 지식 저하나 한 원인의 확정 증명으로 확대하지 않습니다.",
+      "learningTarget": {
+        "label": "추론·원리 적용",
+        "concept": "추론·원리 적용",
+        "point": "기초 질문을 환영하고 익명을 지킨 반응과 참여 증가를 연결합니다. 학생 지식 저하나 한 원인의 확정 증명으로 확대하지 않습니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "w1",
+      "section": "writing",
+      "difficulty": 1,
+      "type": "write",
+      "prompt": "어법상 틀린 한 단어를 고쳐 문장 전체를 쓰세요. 다른 단어는 바꾸지 마세요.",
+      "stimulus": "She enjoys listen to music.",
+      "answer": "She enjoys listening to music.",
+      "accept": [],
+      "points": 4,
+      "explanation": "enjoy는 목적어로 동명사를 취하므로 listen을 listening으로 고칩니다. like는 동명사와 to부정사를 모두 취할 수 있지만 enjoy는 to부정사를 목적어로 취하지 않습니다.",
+      "rubric": [
+        "listen을 listening으로 수정 (2점)",
+        "나머지 문장 요소·의미 유지 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWords": 5,
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "enjoy + 동명사 고쳐 쓰기",
+        "concept": "enjoy + 동명사 고쳐 쓰기",
+        "point": "enjoy는 목적어로 동명사를 취하므로 listen을 listening으로 고칩니다. like는 동명사와 to부정사를 모두 취할 수 있지만 enjoy는 to부정사를 목적어로 취하지 않습니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    },
+    {
+      "id": "w2",
+      "section": "writing",
+      "difficulty": 2,
+      "type": "write",
+      "prompt": "두 문장을 한 문장으로 연결하세요. I know로 시작하고 주격 관계대명사 who를 한 번 사용하세요.",
+      "stimulus": "I know a girl. She speaks French.",
+      "answer": "I know a girl who speaks French.",
+      "accept": [],
+      "points": 4,
+      "explanation": "a girl을 선행사로 두고 She 대신 who를 씁니다. who 뒤의 speaks는 선행사의 단수에 맞춥니다.",
+      "rubric": [
+        "a girl who로 두 문장을 결합 (2점)",
+        "speaks French와 I know의 의미·어법 유지 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWords": 7,
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "주격 관계대명사 문장 결합",
+        "concept": "주격 관계대명사 문장 결합",
+        "point": "a girl을 선행사로 두고 She 대신 who를 씁니다. who 뒤의 speaks는 선행사의 단수에 맞춥니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    },
+    {
+      "id": "w3",
+      "section": "writing",
+      "difficulty": 2,
+      "type": "write",
+      "prompt": "우리말을 영작하세요. It으로 시작하고 necessary, for us, save energy를 각각 한 번 사용하세요.",
+      "stimulus": "우리가 에너지를 절약하는 것은 필요하다.",
+      "answer": "It is necessary for us to save energy.",
+      "accept": [
+        "It's necessary for us to save energy."
+      ],
+      "points": 4,
+      "explanation": "It + be + necessary + for us + to save energy 구조입니다. for us는 to부정사의 의미상 주어입니다.",
+      "rubric": [
+        "가주어 It·be동사·necessary를 바르게 구성 (2점)",
+        "for us to save energy로 의미상 주어·진주어를 구성 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWordRange": [
+        7,
+        8
+      ],
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "가주어·의미상 주어 조건 영작",
+        "concept": "가주어·의미상 주어 조건 영작",
+        "point": "It + be + necessary + for us + to save energy 구조입니다. for us는 to부정사의 의미상 주어입니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    },
+    {
+      "id": "w4",
+      "section": "writing",
+      "difficulty": 3,
+      "type": "write",
+      "prompt": "우리말을 영작하세요. If I were you로 시작하고 would, tell the truth를 사용하세요.",
+      "stimulus": "내가 너라면 사실을 말할 텐데.",
+      "answer": "If I were you, I would tell the truth.",
+      "accept": [
+        "If I were you I would tell the truth."
+      ],
+      "points": 4,
+      "explanation": "현재 사실과 다른 가정을 If I were you로, 그 결과를 I would tell the truth로 나타냅니다. If절의 were와 주절의 would + 동사원형을 구별합니다.",
+      "rubric": [
+        "If I were you 가정절 구성 (2점)",
+        "I would tell the truth 결과절·의미 구성 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWords": 9,
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "가정법 과거 독립 적용",
+        "concept": "가정법 과거 독립 적용",
+        "point": "현재 사실과 다른 가정을 If I were you로, 그 결과를 I would tell the truth로 나타냅니다. If절의 were와 주절의 would + 동사원형을 구별합니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    }
+  ],
+  "revision": "2026-12-06",
+  "reference": {
+    "title": "2025년 9월 고1 전국연합학력평가 영어",
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20250903/go1/eng_1_mun_11LNMPIC.pdf"
+  },
+  "profile": "내신 준비 문항 60점 + 모의고사형 독해 40점. 공식 기출의 유형을 참고해 새로 만든 단축 진단이며, 듣기·전체 모의고사 시간 운용·수능 등급은 측정하지 않습니다. 검수 후 사용해주세요."
 }

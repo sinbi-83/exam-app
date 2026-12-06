@@ -1,50 +1,675 @@
 {
-  "id": "h3-B",
+  "id": "h3-B-v20261206",
   "grade": "고3",
   "form": "B",
   "title": "고3 레벨테스트 B형",
-  "description": "중급~고급: 수능 어휘((A)/(B) 고르기·영영풀이·쓰임 판단), 지시대명사 those·보어 도치·Were it not for·완료 동명사·Hardly had 도치·수 일치, 선택의 역설 글(요지·빈칸)·도시 열섬 글(문장 삽입·주제) 읽기, 배열·영작",
-  "timeMinutes": 45,
+  "description": "응용~심화: 내신 학습 준비도(어휘·어법·문장 전환·조건 영작)와 모의고사형 독해(목적·심경·요지·조건·함축·빈칸·삽입·무관문장·요약·추론)를 함께 확인합니다.",
+  "timeMinutes": 55,
   "passages": [
     {
       "id": "p1",
-      "title": "Too Many Choices",
-      "text": "We tend to assume that more choice always makes people happier.\nYet studies suggest otherwise.\nIn one well-known experiment, shoppers who saw a table with 24 kinds of jam were less likely to buy any than those who saw only six.\nWhen faced with too many options, people worry about missing the best one, and the effort of comparing them becomes exhausting.\nEven after making a choice, they are more likely to regret it.\nIn this sense, an abundance of options can ____________."
+      "text": "Dear Selection Committee Members, In reviewing this year's applications, please distinguish the polish of a proposal from the strength of the evidence behind it. Some applicants have access to professional editing, while others present promising ideas in less fluent language. Our revised review form asks you first to state what problem the applicant has identified and how the proposed work could test a meaningful claim. Comments on clarity should come afterward and should identify improvements that would make the idea easier to evaluate. We are not asking you to ignore unclear reasoning, but to avoid treating expensive presentation as a substitute for sound reasoning."
     },
     {
       "id": "p2",
-      "title": "Urban Heat Islands",
-      "text": "Cities are often several degrees warmer than the surrounding countryside. ( ① ) This is known as the urban heat island effect. ( ② ) Concrete and asphalt absorb sunlight during the day and slowly release the heat at night. ( ③ ) In addition, there are fewer trees in cities to provide shade and cool the air through evaporation. ( ④ ) As a result, planting trees and creating green roofs are now seen as effective ways to cool cities down."
+      "text": "After months of work, Nari received a review saying that her project had not answered its central question. She read the sentence as a dismissal of the entire effort and avoided opening the rest of the document. When her supervisor persuaded her to continue, she found that the reviewer praised the data collection but identified a narrower claim the evidence could support. There was still substantial work ahead. Yet Nari began listing new analyses instead of rehearsing reasons to abandon the project. Criticism that had first seemed to close every door now indicated one that she might be able to open."
+    },
+    {
+      "id": "p3",
+      "text": "Transparency is often discussed as though releasing more information necessarily made an institution easier to judge. Yet a thousand pages of unexplained figures may leave the public less able to identify a consequential decision than a short account connecting evidence, alternatives, and reasons. This is not an argument for withholding the underlying records. Those records matter precisely because an explanation must be open to checking. The point is that access and intelligibility perform different functions: one allows independent scrutiny, while the other makes it possible to know what deserves scrutiny in the first place. Responsible disclosure has to serve both."
+    },
+    {
+      "id": "p4",
+      "text": "Independent Inquiry Residency\nThe residency accepts applicants in their final year of secondary school. Projects must investigate a question that can be addressed using publicly available information; collecting identifiable personal data is outside the program's scope. Applicants may work alone or in pairs and must name a school-based adviser. A preliminary question and source list are due November 3. Selected applicants may revise the question during the first week, provided they explain why the existing evidence requires the change. The final output must include a record of abandoned interpretations as well as the conclusion. Funding covers access fees for approved public archives, not new electronic devices."
+    },
+    {
+      "id": "p5",
+      "text": "A funding body required every community project to count its participants. Organizers soon found that a brief activity drawing a crowd produced a stronger-looking report than repeated meetings helping a small group solve a difficult problem. When asked about this shift, one organizer replied, \"The ruler has started designing the furniture.\" The counting rule had not merely observed projects; it had influenced which projects were worth attempting. A useful measure, the organizer argued, should remain answerable to the purpose of the work rather than quietly replacing that purpose with what is easiest to count."
+    },
+    {
+      "id": "p6",
+      "text": "We often describe expertise as the ability to recognize a familiar pattern quickly. That description is useful but incomplete. A skilled reader of evidence also notices when the conditions that once made a pattern reliable are absent. An old solution may continue producing reassuring signs even after it has ceased solving the relevant problem. In such circumstances, expertise requires more than rapid recognition; it requires ______. Otherwise experience becomes a source of confidence without a corresponding source of accuracy, and the expert may be slower than a novice to ask the question that the changed situation demands."
+    },
+    {
+      "id": "p7",
+      "text": "A report initially classified every unfinished application as evidence that the process was too difficult. (A) Its authors recommended removing several requirements to increase completion. (B) Interviews, however, revealed two distinct groups: some people could not understand the form, while others discovered that the service did not meet their needs. (C) Simplifying language could assist the first group, but it would not make the service relevant to the second. The authors called this remaining problem a relevance gap. (D) Under that distinction, a person who made an informed decision not to apply would no longer automatically count as a failure of the process. (E) The report's recommendation shifted from maximizing completion to supporting an appropriate decision."
+    },
+    {
+      "id": "p8",
+      "text": "A prediction can be accurate while the explanation offered for it is mistaken. (A) Several different accounts may produce the same forecast under ordinary conditions. (B) Distinguishing among them requires examining a case in which their expectations diverge. (C) Many forecasting offices display maps on large screens so staff can view them from a distance. (D) Agreement with a familiar result is therefore weaker evidence than success in a test that competing accounts would fail. (E) What matters is not merely whether an account fits, but whether the test gives it a genuine opportunity not to fit."
+    },
+    {
+      "id": "p9",
+      "text": "A regional archive was praised for preserving every document submitted to it. Yet researchers struggled to discover how the collection had been formed: rejected submissions, missing periods, and the preferences of earlier collectors were scarcely recorded. The surviving documents were genuine, but treating them as an unfiltered picture of the past would be misleading. The archive therefore began describing the decisions that shaped the collection alongside the documents themselves. Preserving evidence is indispensable; making the process of its selection visible is what allows readers to judge the limits of the picture that the evidence supports."
+    },
+    {
+      "id": "p10",
+      "text": "A city introduced a new reporting app and soon received twice as many complaints about damaged pavements. Some officials interpreted the rise as evidence that street conditions had deteriorated. Others claimed it proved the app's success. The evaluation team resisted both conclusions. More reports could reflect easier reporting, greater awareness, worse conditions, or several of these at once. They compared independent pavement inspections and the share of residents using the app, as well as the time taken to complete verified repairs. They treated the report count as a signal whose meaning depended on evidence about how that count had been generated."
     }
   ],
   "items": [
-    { "id": "v1", "section": "vocab", "difficulty": 1, "type": "mc", "prompt": "단어의 뜻을 고르세요.", "stimulus": "abundance", "choices": ["부족함", "균형", "풍부함", "위험"], "answer": 2, "points": 4, "explanation": "abundance = 풍부함, 많음 (부족함 shortage·lack)" },
-    { "id": "v2", "section": "vocab", "difficulty": 2, "type": "mc", "prompt": "단어의 뜻을 고르세요.", "stimulus": "exhausting", "choices": ["진을 빼는, 몹시 지치게 하는", "흥미로운", "편안한", "사소한"], "answer": 0, "points": 4, "explanation": "exhausting = 진을 빼는 (사람이 지친 상태는 exhausted)" },
-    { "id": "v3", "section": "vocab", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 단어를 고르세요.", "stimulus": "Dark surfaces ____ more heat than light-colored ones, so they get hotter in the sun.", "choices": ["reflect", "prevent", "reduce", "absorb"], "answer": 3, "points": 4, "explanation": "햇볕 아래에서 더 뜨거워진다 → 열을 더 많이 흡수한다(absorb). reflect(반사하다)는 반대." },
-    { "id": "v4", "section": "vocab", "difficulty": 3, "type": "mc", "prompt": "(A), (B)에 들어갈 말이 바르게 짝지어진 것을 고르세요.", "stimulus": "Too many options can (A) [enhance / undermine] satisfaction, because people tend to (B) [regret / celebrate] their choices afterward.", "choices": ["enhance – regret", "enhance – celebrate", "undermine – regret", "undermine – celebrate"], "answer": 2, "points": 4, "explanation": "(A) 선택지가 너무 많으면 만족을 떨어뜨린다(undermine) (B) 사람들이 나중에 자기 선택을 후회하기(regret) 때문에" },
-    { "id": "v5", "section": "vocab", "difficulty": 3, "type": "mc", "prompt": "다음 설명에 알맞은 단어를 고르세요.", "stimulus": "to make someone unable to act, move, or decide", "choices": ["motivate", "paralyze", "liberate", "persuade"], "answer": 1, "points": 4, "explanation": "행동하거나 결정하지 못하게 만들다 = paralyze(마비시키다) (motivate 동기를 주다, liberate 해방하다, persuade 설득하다)" },
-    { "id": "v6", "section": "vocab", "difficulty": 3, "type": "mc", "prompt": "문맥상 단어의 쓰임이 어색한 문장을 고르세요.", "choices": ["His remarks were irrelevant to the topic.", "The evidence was so ambiguous that everyone agreed on its meaning.", "The species is vulnerable to climate change.", "The treaty was signed to promote cooperation."], "answer": 1, "points": 4, "explanation": "증거가 너무 모호해서(ambiguous) 모두가 그 의미에 동의했다는 것은 어색하다. → so clear that ~ 또는 no one agreed" },
-    { "id": "v7", "section": "vocab", "difficulty": 3, "type": "mc", "prompt": "빈칸에 알맞은 단어를 고르세요.", "stimulus": "Contrary to popular belief, the study found that the drug had little effect; its benefits had been ____.", "choices": ["exaggerated", "underestimated", "confirmed", "proven"], "answer": 0, "points": 4, "explanation": "통념과 달리 효과가 거의 없었다 → 그 효능이 과장되어(exaggerated) 왔다." },
-    { "id": "v8", "section": "vocab", "difficulty": 3, "type": "mc", "prompt": "문장 속 otherwise의 뜻으로 알맞은 것을 고르세요.", "stimulus": "We tend to assume that more choice makes people happier. Yet studies suggest otherwise.", "choices": ["그렇지 않으면", "게다가", "마찬가지로", "그와 다르게"], "answer": 3, "points": 4, "explanation": "suggest otherwise = 그와 다르게(반대로) 시사하다. '그렇지 않으면'은 접속부사로 쓰일 때의 뜻이다." },
-
-    { "id": "g1", "section": "grammar", "difficulty": 1, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "Shoppers who saw 24 kinds of jam were less likely to buy any than ____ who saw only six.", "choices": ["that", "those", "them", "these"], "answer": 1, "points": 4, "explanation": "앞의 복수 명사 shoppers를 대신하고 관계사절의 꾸밈을 받는 지시대명사 → those who ~(~한 사람들)" },
-    { "id": "g2", "section": "grammar", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "So exhausting ____ the process that many people gave up.", "choices": ["was", "were", "did", "it was"], "answer": 0, "points": 4, "explanation": "보어(So exhausting)가 문장 앞에 오면 동사 + 주어로 도치 → was the process. 주어 the process는 단수." },
-    { "id": "g3", "section": "grammar", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "The heat ____ during the day is slowly released at night.", "choices": ["absorbing", "absorbed", "absorbs", "to absorb"], "answer": 1, "points": 4, "explanation": "열은 '흡수되는' 것 → 과거분사 absorbed가 뒤에서 The heat를 꾸민다. 문장의 동사는 is released." },
-    { "id": "g4", "section": "grammar", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "Were it not for your help, I ____ the project.", "choices": ["cannot finish", "could not finish", "could not have finished", "will not finish"], "answer": 1, "points": 4, "explanation": "Were it not for ~ = If it were not for ~(~이 없다면, 가정법 과거) → could not + 동사원형" },
-    { "id": "g5", "section": "grammar", "difficulty": 3, "type": "mc", "prompt": "어법상 틀린 문장을 고르세요.", "choices": ["Concrete and asphalt absorb sunlight.", "Neither of the plans seems practical.", "The professor, along with his students, are attending the conference.", "It is essential that every student submit the form."], "answer": 2, "points": 4, "explanation": "A along with B는 A에 수를 맞춘다 → The professor(단수) … is attending" },
-    { "id": "g6", "section": "grammar", "difficulty": 3, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "She denied ____ the money from her boss last year.", "choices": ["to steal", "to have stolen", "steal", "having stolen"], "answer": 3, "points": 4, "explanation": "deny는 동명사를 목적어로 쓴다. 부인한 것보다 훔친 일이 더 이전 → 완료 동명사 having stolen" },
-    { "id": "g7", "section": "grammar", "difficulty": 3, "type": "mc", "prompt": "어법상 바른 문장을 고르세요.", "choices": ["The number of cars on the road have doubled.", "Hardly had I arrived when it began to rain.", "I am looking forward to hear from you.", "She made her son to study harder."], "answer": 1, "points": 4, "explanation": "Hardly had + 주어 + p.p. ~ when … = ~하자마자 …했다. ① has doubled ③ to hearing ④ made her son study" },
-
-    { "id": "r1", "section": "reading", "difficulty": 2, "type": "mc", "passageId": "p1", "prompt": "글의 요지로 알맞은 것은 무엇인가요?", "choices": ["선택지가 많을수록 사람들은 더 행복하다.", "잼은 여섯 종류일 때 가장 맛있다.", "선택지가 너무 많으면 오히려 결정과 만족을 방해할 수 있다.", "후회는 더 좋은 결정을 내리게 돕는다."], "answer": 2, "points": 4, "explanation": "통념(선택이 많을수록 행복) → Yet 연구 결과는 다르다: 잼 실험, 비교의 피로, 후회 → 선택지의 풍부함이 해가 될 수 있다" },
-    { "id": "r2", "section": "reading", "difficulty": 3, "type": "mc", "passageId": "p1", "prompt": "글의 빈칸에 들어갈 말로 가장 알맞은 것을 고르세요.", "choices": ["paralyze rather than free us", "guarantee our happiness", "make comparison easier", "help us avoid regret"], "answer": 0, "points": 4, "explanation": "많은 선택지 → 구매를 덜 하고, 비교에 지치고, 선택 후에도 후회 → 우리를 자유롭게 하기보다 마비시킬(paralyze rather than free us) 수 있다." },
-    { "id": "r3", "section": "reading", "difficulty": 3, "type": "mc", "passageId": "p1", "prompt": "잼 실험의 결과로 알맞은 것은 무엇인가요?", "choices": ["24가지를 본 손님이 더 많이 샀다.", "두 집단의 구매율은 같았다.", "6가지를 본 손님은 아무것도 사지 않았다.", "24가지를 본 손님이 6가지를 본 손님보다 살 가능성이 낮았다."], "answer": 3, "points": 4, "explanation": "'shoppers who saw … 24 kinds of jam were less likely to buy any than those who saw only six.'" },
-    { "id": "r4", "section": "reading", "difficulty": 3, "type": "mc", "passageId": "p2", "prompt": "글의 흐름으로 보아 주어진 문장이 들어가기에 가장 알맞은 곳을 고르세요.", "stimulus": "One major reason lies in the materials used to build cities.", "choices": ["①", "②", "③", "④"], "answer": 1, "points": 4, "explanation": "열섬 현상 소개 → ② 주된 원인 하나는 '도시를 짓는 재료'에 있다 → 콘크리트와 아스팔트(재료)의 열 흡수 → In addition 나무 부족(또 다른 원인)" },
-    { "id": "r5", "section": "reading", "difficulty": 2, "type": "mc", "passageId": "p2", "prompt": "글의 주제로 알맞은 것은 무엇인가요?", "choices": ["농촌 인구가 줄어드는 까닭", "콘크리트의 역사", "도시 열섬 현상의 원인과 해결책", "증발이 일어나는 원리"], "answer": 2, "points": 4, "explanation": "열섬 현상 정의 → 원인(건축 재료, 나무 부족) → As a result 나무 심기·옥상 녹화" },
-    { "id": "r6", "section": "reading", "difficulty": 3, "type": "mc", "passageId": "p2", "prompt": "글의 내용과 일치하지 않는 것을 고르세요.", "choices": ["도시는 주변 시골보다 몇 도 더 따뜻한 경우가 많다.", "콘크리트와 아스팔트는 낮에 햇빛을 흡수한다.", "나무는 그늘을 만들고 증발로 공기를 식힌다.", "녹색 지붕은 도시의 기온을 높이는 원인이다."], "answer": 3, "points": 4, "explanation": "녹색 지붕은 도시를 식히는 효과적인 방법(effective ways to cool cities down)으로 소개되었다." },
-
-    { "id": "w1", "section": "writing", "difficulty": 1, "type": "write", "prompt": "우리말 뜻에 맞는 영어 단어를 쓰세요.", "stimulus": "후회하다", "hint": "r _ _ _ _ t", "answer": "regret", "points": 4, "explanation": "후회하다 = regret (regret -ing: ~한 것을 후회하다)" },
-    { "id": "w2", "section": "writing", "difficulty": 2, "type": "write", "prompt": "괄호 안의 말을 알맞은 형태로 바꿔 빈칸에 쓰세요.  (그녀는 그에게 사실을 말하지 않은 것을 후회한다.)", "stimulus": "She regrets ______ him the truth. (not, tell)", "answer": "not telling", "accept": ["not having told", "She regrets not telling him the truth", "She regrets not having told him the truth"], "points": 4, "explanation": "regret + 동명사(지난 일을 후회) / 동명사의 부정은 not을 앞에 → not telling (완료형 not having told도 정답)" },
-    { "id": "w3", "section": "writing", "difficulty": 3, "type": "write", "prompt": "주어진 말을 바르게 배열하여 문장을 쓰세요.  (선택지가 많을수록 결정하기가 더 어려워진다.)", "stimulus": "( the more options / the harder / we have / , it is to decide )", "answer": "The more options we have, the harder it is to decide.", "accept": ["The more options we have the harder it is to decide"], "points": 4, "explanation": "the 비교급 + 주어 + 동사, the 비교급 + 주어 + 동사. the more 뒤에 명사(options)가 붙어 함께 앞으로 나온다." },
-    { "id": "w4", "section": "writing", "difficulty": 3, "type": "write", "prompt": "우리말에 맞게 영어 문장을 쓰세요.  <조건> Were it not for로 시작할 것", "stimulus": "물이 없다면, 어떤 생물도 살 수 없을 것이다.", "answer": "Were it not for water, no living thing could survive.", "accept": ["Were it not for water no living thing could survive", "Were it not for water, no living things could survive", "Were it not for water no living things could survive", "Were it not for water, no living thing could live", "Were it not for water no living thing could live", "Were it not for water, no living things could live", "Were it not for water no living things could live", "Were it not for water, nothing could live", "Were it not for water nothing could live", "Were it not for water, nothing could survive", "Were it not for water nothing could survive", "Were it not for water, no creature could survive", "Were it not for water, no creature could live"], "points": 4, "explanation": "Were it not for ~ = If it were not for ~(~이 없다면, 가정법 과거) → 주어 + could + 동사원형" }
-  ]
+    {
+      "id": "v1",
+      "section": "vocab",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "단어의 뜻을 고르세요.",
+      "stimulus": "abundance",
+      "choices": [
+        "부족함",
+        "균형",
+        "위험",
+        "정확성",
+        "풍부함"
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "abundance = 풍부함, 많음 (부족함 shortage·lack)",
+      "learningTarget": {
+        "label": "어휘·문맥: abundance",
+        "concept": "어휘·문맥: abundance",
+        "point": "abundance = 풍부함, 많음 (부족함 shortage·lack)",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v2",
+      "section": "vocab",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "단어의 뜻을 고르세요.",
+      "stimulus": "exhausting",
+      "choices": [
+        "흥미로운",
+        "진을 빼는, 몹시 지치게 하는",
+        "편안한",
+        "사소한",
+        "모호한"
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "exhausting = 진을 빼는 (사람이 지친 상태는 exhausted)",
+      "learningTarget": {
+        "label": "어휘·문맥: exhausting",
+        "concept": "어휘·문맥: exhausting",
+        "point": "exhausting = 진을 빼는 (사람이 지친 상태는 exhausted)",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v3",
+      "section": "vocab",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 단어를 고르세요.",
+      "stimulus": "Dark surfaces ____ more heat than light-colored ones, so they get hotter in the sun.",
+      "choices": [
+        "reflect",
+        "prevent",
+        "reduce",
+        "absorb",
+        "generate"
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "햇볕 아래에서 더 뜨거워진다 → 열을 더 많이 흡수한다(absorb). reflect(반사하다)는 반대.",
+      "learningTarget": {
+        "label": "어휘·문맥: Dark surfaces ____ more heat than light-colored ones, so they get hotter in the sun.",
+        "concept": "어휘·문맥: Dark surfaces ____ more heat than light-colored ones, so they get hotter in the sun.",
+        "point": "햇볕 아래에서 더 뜨거워진다 → 열을 더 많이 흡수한다(absorb). reflect(반사하다)는 반대.",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v4",
+      "section": "vocab",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "문맥상 빈칸에 알맞은 단어를 고르세요.",
+      "stimulus": "The witness first gave a detailed account but later admitted that she had invented it. Her admission ____ the credibility of her account.",
+      "choices": [
+        "undermined",
+        "established",
+        "confirmed",
+        "preserved",
+        "strengthened"
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "진술을 지어냈다는 인정은 신뢰성을 약화합니다(undermined). 확립·확인·보존·강화는 반대 방향입니다.",
+      "learningTarget": {
+        "label": "어휘·문맥: The witness first gave a detailed account but later admitted that she had invented it. Her admission ____ the credibility of her account.",
+        "concept": "어휘·문맥: The witness first gave a detailed account but later admitted that she had invented it. Her admission ____ the credibility of her account.",
+        "point": "진술을 지어냈다는 인정은 신뢰성을 약화합니다(undermined). 확립·확인·보존·강화는 반대 방향입니다.",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v5",
+      "section": "vocab",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "다음 설명에 알맞은 단어를 고르세요.",
+      "stimulus": "to make someone unable to act, move, or decide",
+      "choices": [
+        "motivate",
+        "liberate",
+        "paralyze",
+        "persuade",
+        "verify"
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "행동하거나 결정하지 못하게 만들다 = paralyze(마비시키다) (motivate 동기를 주다, liberate 해방하다, persuade 설득하다)",
+      "learningTarget": {
+        "label": "어휘·문맥: to make someone unable to act, move, or decide",
+        "concept": "어휘·문맥: to make someone unable to act, move, or decide",
+        "point": "행동하거나 결정하지 못하게 만들다 = paralyze(마비시키다) (motivate 동기를 주다, liberate 해방하다, persuade 설득하다)",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "g1",
+      "section": "grammar",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "Shoppers who saw 24 kinds of jam were less likely to buy any than ____ who saw only six.",
+      "choices": [
+        "that",
+        "them",
+        "their",
+        "whom",
+        "those"
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "앞의 복수 명사 shoppers를 대신하고 관계사절의 꾸밈을 받는 지시대명사 → those who ~(~한 사람들)",
+      "learningTarget": {
+        "label": "어법: 앞의 복수 명사 shoppers를 대신하고 관계사절의 꾸밈을 받는 지시대명사 ",
+        "concept": "어법: 앞의 복수 명사 shoppers를 대신하고 관계사절의 꾸밈을 받는 지시대명사 ",
+        "point": "앞의 복수 명사 shoppers를 대신하고 관계사절의 꾸밈을 받는 지시대명사 → those who ~(~한 사람들)",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g2",
+      "section": "grammar",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "So exhausting ____ the process that many people gave up.",
+      "choices": [
+        "were",
+        "was",
+        "did",
+        "it was",
+        "has"
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "보어(So exhausting)가 문장 앞에 오면 동사 + 주어로 도치 → was the process. 주어 the process는 단수.",
+      "learningTarget": {
+        "label": "어법: 보어(So exhausting)가 문장 앞에 오면 동사 + 주어로 도치 ",
+        "concept": "어법: 보어(So exhausting)가 문장 앞에 오면 동사 + 주어로 도치 ",
+        "point": "보어(So exhausting)가 문장 앞에 오면 동사 + 주어로 도치 → was the process. 주어 the process는 단수.",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g3",
+      "section": "grammar",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "The heat ____ during the day is slowly released at night.",
+      "choices": [
+        "absorbing",
+        "absorbs",
+        "has absorbed",
+        "absorbed",
+        "were absorb"
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "열은 '흡수되는' 것 → 과거분사 absorbed가 뒤에서 The heat를 꾸민다. 문장의 동사는 is released.",
+      "learningTarget": {
+        "label": "어법: 열은 '흡수되는' 것 ",
+        "concept": "어법: 열은 '흡수되는' 것 ",
+        "point": "열은 '흡수되는' 것 → 과거분사 absorbed가 뒤에서 The heat를 꾸민다. 문장의 동사는 is released.",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g4",
+      "section": "grammar",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "Were it not for your help right now, I ____ this task today.",
+      "choices": [
+        "could not finish",
+        "cannot finish",
+        "could not have finish",
+        "will not finish",
+        "did not finish"
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "right now와 today로 현재의 반대 가정임을 명시합니다. Were it not for는 If it were not for와 같고 결과는 could not finish입니다. could not have finish는 과거분사 형태도 틀립니다.",
+      "learningTarget": {
+        "label": "어법: right now와 today로 현재의 반대 가정임을 명시합니다. Were it not for는 If it were ",
+        "concept": "어법: right now와 today로 현재의 반대 가정임을 명시합니다. Were it not for는 If it were ",
+        "point": "right now와 today로 현재의 반대 가정임을 명시합니다. Were it not for는 If it were not for와 같고 결과는 could not finish입니다. could not have finish는 과거분사 형태도 틀립니다.",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g5",
+      "section": "grammar",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "어법상 틀린 문장을 고르세요.",
+      "choices": [
+        "Concrete and asphalt absorb sunlight.",
+        "Neither of the plans seems practical.",
+        "The professor, along with his students, are attending the conference.",
+        "It is essential that every student submit the form.",
+        "She avoided making a promise."
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "A along with B는 A에 수를 맞춘다 → The professor(단수) … is attending",
+      "learningTarget": {
+        "label": "어법: A along with B는 A에 수를 맞춘다 ",
+        "concept": "어법: A along with B는 A에 수를 맞춘다 ",
+        "point": "A along with B는 A에 수를 맞춘다 → The professor(단수) … is attending",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g6",
+      "section": "grammar",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "She denied ____ the money from her boss last year.",
+      "choices": [
+        "to steal",
+        "to have stolen",
+        "steal",
+        "have stolen",
+        "having stolen"
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "deny는 동명사를 목적어로 쓴다. 부인한 것보다 훔친 일이 더 이전 → 완료 동명사 having stolen",
+      "learningTarget": {
+        "label": "어법: deny는 동명사를 목적어로 쓴다. 부인한 것보다 훔친 일이 더 이전 ",
+        "concept": "어법: deny는 동명사를 목적어로 쓴다. 부인한 것보다 훔친 일이 더 이전 ",
+        "point": "deny는 동명사를 목적어로 쓴다. 부인한 것보다 훔친 일이 더 이전 → 완료 동명사 having stolen",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "r1",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "글의 목적으로 가장 적절한 것을 고르세요.",
+      "passageId": "p1",
+      "choices": [
+        "표현의 완성도와 근거의 강도를 구별하는 심사 절차를 요청하려고",
+        "문장이 유창하지 않은 지원자를 모두 선발하려고",
+        "전문 편집을 받은 지원서는 무조건 탈락시키려는 결정을 알리려고",
+        "논리 평가를 중단하고 문법 오류 수만 비교하려고",
+        "추가 편집 비용을 심사위원에게 청구하려고"
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "핵심 근거·검증 가능성을 먼저 평가하고 명료성 개선은 뒤에 논의하라는 요청입니다. 불명확한 논리를 무시하거나 덜 유창한 지원자 자동 합격은 아닙니다.",
+      "learningTarget": {
+        "label": "글의 목적·평가 기준",
+        "concept": "글의 목적·평가 기준",
+        "point": "핵심 근거·검증 가능성을 먼저 평가하고 명료성 개선은 뒤에 논의하라는 요청입니다. 불명확한 논리를 무시하거나 덜 유창한 지원자 자동 합격은 아닙니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r2",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "Nari의 심경 변화로 가장 적절한 것을 고르세요.",
+      "passageId": "p2",
+      "choices": [
+        "satisfied → contemptuous",
+        "unconcerned → panicked",
+        "triumphant → resentful",
+        "defeated → cautiously hopeful",
+        "curious → apathetic"
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "전체 노력의 부정으로 받아들인 절망에서, 근거가 지지하는 좁은 주장을 찾아 조심스럽게 개선 가능성을 봅니다. 일이 끝났다는 환희가 아닙니다.",
+      "learningTarget": {
+        "label": "심경 변화·재해석",
+        "concept": "심경 변화·재해석",
+        "point": "전체 노력의 부정으로 받아들인 절망에서, 근거가 지지하는 좁은 주장을 찾아 조심스럽게 개선 가능성을 봅니다. 일이 끝났다는 환희가 아닙니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r3",
+      "section": "reading",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "글의 주제로 가장 적절한 것을 고르세요.",
+      "passageId": "p3",
+      "choices": [
+        "the need to replace public records entirely with an institution’s own brief statements",
+        "the complementary roles of accessible records and understandable explanations in meaningful transparency",
+        "the inevitable loss of public trust whenever detailed figures are released",
+        "the superiority of information quantity over any account of the reasons for a decision",
+        "the impossibility of independent scrutiny by people without professional credentials"
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "자료 접근과 이해 가능한 설명의 상호 보완성이 핵심입니다. 설명이 기록을 대체하거나 양이 전부라는 주장은 글이 반박합니다.",
+      "learningTarget": {
+        "label": "주제·개념 구별",
+        "concept": "주제·개념 구별",
+        "point": "자료 접근과 이해 가능한 설명의 상호 보완성이 핵심입니다. 설명이 기록을 대체하거나 양이 전부라는 주장은 글이 반박합니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r4",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "신청 조건에 맞는 계획으로 가장 적절한 것을 고르세요.",
+      "passageId": "p4",
+      "choices": [
+        "선정 뒤 새 노트북 구입 비용만 신청한다.",
+        "개인 식별 정보를 수집하는 설문을 필수 조사로 정한다.",
+        "지도교사 없이 모든 연구 질문 변경을 사유 없이 진행한다.",
+        "최종 결론만 제출하고 폐기한 해석 기록은 모두 없앤다.",
+        "고교 마지막 학년 학생 두 명이 지도교사를 정하고 공개 자료 목록을 기한 내 제출한다."
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "학년·인원·지도자·공개 자료·기한 조건을 만족합니다. 질문 수정은 근거를 설명할 때 가능하며, 반대·폐기 해석 기록도 최종 산출물에 필요합니다.",
+      "learningTarget": {
+        "label": "안내문·조건 결합",
+        "concept": "안내문·조건 결합",
+        "point": "학년·인원·지도자·공개 자료·기한 조건을 만족합니다. 질문 수정은 근거를 설명할 때 가능하며, 반대·폐기 해석 기록도 최종 산출물에 필요합니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r5",
+      "section": "reading",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "인용한 말의 함축 의미로 가장 적절한 것을 고르세요.",
+      "passageId": "p5",
+      "choices": [
+        "목공 도구를 사용할 수 있는 활동만 지원해야 한다.",
+        "참가자 수를 측정하는 행위는 언제나 불가능하다.",
+        "평가 도구가 본래 목적을 측정하는 데 그치지 않고 활동의 목표와 형태를 좌우하고 있다.",
+        "작은 모임은 어떤 경우에도 대규모 행사보다 우월하다.",
+        "활동의 목적은 처음부터 참가자 수와 완전히 동일했다."
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "측정 규칙이 선택할 활동 자체를 바꾼다는 역전의 비유입니다. 소규모가 항상 우월하다거나 측정을 전면 폐기하자는 결론은 아닙니다.",
+      "learningTarget": {
+        "label": "함축 의미·측정과 목표",
+        "concept": "함축 의미·측정과 목표",
+        "point": "측정 규칙이 선택할 활동 자체를 바꾼다는 역전의 비유입니다. 소규모가 항상 우월하다거나 측정을 전면 폐기하자는 결론은 아닙니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r6",
+      "section": "reading",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "빈칸에 들어갈 말로 가장 적절한 것을 고르세요.",
+      "passageId": "p6",
+      "choices": [
+        "judgment about when a familiar pattern no longer applies",
+        "the elimination of uncertainty through repeated routines",
+        "confidence that past success makes further checking unnecessary",
+        "a preference for every new method over established knowledge",
+        "the separation of successful predictions from their conditions"
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "조건 변화로 익숙한 패턴의 적용 범위를 다시 판단해야 한다는 결론입니다. 새 방법 무조건 선호나 과거 지식 전면 폐기는 아닌 점에 주의합니다.",
+      "learningTarget": {
+        "label": "빈칸·추상 논증",
+        "concept": "빈칸·추상 논증",
+        "point": "조건 변화로 익숙한 패턴의 적용 범위를 다시 판단해야 한다는 결론입니다. 새 방법 무조건 선호나 과거 지식 전면 폐기는 아닌 점에 주의합니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r7",
+      "section": "reading",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "주어진 문장이 들어가기에 가장 적절한 곳을 고르세요.",
+      "stimulus": "Recognizing this relevance gap, the authors distinguished a successful decision from the mere completion of an application.",
+      "passageId": "p7",
+      "choices": [
+        "(A)",
+        "(B)",
+        "(C)",
+        "(D)",
+        "(E)"
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "relevance gap이라는 이름이 소개된 뒤 Recognizing this relevance gap이 이를 받고, Under that distinction이 새 성공 기준을 받으므로 (D)가 적절합니다. (C)는 이름이 아직 없고 (E)는 distinction의 대상이 뒤늦게 나옵니다.",
+      "learningTarget": {
+        "label": "문장 삽입·논리 전환",
+        "concept": "문장 삽입·논리 전환",
+        "point": "두 집단에 같은 처방이 맞지 않는다는 설명 뒤, 성공 기준 자체의 구별이 나와야 Under that distinction의 대상을 제공합니다. (C)에 넣으면 this difference가 이어질 두 집단별 처방 설명보다 먼저 결론을 내리며, 무엇보다 Simplifying의 대비 뒤 결론을 받아야 자연스럽습니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r8",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "전체 흐름과 관계 없는 문장을 고르세요.",
+      "passageId": "p8",
+      "choices": [
+        "(A)",
+        "(C)",
+        "(B)",
+        "(D)",
+        "(E)"
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "예측의 정확성과 설명의 타당성을 구별하는 검증 논리입니다. 사무실 지도 화면 크기는 forecast라는 연상 외에 논증과 관계가 없습니다.",
+      "learningTarget": {
+        "label": "무관한 문장·개념 응집",
+        "concept": "무관한 문장·개념 응집",
+        "point": "예측의 정확성과 설명의 타당성을 구별하는 검증 논리입니다. 사무실 지도 화면 크기는 forecast라는 연상 외에 논증과 관계가 없습니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r9",
+      "section": "reading",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "요약문의 (A), (B)에 들어갈 말로 적절한 것을 고르세요.",
+      "stimulus": "The (A) of preserved documents does not remove the need to examine their (B) when judging the collection’s representativeness.",
+      "passageId": "p9",
+      "choices": [
+        "popularity — duplication",
+        "quantity — destruction",
+        "certainty — prediction",
+        "ownership — decoration",
+        "authenticity — selection"
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "자료의 진위(authenticity)와 수집 과정의 선택(selection)을 구별합니다. 진짜 자료여도 선택 과정을 모르면 과거 전체의 무편향한 표본으로 볼 수 없습니다.",
+      "learningTarget": {
+        "label": "요약·핵심 대조",
+        "concept": "요약·핵심 대조",
+        "point": "자료의 진위(authenticity)와 수집 과정의 선택(selection)을 구별합니다. 진짜 자료여도 선택 과정을 모르면 과거 전체의 무편향한 표본으로 볼 수 없습니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r10",
+      "section": "reading",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "글에 근거한 추론으로 가장 적절한 것을 고르세요.",
+      "passageId": "p10",
+      "choices": [
+        "신고가 두 배이면 도로 파손도 정확히 두 배가 되었다.",
+        "신고 증가만으로 앱이 주민의 모든 문제를 해결했다고 볼 수 있다.",
+        "신고 건수의 증가를 해석하려면 실제 상태와 신고 행동의 변화에 대한 추가 근거가 필요하다.",
+        "독립 점검 결과는 앱 신고 건수를 이해하는 데 필요 없다.",
+        "평가팀은 수리 완료 여부보다 신고 수만 유일한 성과로 삼았다."
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "신고 수 생성 과정에 여러 원인이 있어 독립 점검·이용률·수리 시간을 함께 봅니다. 원인의 배타적 확정과 정확한 비례 추론은 허용되지 않습니다.",
+      "learningTarget": {
+        "label": "추론·성과 판단의 범위",
+        "concept": "추론·성과 판단의 범위",
+        "point": "신고 수 생성 과정에 여러 원인이 있어 독립 점검·이용률·수리 시간을 함께 봅니다. 원인의 배타적 확정과 정확한 비례 추론은 허용되지 않습니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "w1",
+      "section": "writing",
+      "difficulty": 1,
+      "type": "write",
+      "prompt": "어법상 틀린 부분을 고쳐 문장 전체를 쓰세요. denied와 나머지 의미를 유지하세요.",
+      "stimulus": "She denied to reveal the password.",
+      "answer": "She denied revealing the password.",
+      "accept": [
+        "She denied having revealed the password."
+      ],
+      "points": 4,
+      "explanation": "deny는 동명사를 목적어로 취합니다. revealing과 앞선 행위를 드러내는 having revealed를 모두 허용합니다. to reveal은 사용할 수 없습니다.",
+      "rubric": [
+        "to reveal을 revealing/having revealed로 수정 (2점)",
+        "She denied·the password와 부인하는 의미 유지 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWordRange": [
+        5,
+        6
+      ],
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "deny + 동명사·완료 동명사",
+        "concept": "deny + 동명사·완료 동명사",
+        "point": "deny는 동명사를 목적어로 취합니다. revealing과 앞선 행위를 드러내는 having revealed를 모두 허용합니다. to reveal은 사용할 수 없습니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    },
+    {
+      "id": "w2",
+      "section": "writing",
+      "difficulty": 2,
+      "type": "write",
+      "prompt": "이유를 나타내는 with 구문으로 바꾸세요. With로 시작하고 his hands full을 연속으로 사용하세요.",
+      "stimulus": "Because his hands were full, he could not open the door.",
+      "answer": "With his hands full, he could not open the door.",
+      "accept": [
+        "With his hands full, he couldn't open the door.",
+        "With his hands full he could not open the door.",
+        "With his hands full he couldn't open the door."
+      ],
+      "points": 4,
+      "explanation": "with의 목적어 his hands를 full이 보충 설명합니다. 이유절의 주어와 주절의 주어가 다르므로 단순히 Being full로 시작하면 뜻이 달라집니다.",
+      "rubric": [
+        "With his hands full 목적어·보어 구성 (2점)",
+        "he could not/couldn’t open the door 결과·부정 의미 유지 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWordRange": [
+        9,
+        10
+      ],
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "with + 목적어 + 보어 전환",
+        "concept": "with + 목적어 + 보어 전환",
+        "point": "with의 목적어 his hands를 full이 보충 설명합니다. 이유절의 주어와 주절의 주어가 다르므로 단순히 Being full로 시작하면 뜻이 달라집니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    },
+    {
+      "id": "w3",
+      "section": "writing",
+      "difficulty": 2,
+      "type": "write",
+      "prompt": "뜻이 같도록 the 비교급, the 비교급 구문으로 바꾸세요. The more precise로 시작하고 explanation, fewer, unanswered를 사용하세요.",
+      "stimulus": "When the explanation becomes more precise, fewer questions remain unanswered.",
+      "answer": "The more precise the explanation becomes, the fewer questions remain unanswered.",
+      "accept": [
+        "The more precise the explanation becomes the fewer questions remain unanswered."
+      ],
+      "points": 4,
+      "explanation": "첫 절에서 more precise를 앞에 두고 the explanation becomes를 이어 씁니다. 둘째 절의 the fewer questions는 주어이며 remain unanswered로 미해결 질문이 줄어든다는 뜻을 유지합니다.",
+      "rubric": [
+        "The more precise the explanation becomes 첫 비교절 (2점)",
+        "the fewer questions remain unanswered 둘째 비교절·의미 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWords": 11,
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "the 비교급 상관구문",
+        "concept": "the 비교급 상관구문",
+        "point": "첫 절에서 more precise를 앞에 두고 the explanation becomes를 이어 씁니다. 둘째 절의 the fewer questions는 주어이며 remain unanswered로 미해결 질문이 줄어든다는 뜻을 유지합니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    },
+    {
+      "id": "w4",
+      "section": "writing",
+      "difficulty": 3,
+      "type": "write",
+      "prompt": "우리말을 영작하세요. But for로 시작하고 her warning, would have repeated, the mistake를 사용하세요.",
+      "stimulus": "그녀의 경고가 없었더라면, 우리는 그 실수를 반복했을 것이다.",
+      "answer": "But for her warning, we would have repeated the mistake.",
+      "accept": [
+        "But for her warning we would have repeated the mistake."
+      ],
+      "points": 4,
+      "explanation": "But for + 명사로 과거에 실제 있었던 경고가 없었을 상황을 가정합니다. 결과는 would have repeated로 과거의 반대 결과를 나타냅니다.",
+      "rubric": [
+        "But for her warning 가정 표현 (2점)",
+        "we would have repeated the mistake 과거 반대 결과 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWords": 10,
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "But for·과거 반대 결과 영작",
+        "concept": "But for·과거 반대 결과 영작",
+        "point": "But for + 명사로 과거에 실제 있었던 경고가 없었을 상황을 가정합니다. 결과는 would have repeated로 과거의 반대 결과를 나타냅니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    }
+  ],
+  "revision": "2026-12-06",
+  "reference": {
+    "title": "2025년 3월 고3 전국연합학력평가 영어",
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20250326/go3/eng_mun_EH21D6QP.pdf"
+  },
+  "profile": "내신 준비 문항 60점 + 모의고사형 독해 40점. 공식 기출의 유형을 참고해 새로 만든 단축 진단이며, 듣기·전체 모의고사 시간 운용·수능 등급은 측정하지 않습니다. 검수 후 사용해주세요."
 }

@@ -1,50 +1,659 @@
 {
-  "id": "h2-A",
+  "id": "h2-A-v20261206",
   "grade": "고2",
   "form": "A",
   "title": "고2 레벨테스트 A형",
-  "description": "초급~중급: 생활·환경 어휘와 숙어, 관계대명사 that·동명사·수동태 미래·사역 have·consider -ing·so ~ that·상관접속사 수 일치, 유통기한 설명문·분실물 안내문 읽기(주제·일치)",
-  "timeMinutes": 40,
+  "description": "기본~응용: 내신 학습 준비도(어휘·어법·문장 전환·조건 영작)와 모의고사형 독해(목적·심경·요지·조건·함축·빈칸·삽입·무관문장·요약·추론)를 함께 확인합니다.",
+  "timeMinutes": 45,
   "passages": [
     {
       "id": "p1",
-      "title": "Best Before",
-      "text": "Many people throw away food that is still safe to eat because of the \"best before\" date.\nHowever, this date tells us when food is at its best quality, not when it becomes unsafe.\nFor example, crackers past their best before date may taste less crispy, but they are usually still safe.\nMisunderstanding these labels leads to a huge amount of food waste every year.\nBy learning what the labels really mean, we can save money and help the environment."
+      "text": "Dear Workshop Participants, Our building's heating system will be repaired on Saturday morning, so the writing workshop cannot meet in Room 302 as planned. We have reserved the community library's seminar room, a five-minute walk away. The starting time and program remain unchanged. Please use the side entrance because the library's main doors will not open until ten. A staff member will be waiting there from nine fifteen. If this change makes attendance difficult, contact us by Friday evening so that we can arrange access to the session materials."
     },
     {
       "id": "p2",
-      "title": "Lost and Found",
-      "text": "We found a black backpack in the school library on Monday, May 11.\nIt contains a math textbook, a pencil case, and a blue water bottle.\nIf it is yours, please visit the teachers' office on the second floor.\nYou will need to describe what is inside the bag.\nItems that are not claimed within two weeks will be donated."
+      "text": "At the final rehearsal, Daniel's model train stopped halfway across the table. He checked the batteries twice, certain that the project he had worked on for weeks would fail in front of the judges. His partner suggested examining the track instead. Under one loose section they found a thin strip of paper blocking the connection. When they removed it, the train completed the route. Daniel still wanted to test it several more times, but he began discussing how they would explain the model rather than how they would apologize for it."
+    },
+    {
+      "id": "p3",
+      "text": "A neighborhood wanted more residents to use its public garden. The first plan was to advertise the benefits of gardening. Before printing the posters, however, volunteers spoke with people who had stopped visiting. Several already valued the garden but could not carry heavy tools from home. Others were unsure which plots they were allowed to use. The volunteers installed a shared tool box and clearer signs. Participation increased without a larger advertising budget. When people fail to act, the missing ingredient is not always motivation; sometimes a practical obstacle stands between an existing intention and an action."
+    },
+    {
+      "id": "p4",
+      "text": "Community Research Grant\nTeams of three to five high school students may apply for up to 200,000 won to investigate a local issue. The application must include a research question, a budget, and a teacher's agreement to advise the team. Equipment purchases are allowed only when the equipment can later be shared by the school. Travel outside the city is not funded. Submit the application by June 12. Successful teams will receive half the grant initially and the remainder after submitting a short progress report. A final public presentation is required in September."
+    },
+    {
+      "id": "p5",
+      "text": "A city displayed a dashboard showing how many repair requests each department had closed. One department began closing requests as soon as it sent a worker, even if the problem remained. Its number rose, while residents continued reporting the same broken lights. A supervisor remarked, \"We have polished the scoreboard while leaving the field full of holes.\" She proposed checking whether residents could actually use the repaired facilities. A count could be useful, she explained, only if the action being counted still represented the service people needed."
+    },
+    {
+      "id": "p6",
+      "text": "Students learning a difficult text often highlight every unfamiliar sentence. When they return to the page, almost everything looks equally important. A tutor asked them to write the question they were trying to answer at the top of the page before making any marks. The same students then selected fewer passages and could explain why each one mattered. Highlighting had not become a better tool by changing its color or brightness. It became useful because their attention was guided by ______, allowing relevant evidence to stand out from merely difficult language."
+    },
+    {
+      "id": "p7",
+      "text": "The museum once stored every visitor's bag behind the information desk. (A) During busy hours, the line for collecting bags blocked the entrance. (B) Staff first tried adding a second collection counter, but the crowded space remained a problem. (C) They then installed numbered lockers along an unused corridor. (D) This self-service arrangement shortened the line and allowed staff to answer visitors' questions. (E) A small number of large bags still had to be stored behind the desk."
+    },
+    {
+      "id": "p8",
+      "text": "A translation may be grammatically correct yet unsuitable for its reader. (A) An instruction for a first-time user should not assume knowledge that only an engineer would have. (B) Translators therefore need to consider what information the audience can reasonably supply. (C) Engineers often use protective equipment when inspecting active construction sites. (D) A term that is precise for specialists may require a short explanation in a public guide. (E) Accuracy includes helping the intended reader recover the message, not simply preserving each original word."
+    },
+    {
+      "id": "p9",
+      "text": "A class compared two school lunch menus using only the percentage of students who chose each one. The more popular menu seemed to be the obvious winner. Then someone noticed that the menus had been offered on different days: one followed a sports event, when many students were especially hungry. The class repeated the comparison with both menus available at the same meal. The difference became much smaller. Preferences still mattered, but the first comparison had mixed the appeal of the food with the circumstances in which it was offered."
+    },
+    {
+      "id": "p10",
+      "text": "A volunteer group created a website listing free community classes. The site received many visits, but attendance at the classes barely changed. Interviews revealed that several visitors worked during the advertised hours, while others lacked a way to reach the venues. The website had solved an information problem for some residents, yet information was only one requirement for participation. The group began asking class organizers about weekend sessions and venues near bus stops instead of simply increasing the number of online notices."
     }
   ],
   "items": [
-    { "id": "v1", "section": "vocab", "difficulty": 1, "type": "mc", "prompt": "단어의 뜻을 고르세요.", "stimulus": "quality", "choices": ["수량", "품질", "가격", "장소"], "answer": 1, "points": 4, "explanation": "quality = 품질, 질 (수량 quantity, 가격 price)" },
-    { "id": "v2", "section": "vocab", "difficulty": 1, "type": "mc", "prompt": "단어의 뜻을 고르세요.", "stimulus": "contain", "choices": ["포함하다, 담고 있다", "운반하다", "잃어버리다", "수리하다"], "answer": 0, "points": 4, "explanation": "contain = 포함하다, (안에) 담고 있다" },
-    { "id": "v3", "section": "vocab", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 단어를 고르세요.", "stimulus": "Please ____ what the bag looks like, so we can find it.", "choices": ["delay", "destroy", "describe", "deny"], "answer": 2, "points": 4, "explanation": "가방이 어떻게 생겼는지 설명해(describe) 달라 (delay 미루다, destroy 파괴하다, deny 부인하다)" },
-    { "id": "v4", "section": "vocab", "difficulty": 2, "type": "mc", "prompt": "다음 설명에 알맞은 단어를 고르세요.", "stimulus": "to give money or goods to help people or an organization", "choices": ["borrow", "donate", "waste", "earn"], "answer": 1, "points": 4, "explanation": "사람이나 단체를 돕기 위해 돈·물건을 주다 = donate(기부하다)" },
-    { "id": "v5", "section": "vocab", "difficulty": 2, "type": "mc", "prompt": "단어의 뜻을 고르세요.", "stimulus": "misunderstand", "choices": ["이해하다", "무시하다", "기억하다", "오해하다"], "answer": 3, "points": 4, "explanation": "mis-(잘못) + understand(이해하다) = 오해하다" },
-    { "id": "v6", "section": "vocab", "difficulty": 3, "type": "mc", "prompt": "문맥상 단어의 쓰임이 어색한 문장을 고르세요.", "choices": ["The bread is still fresh, so let's throw it away.", "The label shows the expiration date.", "Wasting food harms the environment.", "He saved money by cooking at home."], "answer": 0, "points": 4, "explanation": "빵이 아직 신선한데 버리자(throw away)는 어색하다. → so let's eat it" },
-    { "id": "v7", "section": "vocab", "difficulty": 3, "type": "mc", "prompt": "빈칸에 알맞은 단어를 고르세요.", "stimulus": "This medicine is ____ for children under 12. Do not give it to them.", "choices": ["suitable", "unsuitable", "available", "valuable"], "answer": 1, "points": 4, "explanation": "아이에게 주지 말라 → 12세 미만에게 적합하지 않은(unsuitable)" },
-    { "id": "v8", "section": "vocab", "difficulty": 3, "type": "mc", "prompt": "a huge amount of와 뜻이 가장 가까운 것을 고르세요.", "stimulus": "a huge amount of food waste", "choices": ["a little", "a few", "a large amount of", "a small amount of"], "answer": 2, "points": 4, "explanation": "a huge amount of ~ = 엄청난 양의 ~ ≒ a large amount of" },
-
-    { "id": "g1", "section": "grammar", "difficulty": 1, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "People throw away food ____ is still safe to eat.", "choices": ["who", "what", "that", "whose"], "answer": 2, "points": 4, "explanation": "선행사 food(사물) + 주격 관계대명사 that(= which). what은 선행사를 품으므로 앞에 명사가 있으면 쓸 수 없다." },
-    { "id": "g2", "section": "grammar", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "By ____ the labels, we can reduce food waste.", "choices": ["understand", "understanding", "understood", "to understand"], "answer": 1, "points": 4, "explanation": "전치사 By 뒤 → 동명사 understanding (by -ing = ~함으로써)" },
-    { "id": "g3", "section": "grammar", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "Items that are not claimed ____ donated.", "choices": ["will be", "will", "are being", "have"], "answer": 0, "points": 4, "explanation": "물건이 '기부될' 것이다 → 미래 수동태 will be + p.p." },
-    { "id": "g4", "section": "grammar", "difficulty": 2, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "I had my bike ____ yesterday.", "choices": ["repair", "repairing", "to repair", "repaired"], "answer": 3, "points": 4, "explanation": "have + 목적어 + p.p. = (남이) ~하게 하다. 자전거는 '수리되는' 것 → had my bike repaired" },
-    { "id": "g5", "section": "grammar", "difficulty": 3, "type": "mc", "prompt": "어법상 틀린 문장을 고르세요.", "choices": ["The crackers taste less crispy.", "She made him clean the room.", "I'm considering to move to another city.", "He seems to be tired."], "answer": 2, "points": 4, "explanation": "consider는 동명사를 목적어로 쓴다 → I'm considering moving to another city." },
-    { "id": "g6", "section": "grammar", "difficulty": 3, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "It was so cold ____ we stayed inside all day.", "choices": ["which", "that", "what", "as"], "answer": 1, "points": 4, "explanation": "so + 형용사 + that ~ = 너무 ~해서 …했다" },
-    { "id": "g7", "section": "grammar", "difficulty": 3, "type": "mc", "prompt": "빈칸에 알맞은 말을 고르세요.", "stimulus": "Neither Tom nor his friends ____ coming to the party.", "choices": ["are", "is", "was", "has"], "answer": 0, "points": 4, "explanation": "neither A nor B는 B에 수를 맞춘다 → his friends(복수) → are" },
-
-    { "id": "r1", "section": "reading", "difficulty": 1, "type": "mc", "passageId": "p1", "prompt": "글의 주제로 알맞은 것은 무엇인가요?", "choices": ["과자를 바삭하게 보관하는 법", "식품 가격이 오르는 까닭", "'best before' 표시에 대한 오해와 음식 낭비", "건강한 식단을 짜는 법"], "answer": 2, "points": 4, "explanation": "best before 날짜를 '안전하지 않은 날'로 오해해 음식을 버린다 → 라벨의 뜻을 알면 낭비를 줄인다" },
-    { "id": "r2", "section": "reading", "difficulty": 2, "type": "mc", "passageId": "p1", "prompt": "글에 따르면 'best before' 날짜가 알려 주는 것은 무엇인가요?", "choices": ["음식이 상하는 날짜", "음식의 품질이 가장 좋은 기간", "음식을 만든 날짜", "음식 가격이 바뀌는 날짜"], "answer": 1, "points": 4, "explanation": "'this date tells us when food is at its best quality, not when it becomes unsafe.'" },
-    { "id": "r3", "section": "reading", "difficulty": 3, "type": "mc", "passageId": "p1", "prompt": "글의 내용과 일치하지 않는 것을 고르세요.", "choices": ["best before 날짜가 지난 크래커는 덜 바삭할 수 있다.", "라벨을 잘못 이해해 많은 음식이 버려진다.", "라벨의 뜻을 알면 돈을 아낄 수 있다.", "best before 날짜가 지나면 반드시 버려야 한다."], "answer": 3, "points": 4, "explanation": "날짜가 지난 크래커도 'usually still safe'(대개 여전히 안전하다)고 했다." },
-    { "id": "r4", "section": "reading", "difficulty": 1, "type": "mc", "passageId": "p2", "prompt": "안내문의 목적으로 알맞은 것은 무엇인가요?", "choices": ["주운 가방의 주인을 찾으려고", "도서관 이용 시간을 알리려고", "기부 행사를 홍보하려고", "중고 교과서를 팔려고"], "answer": 0, "points": 4, "explanation": "도서관에서 주운 검은 배낭 → 'If it is yours, please visit the teachers' office'" },
-    { "id": "r5", "section": "reading", "difficulty": 2, "type": "mc", "passageId": "p2", "prompt": "가방 안에 들어 있다고 언급되지 않은 것을 고르세요.", "choices": ["수학 교과서", "휴대폰", "필통", "파란 물병"], "answer": 1, "points": 4, "explanation": "'a math textbook, a pencil case, and a blue water bottle' → 휴대폰은 없다." },
-    { "id": "r6", "section": "reading", "difficulty": 3, "type": "mc", "passageId": "p2", "prompt": "가방을 찾아가려면 어떻게 해야 하나요?", "choices": ["도서관에 전화한다.", "2주 뒤에 도서관으로 온다.", "학생증을 보여 준다.", "2층 교무실에 가서 가방 안의 물건을 설명한다."], "answer": 3, "points": 4, "explanation": "'visit the teachers' office on the second floor. You will need to describe what is inside the bag.' 2주 안에 찾아가지 않으면 기부된다." },
-
-    { "id": "w1", "section": "writing", "difficulty": 1, "type": "write", "prompt": "우리말 뜻에 맞는 영어 단어를 쓰세요.", "stimulus": "기부하다", "hint": "d _ _ _ _ e", "answer": "donate", "points": 4, "explanation": "기부하다 = donate (기부 donation)" },
-    { "id": "w2", "section": "writing", "difficulty": 2, "type": "write", "prompt": "괄호 안의 단어를 알맞은 형태로 바꿔 빈칸에 쓰세요.", "stimulus": "I had my hair ______ yesterday. (cut)", "answer": "cut", "accept": ["I had my hair cut yesterday"], "points": 4, "explanation": "have + 목적어 + p.p. (머리카락이 '잘리는' 것). cut의 과거분사는 cut 그대로이다." },
-    { "id": "w3", "section": "writing", "difficulty": 3, "type": "write", "prompt": "주어진 말을 바르게 배열하여 문장을 쓰세요.  (라벨이 실제로 무엇을 뜻하는지 배워라.)", "stimulus": "( the labels / learn / really mean / what )", "answer": "Learn what the labels really mean.", "points": 4, "explanation": "명령문 Learn + 간접의문문(의문사 what + 주어 the labels + 동사 really mean)" },
-    { "id": "w4", "section": "writing", "difficulty": 3, "type": "write", "prompt": "우리말에 맞게 영어 문장을 쓰세요.  <조건> 동명사로 시작할 것", "stimulus": "음식을 낭비하는 것은 환경에 해롭다.", "answer": "Wasting food is bad for the environment.", "accept": ["Wasting food is harmful to the environment", "Wasting food is harmful for the environment", "Wasting food harms the environment"], "points": 4, "explanation": "주어 자리의 동명사 Wasting food(음식을 낭비하는 것)는 단수 취급 → is" }
-  ]
+    {
+      "id": "v1",
+      "section": "vocab",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "단어의 뜻을 고르세요.",
+      "stimulus": "quality",
+      "choices": [
+        "수량",
+        "가격",
+        "품질",
+        "장소",
+        "기회"
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "quality = 품질, 질 (수량 quantity, 가격 price)",
+      "learningTarget": {
+        "label": "어휘·문맥: quality",
+        "concept": "어휘·문맥: quality",
+        "point": "quality = 품질, 질 (수량 quantity, 가격 price)",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v2",
+      "section": "vocab",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "단어의 뜻을 고르세요.",
+      "stimulus": "contain",
+      "choices": [
+        "운반하다",
+        "잃어버리다",
+        "수리하다",
+        "예상하다",
+        "포함하다, 담고 있다"
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "contain = 포함하다, (안에) 담고 있다",
+      "learningTarget": {
+        "label": "어휘·문맥: contain",
+        "concept": "어휘·문맥: contain",
+        "point": "contain = 포함하다, (안에) 담고 있다",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v3",
+      "section": "vocab",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 단어를 고르세요.",
+      "stimulus": "Please ____ what the bag looks like, so we can find it.",
+      "choices": [
+        "delay",
+        "describe",
+        "destroy",
+        "deny",
+        "display"
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "가방이 어떻게 생겼는지 설명해(describe) 달라 (delay 미루다, destroy 파괴하다, deny 부인하다)",
+      "learningTarget": {
+        "label": "어휘·문맥: Please ____ what the bag looks like, so we can find it.",
+        "concept": "어휘·문맥: Please ____ what the bag looks like, so we can find it.",
+        "point": "가방이 어떻게 생겼는지 설명해(describe) 달라 (delay 미루다, destroy 파괴하다, deny 부인하다)",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v4",
+      "section": "vocab",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "다음 설명에 알맞은 단어를 고르세요.",
+      "stimulus": "to give money or goods to help people or an organization",
+      "choices": [
+        "borrow",
+        "waste",
+        "earn",
+        "donate",
+        "reject"
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "사람이나 단체를 돕기 위해 돈·물건을 주다 = donate(기부하다)",
+      "learningTarget": {
+        "label": "어휘·문맥: to give money or goods to help people or an organization",
+        "concept": "어휘·문맥: to give money or goods to help people or an organization",
+        "point": "사람이나 단체를 돕기 위해 돈·물건을 주다 = donate(기부하다)",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "v5",
+      "section": "vocab",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "단어의 뜻을 고르세요.",
+      "stimulus": "misunderstand",
+      "choices": [
+        "오해하다",
+        "이해하다",
+        "무시하다",
+        "기억하다",
+        "예측하다"
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "mis-(잘못) + understand(이해하다) = 오해하다",
+      "learningTarget": {
+        "label": "어휘·문맥: misunderstand",
+        "concept": "어휘·문맥: misunderstand",
+        "point": "mis-(잘못) + understand(이해하다) = 오해하다",
+        "practice": "어휘의 뜻과 문맥의 인과·대조를 연결하고 새 예문에서 다시 구별합니다."
+      }
+    },
+    {
+      "id": "g1",
+      "section": "grammar",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "People throw away food ____ is still safe to eat.",
+      "choices": [
+        "who",
+        "what",
+        "that",
+        "whose",
+        "when"
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "선행사 food(사물) + 주격 관계대명사 that(= which). what은 선행사를 품으므로 앞에 명사가 있으면 쓸 수 없다.",
+      "learningTarget": {
+        "label": "어법: 선행사 food(사물) + 주격 관계대명사 that(= which). what은 선행사를 품으므로 앞에 명사가 있으면",
+        "concept": "어법: 선행사 food(사물) + 주격 관계대명사 that(= which). what은 선행사를 품으므로 앞에 명사가 있으면",
+        "point": "선행사 food(사물) + 주격 관계대명사 that(= which). what은 선행사를 품으므로 앞에 명사가 있으면 쓸 수 없다.",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g2",
+      "section": "grammar",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "By ____ the labels, we can reduce food waste.",
+      "choices": [
+        "understand",
+        "understood",
+        "to understand",
+        "to understanding",
+        "understanding"
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "전치사 By 뒤 → 동명사 understanding (by -ing = ~함으로써)",
+      "learningTarget": {
+        "label": "어법: 전치사 By 뒤 ",
+        "concept": "어법: 전치사 By 뒤 ",
+        "point": "전치사 By 뒤 → 동명사 understanding (by -ing = ~함으로써)",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g3",
+      "section": "grammar",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "According to next month’s plan, unclaimed items ____ donated after the deadline.",
+      "choices": [
+        "will",
+        "will be",
+        "will have",
+        "is",
+        "have"
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "물건이 '기부될' 것이다 → 미래 수동태 will be + p.p.",
+      "learningTarget": {
+        "label": "어법: 물건이 '기부될' 것이다 ",
+        "concept": "어법: 물건이 '기부될' 것이다 ",
+        "point": "물건이 '기부될' 것이다 → 미래 수동태 will be + p.p.",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g4",
+      "section": "grammar",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "I had my bike ____ yesterday.",
+      "choices": [
+        "repair",
+        "repairing",
+        "to repair",
+        "repaired",
+        "repairing it"
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "have + 목적어 + p.p. = (남이) ~하게 하다. 자전거는 '수리되는' 것 → had my bike repaired",
+      "learningTarget": {
+        "label": "어법: have + 목적어 + p.p. = (남이) ~하게 하다. 자전거는 '수리되는' 것 ",
+        "concept": "어법: have + 목적어 + p.p. = (남이) ~하게 하다. 자전거는 '수리되는' 것 ",
+        "point": "have + 목적어 + p.p. = (남이) ~하게 하다. 자전거는 '수리되는' 것 → had my bike repaired",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g5",
+      "section": "grammar",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "어법상 틀린 문장을 고르세요.",
+      "choices": [
+        "I'm considering to move to another city.",
+        "The crackers taste less crispy.",
+        "She made him clean the room.",
+        "He seems to be tired.",
+        "They avoided repeating the error."
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "consider는 동명사를 목적어로 쓴다 → I'm considering moving to another city.",
+      "learningTarget": {
+        "label": "어법: consider는 동명사를 목적어로 쓴다 ",
+        "concept": "어법: consider는 동명사를 목적어로 쓴다 ",
+        "point": "consider는 동명사를 목적어로 쓴다 → I'm considering moving to another city.",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "g6",
+      "section": "grammar",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "빈칸에 알맞은 말을 고르세요.",
+      "stimulus": "It was so cold ____ we stayed inside all day.",
+      "choices": [
+        "which",
+        "what",
+        "that",
+        "as",
+        "than"
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "so + 형용사 + that ~ = 너무 ~해서 …했다",
+      "learningTarget": {
+        "label": "어법: so + 형용사 + that ~ = 너무 ~해서 …했다",
+        "concept": "어법: so + 형용사 + that ~ = 너무 ~해서 …했다",
+        "point": "so + 형용사 + that ~ = 너무 ~해서 …했다",
+        "practice": "문장의 주어·동사와 해당 구조를 표시한 뒤 새 문장에 적용하고 직접 써봅니다."
+      }
+    },
+    {
+      "id": "r1",
+      "section": "reading",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "글의 목적으로 가장 적절한 것을 고르세요.",
+      "passageId": "p1",
+      "choices": [
+        "워크숍 시작 시간을 한 시간 늦추려고",
+        "도서관 난방 공사비를 모금하려고",
+        "워크숍 장소 변경과 입장 방법을 안내하려고",
+        "참가 신청을 새로 받으려고",
+        "모든 참가자에게 온라인 수업 전환을 요구하려고"
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "난방 수리 때문에 장소·출입구가 바뀌지만 시간·프로그램은 그대로입니다. 자료 제공 가능성과 전면 온라인 전환은 다릅니다.",
+      "learningTarget": {
+        "label": "글의 목적",
+        "concept": "글의 목적",
+        "point": "난방 수리 때문에 장소·출입구가 바뀌지만 시간·프로그램은 그대로입니다. 자료 제공 가능성과 전면 온라인 전환은 다릅니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r2",
+      "section": "reading",
+      "difficulty": 1,
+      "type": "mc",
+      "prompt": "Daniel의 심경 변화로 가장 적절한 것을 고르세요.",
+      "passageId": "p2",
+      "choices": [
+        "alarmed → reassured",
+        "proud → resentful",
+        "bored → impatient",
+        "grateful → suspicious",
+        "curious → indifferent"
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "실패를 두려워하다가 연결 문제를 해결하고 발표 설명을 논의할 만큼 안심합니다. 추가 시험 의지는 안도의 부재가 아닙니다.",
+      "learningTarget": {
+        "label": "심경 변화",
+        "concept": "심경 변화",
+        "point": "실패를 두려워하다가 연결 문제를 해결하고 발표 설명을 논의할 만큼 안심합니다. 추가 시험 의지는 안도의 부재가 아닙니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r3",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "글의 요지로 가장 적절한 것을 고르세요.",
+      "passageId": "p3",
+      "choices": [
+        "실행 의지가 강하면 모든 물리적 장애를 극복할 수 있다.",
+        "공공시설 이용률을 높이는 유일한 방법은 광고를 늘리는 것이다.",
+        "자원봉사자는 주민 의견보다 전문가의 홍보안을 우선해야 한다.",
+        "행동을 늘리려면 동기 부족을 단정하기 전에 실행을 막는 장애물을 확인해야 한다.",
+        "공유 도구를 설치하면 모든 동네에서 동일한 효과를 보장할 수 있다."
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "이미 있는 의도와 행동 사이의 장애물을 해결한 사례입니다. 동기가 항상 무관하다거나 동일 효과를 보장한다고 확대하지 않습니다.",
+      "learningTarget": {
+        "label": "요지·일반화 범위",
+        "concept": "요지·일반화 범위",
+        "point": "이미 있는 의도와 행동 사이의 장애물을 해결한 사례입니다. 동기가 항상 무관하다거나 동일 효과를 보장한다고 확대하지 않습니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r4",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "지원 조건을 모두 충족하는 계획으로 가장 적절한 것을 고르세요.",
+      "passageId": "p4",
+      "choices": [
+        "2명이 도시 밖 조사 여행비만 신청한다.",
+        "4명이 교사 지도 동의를 받고, 학교 공유용 측정 도구 예산을 포함해 기한 내 신청한다.",
+        "5명이 개인 소유로 가져갈 장비를 구입한다.",
+        "교사 동의 없이 연구 질문만 제출한다.",
+        "선정 즉시 전액을 받고 발표를 생략한다."
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "인원·교사 동의·학교 공유 장비·기한을 모두 충족합니다. 선정 즉시 전액 지급이 아니라 진행 보고 뒤 나머지를 받습니다.",
+      "learningTarget": {
+        "label": "안내문·예외 조건",
+        "concept": "안내문·예외 조건",
+        "point": "인원·교사 동의·학교 공유 장비·기한을 모두 충족합니다. 선정 즉시 전액 지급이 아니라 진행 보고 뒤 나머지를 받습니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r5",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "인용한 말의 함축 의미로 가장 적절한 것을 고르세요.",
+      "passageId": "p5",
+      "choices": [
+        "시설을 고치려면 먼저 운동장 전광판을 닦아야 한다.",
+        "주민들은 처리 건수보다 직원 수를 늘리길 원한다.",
+        "수치는 어떤 상황에서도 서비스 평가에 쓸 수 없다.",
+        "수리 요청을 줄이려면 주민 신고를 금지해야 한다.",
+        "측정 수치의 개선이 실제 서비스 문제 해결을 가리고 있다."
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "종결 처리 수는 늘었지만 조명이 고쳐지지 않은 상황을 비유합니다. 모든 수치의 사용을 부정하는 것이 아니라 의미 있는 결과와 연결하자는 주장입니다.",
+      "learningTarget": {
+        "label": "함축 의미·비유",
+        "concept": "함축 의미·비유",
+        "point": "종결 처리 수는 늘었지만 조명이 고쳐지지 않은 상황을 비유합니다. 모든 수치의 사용을 부정하는 것이 아니라 의미 있는 결과와 연결하자는 주장입니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r6",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "빈칸에 들어갈 말로 가장 적절한 것을 고르세요.",
+      "passageId": "p6",
+      "choices": [
+        "the number of unfamiliar words",
+        "a desire to mark the longest sentences",
+        "a specific purpose for reading",
+        "the appearance of the completed page",
+        "an obligation to avoid all difficult language"
+      ],
+      "answer": 2,
+      "points": 4,
+      "explanation": "질문을 먼저 정하면서 근거의 관련성을 판단할 기준이 생겼습니다. 생소한 문장의 수나 표시량은 오히려 기존 문제입니다.",
+      "learningTarget": {
+        "label": "빈칸·방법과 목표",
+        "concept": "빈칸·방법과 목표",
+        "point": "질문을 먼저 정하면서 근거의 관련성을 판단할 기준이 생겼습니다. 생소한 문장의 수나 표시량은 오히려 기존 문제입니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r7",
+      "section": "reading",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "주어진 문장이 들어가기에 가장 적절한 곳을 고르세요.",
+      "stimulus": "Visitors could now place their bags inside these lockers and keep the keys themselves.",
+      "passageId": "p7",
+      "choices": [
+        "(D)",
+        "(A)",
+        "(B)",
+        "(C)",
+        "(E)"
+      ],
+      "answer": 0,
+      "points": 4,
+      "explanation": "lockers를 소개한 뒤 방문자가 직접 이용하는 방법이 나오고, This self-service arrangement가 그 방법을 받습니다. (E)는 효과를 말한 뒤에야 self-service의 내용이 나옵니다.",
+      "learningTarget": {
+        "label": "문장 삽입·대상 전환",
+        "concept": "문장 삽입·대상 전환",
+        "point": "lockers를 소개한 뒤 방문자가 직접 이용하는 방법이 나오고, This self-service arrangement가 그 방법을 받습니다. (E)는 효과를 말한 뒤에야 self-service의 내용이 나옵니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r8",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "전체 흐름과 관계 없는 문장을 고르세요.",
+      "passageId": "p8",
+      "choices": [
+        "(A)",
+        "(B)",
+        "(D)",
+        "(C)",
+        "(E)"
+      ],
+      "answer": 3,
+      "points": 4,
+      "explanation": "독자의 배경지식을 고려한 번역이라는 흐름에 공사 현장 보호 장비는 연결되지 않습니다. engineer라는 반복 단어만 보고 연결하면 안 됩니다.",
+      "learningTarget": {
+        "label": "무관한 문장·국소 단어 함정",
+        "concept": "무관한 문장·국소 단어 함정",
+        "point": "독자의 배경지식을 고려한 번역이라는 흐름에 공사 현장 보호 장비는 연결되지 않습니다. engineer라는 반복 단어만 보고 연결하면 안 됩니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r9",
+      "section": "reading",
+      "difficulty": 2,
+      "type": "mc",
+      "prompt": "요약문의 (A), (B)에 들어갈 말로 적절한 것을 고르세요.",
+      "stimulus": "Differences in (A) can distort a comparison, so similar conditions help (B) the effect we want to examine.",
+      "passageId": "p9",
+      "choices": [
+        "price — exaggerate",
+        "context — isolate",
+        "nutrition — ignore",
+        "quantity — invent",
+        "tradition — replace"
+      ],
+      "answer": 1,
+      "points": 4,
+      "explanation": "식사 상황(context)이 결과에 섞였으므로 조건을 맞춰 음식 자체의 선호를 분리(isolate)하려는 비교입니다. 가격·전통은 제시되지 않았습니다.",
+      "learningTarget": {
+        "label": "요약·원인과 결과",
+        "concept": "요약·원인과 결과",
+        "point": "식사 상황(context)이 결과에 섞였으므로 조건을 맞춰 음식 자체의 선호를 분리(isolate)하려는 비교입니다. 가격·전통은 제시되지 않았습니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "r10",
+      "section": "reading",
+      "difficulty": 3,
+      "type": "mc",
+      "prompt": "글을 바탕으로 추론할 수 있는 내용으로 가장 적절한 것을 고르세요.",
+      "passageId": "p10",
+      "choices": [
+        "방문 수가 많으면 참가 증가가 반드시 뒤따른다.",
+        "주말 수업은 모든 주민에게 평일보다 편리하다.",
+        "온라인 안내는 어떤 주민에게도 도움이 되지 않았다.",
+        "모임은 웹사이트를 즉시 폐쇄하기로 했다.",
+        "수업 정보를 아는 것만으로는 실제 참가에 필요한 조건이 모두 충족되지 않는다."
+      ],
+      "answer": 4,
+      "points": 4,
+      "explanation": "정보 접근은 참여 조건 중 하나이며 시간·교통도 영향을 줍니다. 정보가 무용했다거나 주말이 모두에게 최선이라고 단정할 수 없습니다.",
+      "learningTarget": {
+        "label": "추론·필요와 충분 구별",
+        "concept": "추론·필요와 충분 구별",
+        "point": "정보 접근은 참여 조건 중 하나이며 시간·교통도 영향을 줍니다. 정보가 무용했다거나 주말이 모두에게 최선이라고 단정할 수 없습니다.",
+        "practice": "지문의 앞뒤 근거를 표시하고 정답과 가장 헷갈린 보기의 차이를 설명한 뒤 새 지문에 적용합니다."
+      }
+    },
+    {
+      "id": "w1",
+      "section": "writing",
+      "difficulty": 1,
+      "type": "write",
+      "prompt": "어법상 틀린 부분을 고쳐 문장 전체를 쓰세요. considering을 유지하고 나머지 의미는 바꾸지 마세요.",
+      "stimulus": "They are considering to build a new library.",
+      "answer": "They are considering building a new library.",
+      "accept": [],
+      "points": 4,
+      "explanation": "consider는 목적어로 동명사를 취하므로 to build를 building으로 고칩니다. 진행형 are considering과 목적어 역할의 building을 구별합니다.",
+      "rubric": [
+        "to build를 building으로 수정 (2점)",
+        "주절 진행형·목적어 a new library 유지 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWords": 7,
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "consider + 동명사 고쳐 쓰기",
+        "concept": "consider + 동명사 고쳐 쓰기",
+        "point": "consider는 목적어로 동명사를 취하므로 to build를 building으로 고칩니다. 진행형 are considering과 목적어 역할의 building을 구별합니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    },
+    {
+      "id": "w2",
+      "section": "writing",
+      "difficulty": 2,
+      "type": "write",
+      "prompt": "같은 뜻의 수동태로 바꾸세요. The gate로 시작하고 행위자는 생략하세요.",
+      "stimulus": "Someone has repaired the gate.",
+      "answer": "The gate has been repaired.",
+      "accept": [],
+      "points": 4,
+      "explanation": "목적어 the gate를 주어로 두고 has repaired를 has been repaired로 바꿉니다. has는 단수 주어에 맞고 been은 완료 수동태에 필요합니다.",
+      "rubric": [
+        "The gate 주어·단수 has 구성 (2점)",
+        "been repaired로 완료·수동 의미 유지 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWords": 5,
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "현재완료 수동태 전환",
+        "concept": "현재완료 수동태 전환",
+        "point": "목적어 the gate를 주어로 두고 has repaired를 has been repaired로 바꿉니다. has는 단수 주어에 맞고 been은 완료 수동태에 필요합니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    },
+    {
+      "id": "w3",
+      "section": "writing",
+      "difficulty": 2,
+      "type": "write",
+      "prompt": "두 문장을 한 문장으로 연결하세요. I visited로 시작하고 관계부사 where를 사용하세요.",
+      "stimulus": "I visited the town. My father was born there.",
+      "answer": "I visited the town where my father was born.",
+      "accept": [],
+      "points": 4,
+      "explanation": "장소 선행사 the town 뒤에 where + 완전한 절 my father was born을 붙입니다. where와 there를 중복 사용하지 않습니다.",
+      "rubric": [
+        "the town where로 장소 관계절 연결 (2점)",
+        "my father was born의 수동 표현·전체 의미 유지 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWords": 9,
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "관계부사 where 문장 결합",
+        "concept": "관계부사 where 문장 결합",
+        "point": "장소 선행사 the town 뒤에 where + 완전한 절 my father was born을 붙입니다. where와 there를 중복 사용하지 않습니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    },
+    {
+      "id": "w4",
+      "section": "writing",
+      "difficulty": 3,
+      "type": "write",
+      "prompt": "우리말을 영작하세요. The question으로 시작하고 so, that, nobody, answer를 사용하세요.",
+      "stimulus": "그 질문은 너무 어려워서 아무도 그것에 답할 수 없었다.",
+      "answer": "The question was so difficult that nobody could answer it.",
+      "accept": [],
+      "points": 4,
+      "explanation": "so difficult that으로 정도와 결과를 연결합니다. nobody 자체가 부정 주어이므로 could not을 덧붙이지 않습니다. answer는 타동사로 it을 직접 목적어로 둡니다.",
+      "rubric": [
+        "The question was so difficult that 정도·결과 구조 (2점)",
+        "nobody could answer it로 부정 의미·목적어 구성 (2점). 같은 오류를 두 항목에서 중복 감점하지 않습니다."
+      ],
+      "writingWords": 10,
+      "acceptedAnswerNote": "예시 정답과 허용답은 같은 뜻·제시 조건·단어 수를 함께 충족해야 합니다. 목록 밖의 타당한 답은 선생님이 부분점수 또는 정답으로 확인합니다.",
+      "learningTarget": {
+        "label": "so ~ that 결과절 영작",
+        "concept": "so ~ that 결과절 영작",
+        "point": "so difficult that으로 정도와 결과를 연결합니다. nobody 자체가 부정 주어이므로 could not을 덧붙이지 않습니다. answer는 타동사로 it을 직접 목적어로 둡니다.",
+        "practice": "같은 구조의 새 문장을 조건을 줄여 직접 쓰고 의미·문법·조건을 나누어 확인합니다."
+      }
+    }
+  ],
+  "revision": "2026-12-06",
+  "reference": {
+    "title": "2025년 3월 고2 전국연합학력평가 영어 정답·해설(수정본)",
+    "url": "https://wdown.ebsi.co.kr/W61001/01exam/20250326/go2/eng_main_hsj_8RKR7M1W_2.pdf"
+  },
+  "profile": "내신 준비 문항 60점 + 모의고사형 독해 40점. 공식 기출의 유형을 참고해 새로 만든 단축 진단이며, 듣기·전체 모의고사 시간 운용·수능 등급은 측정하지 않습니다. 검수 후 사용해주세요."
 }

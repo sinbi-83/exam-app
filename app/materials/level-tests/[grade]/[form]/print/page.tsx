@@ -25,6 +25,7 @@ function Header({ test, mode }: { test: LevelTest; mode: Mode }) {
           <p className="text-lg font-bold text-gray-900">
             {test.title} <span className="text-sm font-medium text-gray-500">· {MODE_LABELS[mode]}</span>
           </p>
+          {test.profile && <p className="mt-1 max-w-[125mm] text-[10px] leading-4 text-gray-600">{test.profile}</p>}
           <p className="text-[11px] text-gray-500">
             {test.items.length}문항 · 100점 · {test.timeMinutes}분
             {test.revision && ` · ${test.revision} 개정`}
@@ -61,7 +62,7 @@ function buildBlocks(test: LevelTest, mode: Mode): PrintBlock[] {
     if (list.length === 0) continue
     const first = numOf.get(list[0].id)!
     const last = numOf.get(list[list.length - 1].id)!
-    blocks.push({ key: `s-${section}`, gapMm: 2.5, keepWithNext: true, breakBefore: !!levelTestReviewNote(test.grade) && mode === 'test' && section === 'writing', node: <SectionHead>{sectionTitle(section)} ({first}~{last}번)</SectionHead> })
+    blocks.push({ key: `s-${section}`, gapMm: 2.5, keepWithNext: true, breakBefore: (!!levelTestReviewNote(test.grade) || !!test.profile || test.id === 'e6-B-v20261206') && mode === 'test' && section === 'writing', node: <SectionHead>{sectionTitle(section)} ({first}~{last}번)</SectionHead> })
 
     if (mode === 'test') {
       const shown = new Set<string>()
@@ -145,13 +146,15 @@ function buildBlocks(test: LevelTest, mode: Mode): PrintBlock[] {
       gapMm: 0,
       node: (
         <div className="mt-2 rounded border border-gray-300 p-3 text-[12px]">
-          <p className="mb-1 font-semibold text-gray-800">추천 반 기준 ({test.form}형)</p>
+          <p className="mb-1 font-semibold text-gray-800">{test.profile ? '고등 진단 결과 확인' : `추천 반 기준 (${test.form}형)`}</p>
+          {test.profile ? <p className="text-gray-700">내신 준비 문항 60점과 모의고사형 독해 40점을 나누어 확인합니다. 독해·쓰기 각각 절반 이상을 충족한 경우에도 추천은 후보이며 선생님이 최종 판단합니다. 듣기·수능 등급은 판정하지 않습니다.</p> : <>
           {levelTestReviewNote(test.grade) && <p className="mb-2 text-gray-700">{levelTestReviewNote(test.grade)}</p>}
           {LEVEL_TEST_BANDS[test.form].map((b, i, arr) => (
             <p key={b.min} className="text-gray-700">
               {b.min}~{i === 0 ? 100 : arr[i - 1].min - 1}점 → <b>{b.band}{levelTestReviewNote(test.grade) && b.min >= (test.form === 'A' ? 65 : 60) ? ' 후보' : ''}</b>{levelTestReviewNote(test.grade) && b.min >= (test.form === 'A' ? 65 : 60) ? ' · 독해·영작 조건과 선생님 확인 필요' : bandAdvice(b, test.grade) && ` · ${bandAdvice(b, test.grade)}`}
             </p>
           ))}
+          </>}
         </div>
       ),
     })

@@ -68,8 +68,10 @@ export default function LevelTestGradePage() {
                 <span className="text-sm text-gray-500">{range}</span>
               </div>
               <p className="mt-2 font-semibold text-gray-800">{test.title}</p>
-              {test.revision && <p className="mt-1 text-xs font-medium text-blue-700">{test.revision} 개정 · 쓰기 부분점수 지원</p>}
+              {test.revision && <p className="mt-1 text-xs font-medium text-blue-700">{test.revision} 개정{test.items.some(q => q.rubric) && ' · 쓰기 부분점수 지원'}</p>}
               <p className="mt-1 text-sm text-gray-500">{test.description}</p>
+              {test.profile && <p className="mt-2 text-xs leading-5 text-slate-600">{test.profile}</p>}
+              {test.reference && <a href={test.reference.url} target="_blank" rel="noreferrer" className="mt-2 text-xs text-blue-700 underline">유형 참고: {test.reference.title} ↗</a>}
               <p className="mt-2 text-xs text-gray-400">
                 {test.items.length}문항 · 100점 · {test.timeMinutes}분 · {sectionCounts.map((x) => `${SECTION_LABELS[x.s]} ${x.n}`).join(' / ')}
               </p>

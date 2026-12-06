@@ -47,6 +47,7 @@ const E5_B: Record<string, LearningTarget> = {
 }
 
 export function learningTarget(test: LevelTest, item: LevelTestItem): LearningTarget {
+  if (item.learningTarget) return item.learningTarget
   // 개정되지 않은 원본 초5 B형에만 검수한 목표를 연결한다.
   if (isReviewedE5B(test) && E5_B[item.id]) return E5_B[item.id]
   const p = item.prompt, e = item.explanation, context = `${p} ${e} ${item.stimulus ?? ''}`
