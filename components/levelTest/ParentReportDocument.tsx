@@ -38,10 +38,25 @@ export function buildParentReportBlocks(snapshot: LevelTestReportSnapshot, brand
   blocks.push({ key: 'info', gapMm: 3, keepWithNext: true, node: <div className="flex flex-wrap gap-x-5 gap-y-1 text-[11px] text-slate-600"><span><b>학생</b> {a.studentName}</span><span><b>시험</b> {a.testTitle}</span><span><b>응시일</b> {dateText(a.takenAt)}</span>{a.testRevision && <span><b>개정</b> {a.testRevision}</span>}</div> })
   blocks.push({ key: 'score', gapMm: 3.5, node: <div className="flex items-center gap-5 border-y border-[#ded9cf] py-3 text-[#1c344c]"><div className="shrink-0"><p className="text-[10px] text-slate-500">이번 시험 총점</p><p className="text-4xl font-bold">{a.total}<span className="text-sm font-normal text-slate-500"> / {a.max}</span></p></div><p className="text-[12px] leading-6">{a.summary}</p></div> })
   blocks.push({ key: 'sections', gapMm: 3.5, node: <div>{title('영역별 결과 · 이번 시험 득점률')}<div className="space-y-2">{a.sections.map(s => <div key={s.section} className="flex items-center gap-3 text-[12px]"><span className="w-12 shrink-0 font-semibold text-[#1c344c]">{SECTION_LABELS[s.section]}</span><div role="progressbar" aria-label={`${SECTION_LABELS[s.section]} 득점률`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={s.percent} className="h-2 flex-1 overflow-hidden rounded-sm bg-slate-100"><div className="h-full bg-[#23425e]" style={{ width: `${s.percent}%` }} /></div><span className="w-28 shrink-0 text-right text-slate-700">{s.score}/{s.max}점 · <b>{s.percent}%</b></span></div>)}</div><p className="mt-2 text-[10px] text-slate-500">서술형은 단어·형태 쓰기와 문장 영작을 함께 포함할 수 있습니다. 부분점수와 답안 미입력을 구분해 확인합니다.</p></div> })
-  blocks.push({ key: 'evidence', gapMm: 3.5, node: <div className="grid grid-cols-2 gap-5 text-[12px] leading-6">
+  if (!a.sectionDetails?.length) blocks.push({ key: 'evidence', gapMm: 3.5, node: <div className="grid grid-cols-2 gap-5 text-[12px] leading-6">
     <div className="border-t-2 border-[#bb984e] pt-2">{title('확인된 강점')}{a.strengths.map((e, i) => <div key={i} className="mb-1"><p>{e.text}</p>{e.numbers.length > 0 && <p className="text-[10px] text-slate-500">근거: {e.numbers.join('·')}번</p>}</div>)}</div>
     <div className="border-t-2 border-[#bb984e] pt-2">{title('보완·추가 확인')}{a.priorities.map((e, i) => <div key={i} className="mb-1"><p>{e.text}</p>{e.numbers.length > 0 && <p className="text-[10px] text-slate-500">확인: {e.numbers.join('·')}번</p>}</div>)}</div>
   </div> })
+  if (a.sectionDetails?.length) {
+    blocks.push({ key: 'area-details-head', gapMm: 2, keepWithNext: true, node: <h2 className="border-b border-[#bb984e] pb-2 text-[15px] font-bold text-[#1c344c]">영역별 상세 설명</h2> })
+    for (const detail of a.sectionDetails) {
+      const score = a.sections.find(s => s.section === detail.section)
+      blocks.push({ key: `area-${detail.section}-title`, gapMm: 1.5, keepWithNext: true, node: <h3 className="border-l-[3px] border-[#bb984e] pl-2 text-[13px] font-bold text-[#1c344c]">{SECTION_LABELS[detail.section]} · {score?.score}/{score?.max}점</h3> })
+      blocks.push({ key: `area-${detail.section}-overview`, gapMm: 2, keepWithNext: true, node: <p className="text-[12px] leading-6 text-slate-600">{detail.overview}</p> })
+      for (const [i, evidence] of [...detail.strengths, ...detail.needs].entries()) {
+        const paragraphs = printParagraphs(evidence.text)
+        for (const [chunk, text] of paragraphs.entries()) blocks.push({ key: `area-${detail.section}-${i}-${chunk}`, gapMm: 2,
+          keepWithNext: i === detail.strengths.length + detail.needs.length - 1 && chunk === paragraphs.length - 1 && detail.nextSteps.length > 0,
+          node: <div className="text-[12px] leading-6 text-[#1c344c]"><p className="[overflow-wrap:anywhere]">{text}</p>{chunk === 0 && evidence.numbers.length > 0 && <p className="text-[10px] text-slate-500">근거: {evidence.numbers.join('·')}번</p>}</div> })
+      }
+      for (const [i, step] of detail.nextSteps.entries()) for (const [chunk, text] of printParagraphs(step).entries()) blocks.push({ key: `area-${detail.section}-step-${i}-${chunk}`, gapMm: 2.5, node: <p className="border-l-2 border-slate-200 pl-2 text-[12px] leading-6 text-slate-700">{chunk === 0 ? '지도 방향: ' : ''}{text}</p> })
+    }
+  }
   blocks.push({ key: 'plan-head', gapMm: 1, keepWithNext: true, node: title('초기 지도 계획') })
   const planLines = printParagraphs(snapshot.planText)
   for (const [i, text] of planLines.entries()) blocks.push({ key: `plan-${i}`, gapMm: 1.5, node: <p className="whitespace-pre-wrap break-words text-[12px] leading-6">{text}</p> })

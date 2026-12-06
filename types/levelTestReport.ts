@@ -12,6 +12,9 @@ export interface LevelTestAnalysisItem {
   max: number
   status: AnalysisItemStatus
   manual: boolean
+  learningPoint?: string
+  practice?: string
+  concept?: string
 }
 
 export interface LevelTestAnalysisSection {
@@ -28,6 +31,14 @@ export interface LevelTestAnalysisSection {
 export interface LevelTestAnalysisEvidence {
   text: string
   numbers: number[]
+}
+
+export interface LevelTestSectionDetail {
+  section: LevelTestSection
+  overview: string
+  strengths: LevelTestAnalysisEvidence[]
+  needs: LevelTestAnalysisEvidence[]
+  nextSteps: string[]
 }
 
 export interface LevelTestAnalysis {
@@ -47,6 +58,8 @@ export interface LevelTestAnalysis {
   strengths: LevelTestAnalysisEvidence[]
   priorities: LevelTestAnalysisEvidence[]
   suggestedPlan: string
+  detailVersion?: 2
+  sectionDetails?: LevelTestSectionDetail[]
 }
 
 export interface LevelTestReportDraft {

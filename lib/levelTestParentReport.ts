@@ -59,11 +59,16 @@ export function publicLevelTestReportSnapshot(snapshot: LevelTestReportSnapshot)
       testTitle: a.testTitle, testRevision: a.testRevision, grade: a.grade, form: a.form, takenAt: a.takenAt,
       total: a.total, max: a.max, summary: a.summary, suggestedPlan: a.suggestedPlan,
       items: a.items.map(q => ({ id: q.id, number: q.number, section: q.section, target: q.target,
-        group: q.group, score: q.score, max: q.max, status: q.status, manual: q.manual })),
+        group: q.group, score: q.score, max: q.max, status: q.status, manual: q.manual,
+        learningPoint: q.learningPoint, practice: q.practice, concept: q.concept })),
       sections: a.sections.map(s => ({ section: s.section, score: s.score, max: s.max, percent: s.percent,
         count: s.count, correct: s.correct, partial: s.partial, unanswered: s.unanswered })),
       strengths: a.strengths.map(e => ({ text: e.text, numbers: [...e.numbers] })),
-      priorities: a.priorities.map(e => ({ text: e.text, numbers: [...e.numbers] })) },
+      priorities: a.priorities.map(e => ({ text: e.text, numbers: [...e.numbers] })),
+      ...(a.detailVersion === 2 && a.sectionDetails ? { detailVersion: 2 as const,
+        sectionDetails: a.sectionDetails.map(d => ({ section: d.section, overview: d.overview,
+          strengths: d.strengths.map(e => ({ text: e.text, numbers: [...e.numbers] })),
+          needs: d.needs.map(e => ({ text: e.text, numbers: [...e.numbers] })), nextSteps: [...d.nextSteps] })) } : {}) },
     publicNote: snapshot.publicNote, planText: snapshot.planText }
 }
 

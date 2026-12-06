@@ -16,12 +16,43 @@ for (const grade of lib.LEVEL_TEST_GRADES) for (const form of ['A', 'B']) {
     check(t.id + ': 총점/영역 일치', a.total === score.total && a.max === 100 && a.sections.every(s => score.sections.some(x => x.section === s.section && x.score === s.score)));
     check(t.id + ': 문항 번호/점수 범위', a.items.length === t.items.length && a.items.every((q, i) => q.number === i + 1 && q.score >= 0 && q.score <= q.max));
     check(t.id + ': 근거가 실제 문항 번호', [...a.strengths, ...a.priorities].every(e => e.numbers.every(n => a.items.some(q => q.number === n))));
+    check(t.id + ': 상세 설명의 항목·근거 완성', a.sectionDetails.length === 4 && a.items.every(q => q.learningPoint && q.practice && q.concept) && a.sectionDetails.every(d => [...d.strengths,...d.needs].every(e => e.text && e.numbers.every(n => a.items.some(q => q.number === n)))));
     check(t.id + ': 개인정보 제외', !JSON.stringify(a).includes('PRIVATE_SENTINEL') && !('answers' in a));
     if (!Object.keys(answers).length) check(t.id + ': 빈 답안은 미입력', a.items.every(q => q.status === 'unanswered'));
     if (Object.keys(answers).length === t.items.length) check(t.id + ': 전부 정답', a.items.every(q => q.status === 'correct'));
   }
 }
 const t = lib.findLevelTest('중3', 'A'), answers = Object.fromEntries(t.items.map(q => [q.id, q.answer]));
+const elementary = lib.findLevelTest('초5', 'B'), elementaryAnswers = Object.fromEntries(elementary.items.map(q => [q.id, q.answer]));
+elementaryAnswers.g6 = 0; elementaryAnswers.w4 = 'I will visit my grandmother next week.';
+const detailed = analysis.buildLevelTestAnalysis(elementary, rowFor(elementary, elementaryAnswers));
+check('상세 분석도 같은 답안92점 유지', detailed.total === 92 && detailed.detailVersion === 2);
+check('모든 영역별 상세 설명 생성', detailed.sectionDetails.length === 4 && detailed.sectionDetails.every(d => d.overview && d.strengths.length && d.nextSteps.length));
+const grammarDetail = detailed.sectionDetails.find(d => d.section === 'grammar'), writingDetail = detailed.sectionDetails.find(d => d.section === 'writing');
+check('의무 표현의 정확한 문법과14번 근거', grammarDetail.needs.some(e => e.text.includes('have to / has to') && e.numbers.includes(14)));
+check('실제 선택한 has to에 근거한 설명', grammarDetail.needs.some(e => e.text.includes('주어 We에 3인칭 단수형 has to')));
+check('조건 영작과25번 근거', writingDetail.needs.some(e => e.text.includes('be going to') && e.numbers.includes(25)));
+check('선택12번과쓰기25번 수행 비교', writingDetail.needs.some(e => e.numbers.includes(12) && e.numbers.includes(25)));
+check('will 답안은 조건 불충족만 확인', writingDetail.needs.some(e => e.text.includes('will로 표현했지만')));
+for (const [answer, expected] of [['I going to visit my grandmother next week.', 'be동사 am이 빠져'], ['I am going to visited my grandmother next week.', '동사가 원형 visit가 아닌'], ['PRIVATE_SENTINEL', null]]) {
+  const a = analysis.buildLevelTestAnalysis(elementary, rowFor(elementary, {...elementaryAnswers,w4:answer}));
+  const text = JSON.stringify(a.sectionDetails);
+  check('답안으로 확인되는 좁은 오류만 설명 ' + String(expected), expected ? text.includes(expected) : !text.includes('PRIVATE_SENTINEL') && !text.includes('be동사 am이 빠져'));
+}
+const blankElementary = analysis.buildLevelTestAnalysis(elementary, rowFor(elementary));
+check('미입력은 선택/영작 오류로 단정하지 않음', blankElementary.sectionDetails.every(d => d.needs.every(e => e.text.includes('미입력'))));
+const allElementary = analysis.buildLevelTestAnalysis(elementary, rowFor(elementary, Object.fromEntries(elementary.items.map(q => [q.id,q.answer]))));
+check('전부 정답이면 보완오류 생성하지 않음', allElementary.sectionDetails.every(d => !d.needs.length));
+check('독해 직접 정보로 복잡한 추론 숙달 단정 금지', allElementary.sectionDetails.find(d => d.section==='reading').strengths[0].text.includes('복잡한 추론은 다른 자료'));
+const changedDefinition = structuredClone(elementary); changedDefinition.items.find(q=>q.id==='g6').explanation='교사가 바꾼 새 문항 해설';
+const changedAnalysis=analysis.buildLevelTestAnalysis(changedDefinition,rowFor(changedDefinition,elementaryAnswers));
+check('원본 문항 변경시 옛 검수 설명 자동승계 금지',changedAnalysis.items.find(q=>q.id==='g6').learningPoint==='교사가 바꾼 새 문항 해설');
+const legacy = reports.storeLevelTestReport(t,rowFor(t),{publicNote:'기존 의견 보존',internalMemo:'PRIVATE_SENTINEL',planText:'기존 지도 계획 보존'},true,'2026-12-05T00:00:00Z');
+delete legacy.versions[0].analysis.sectionDetails;delete legacy.versions[0].analysis.detailVersion;legacy.versions[0].sourceKey='previous-analysis';
+const legacyBefore=JSON.stringify(legacy),legacyRow={...rowFor(t),analysis_report:legacy};
+check('기존 확정본은 갱신하지 않고 재검수',reports.levelTestReportView(t,legacyRow).status==='stale'&&JSON.stringify(legacy)===legacyBefore);
+check('기존 의견·지도계획 유지',reports.levelTestReportView(t,legacyRow).draft.planText==='기존 지도 계획 보존');
+check('과거 확정본에 새 설명을 덧씌우지 않음',!reports.publicLevelTestReportSnapshot(legacy.versions[0]).analysis.sectionDetails);
 for (const [id, expected] of [['e3-A', ['writing-word','writing-word','writing-word','writing-word']], ['e4-A', ['writing-word','writing-word','writing-word','writing-sentence']], ['e5-A', ['writing-word','writing-word','writing-form','writing-sentence']]]) {
   const test = lib.findLevelTestById(id), items = analysis.buildLevelTestAnalysis(test, rowFor(test)).items.filter(q => q.section === 'writing');
   check(id + ': 단어 쓰기와 문장 영작 구분', items.every((q, i) => q.group === expected[i]));
@@ -29,6 +60,7 @@ for (const [id, expected] of [['e3-A', ['writing-word','writing-word','writing-w
 Object.assign(answers, { v6: 0, v8: 0, g1: 1, g2: 2, r1: 1, r4: 2, w1: 'advce' }); delete answers.w4;
 let row = rowFor(t, answers, { w1: 2 });
 check('가상 70점 및 부분점수/미입력', analysis.buildLevelTestAnalysis(t, row).total === 70 && analysis.buildLevelTestAnalysis(t, row).items.filter(q => q.status === 'partial').length === 1 && analysis.buildLevelTestAnalysis(t, row).items.filter(q => q.status === 'unanswered').length === 1);
+check('부분점수는 실제 배점과 함께 설명', analysis.buildLevelTestAnalysis(t,row).sectionDetails.find(d=>d.section==='writing').needs.some(e=>e.text.includes('부분점수 2/4점')));
 const manual = analysis.buildLevelTestAnalysis(t, rowFor(t, {}, { w1: 4, w2: 2 }));
 check('직접 입력 없이 수동채점한 항목은 미입력으로 취급하지 않음', manual.items.find(q => q.id === 'w1').status === 'correct' && manual.items.find(q => q.id === 'w2').status === 'partial');
 const values = { publicNote: '공개 의견', internalMemo: 'PRIVATE_SENTINEL', planText: '새 문장에서 적용해봅니다.' };

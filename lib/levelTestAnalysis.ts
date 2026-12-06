@@ -1,6 +1,8 @@
 import { levelTestItemPoints, orderedItems, SECTION_LABELS } from '@/lib/levelTest'
 import type { LevelTest, LevelTestItem, LevelTestResultRow, LevelTestSection } from '@/types/levelTest'
 import type { LevelTestAnalysis, LevelTestAnalysisEvidence, LevelTestAnalysisItem } from '@/types/levelTestReport'
+import { learningTarget } from '@/lib/levelTestLearningTargets'
+import { buildSectionDetails } from '@/lib/levelTestSectionDetails'
 
 // 문항이 실제로 요구하는 작업을 표시한다. 오답만으로 성향·집중력·원인을 추정하지 않는다.
 const M3_A: Record<string, [string, string]> = {
@@ -76,7 +78,9 @@ export function buildLevelTestAnalysis(test: LevelTest, row: Pick<LevelTestResul
     const given = row.answers[item.id]
     const empty = given === undefined || String(given).trim() === ''
     const [target, group] = targetOf(test, item)
-    return { id: item.id, number: i + 1, section: item.section, target, group, score, max: item.points,
+    const learning = learningTarget(test, item)
+    return { id: item.id, number: i + 1, section: item.section, target: learning.label || target, group, score, max: item.points,
+      learningPoint: learning.point, practice: learning.practice, concept: learning.concept,
       status: score === item.points ? 'correct' : score > 0 ? 'partial' : empty ? 'unanswered' : 'incorrect',
       manual: typeof row.overrides?.[item.id] === 'boolean' || typeof row.overrides?.[item.id] === 'number' }
   })
@@ -104,12 +108,13 @@ export function buildLevelTestAnalysis(test: LevelTest, row: Pick<LevelTestResul
       const misses = g.items.filter(q => q.status === 'incorrect' || q.status === 'partial')
       const wrong = misses.filter(q => q.status === 'incorrect').length, partial = misses.filter(q => q.status === 'partial').length
       const counts = [wrong ? `오답 ${wrong}문항` : '', partial ? `부분점수 ${partial}문항` : ''].filter(Boolean).join('·')
-      return { text: `${GROUP_LABELS[g.group] ?? '해당 유형'}에서 ${counts}이 있어 보충 연습을 권합니다.`, numbers: misses.map(q => q.number) }
+      return { text: `${[...new Set(misses.map(q => q.target))].join(', ')}에서 ${counts}이 있어 보충 연습을 권합니다.`, numbers: misses.map(q => q.number) }
     })
   if (unanswered.length) priorities.push({ text: `${unanswered.length}문항은 답안이 입력되지 않아 재확인이 필요합니다.`, numbers: unanswered.map(q => q.number) })
   if (!priorities.length) priorities.push({ text: '이번 시험에서 모든 문항을 정확히 해결했습니다. 다른 지문과 문장에서도 스스로 적용하는지 이어서 확인하겠습니다.', numbers: [] })
   const order = [...sections].filter(s => s.score < s.max).sort((a, b) => a.percent - b.percent).slice(0, 2)
-  const suggestedPlan = order.length ? order.map(s => planFor[s.section]).join('\n') + '\n재확인: 초기 지도 후 새로운 지문·짧은 영작에서 적용 여부를 확인합니다.'
+  const sectionDetails = buildSectionDetails(test, row, items, sections)
+  const suggestedPlan = order.length ? order.map(s => `${SECTION_LABELS[s.section]}: ${sectionDetails.find(d => d.section === s.section)?.nextSteps.join(' ') || planFor[s.section]}`).join('\n') + '\n재확인: 초기 지도 후 새로운 지문·짧은 영작에서 적용 여부를 확인합니다.'
     : '새 지문과 문장에서도 스스로 적용하는지 확인하고, 수업 목표에 맞춰 다음 과정의 범위를 정합니다.'
   const total = sections.reduce((s, q) => s + q.score, 0), max = sections.reduce((s, q) => s + q.max, 0)
   const summary = total === max ? '이번 시험의 모든 문항을 정확히 해결했습니다. 다음 자료에서 독립 적용을 확인하며 수업 범위를 정하겠습니다.'
@@ -117,5 +122,5 @@ export function buildLevelTestAnalysis(test: LevelTest, row: Pick<LevelTestResul
       : `${strengths[0].text} ${order.length ? order.map(s => SECTION_LABELS[s.section]).join('·') + '의 미완성 항목을 우선 확인하며 학습을 이어가겠습니다.' : ''}`
   return { analysisVersion: 1, studentName: row.student_name, testId: test.id, testTitle: test.title,
     testRevision: test.revision ?? null, grade: test.grade, form: test.form, takenAt: row.taken_at,
-    total, max, items, sections, summary, strengths, priorities, suggestedPlan }
+    total, max, items, sections, summary, strengths, priorities, suggestedPlan, detailVersion: 2, sectionDetails }
 }
