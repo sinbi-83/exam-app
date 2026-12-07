@@ -1,4 +1,5 @@
 import type { LevelTest, LevelTestItem } from '@/types/levelTest'
+import { teacherGuidance } from '@/lib/levelTestTeacherGuidance'
 
 export interface LearningTarget {
   label: string
@@ -7,7 +8,7 @@ export interface LearningTarget {
   practice: string
 }
 
-const target = (label: string, concept: string, point: string, practice: string): LearningTarget => ({ label, concept, point, practice })
+const target = (label: string, concept: string, point: string, practice: string): LearningTarget => ({ label, concept, point, practice: teacherGuidance(practice) })
 
 function isReviewedE5B(test: LevelTest): boolean {
   if (test.id !== 'e5-B' || test.revision) return false
@@ -47,7 +48,7 @@ const E5_B: Record<string, LearningTarget> = {
 }
 
 export function learningTarget(test: LevelTest, item: LevelTestItem): LearningTarget {
-  if (item.learningTarget) return item.learningTarget
+  if (item.learningTarget) return { ...item.learningTarget, practice: teacherGuidance(item.learningTarget.practice) }
   // 개정되지 않은 원본 초5 B형에만 검수한 목표를 연결한다.
   if (isReviewedE5B(test) && E5_B[item.id]) return E5_B[item.id]
   const p = item.prompt, e = item.explanation, context = `${p} ${e} ${item.stimulus ?? ''}`

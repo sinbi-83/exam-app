@@ -1,5 +1,6 @@
 import { orderedItems, SECTION_LABELS } from '@/lib/levelTest'
 import { learningTarget, specificAnswerObservation } from '@/lib/levelTestLearningTargets'
+import { teacherGuidance } from '@/lib/levelTestTeacherGuidance'
 import type { LevelTest, LevelTestResultRow } from '@/types/levelTest'
 import type { LevelTestAnalysisItem, LevelTestAnalysisSection, LevelTestSectionDetail } from '@/types/levelTestReport'
 
@@ -30,6 +31,6 @@ export function buildSectionDetails(test: LevelTest, row: AnalysisRow, items: Le
     const nextSteps = misses.length ? [...new Set(misses.map(f => f.target.practice))].slice(0, 3)
       : blank.length ? ['원래 답안지를 대조해 미입력 항목을 먼저 확인하고, 필요한 경우 다시 입력·채점한 뒤 지도 계획을 정합니다.']
         : [s.section === 'reading' ? '답의 근거 문장을 표시하고 짧게 설명한 뒤, 새로운 지문에서도 스스로 적용하는지 확인합니다.' : s.section === 'writing' ? '맞힌 문항의 단서를 줄이고 내용·주어를 바꾼 문장에서도 스스로 쓸 수 있는지 확인합니다.' : '확인된 표현을 새로운 문장에 적용하고, 고르기에서 직접 쓰기로 이어가며 활용 범위를 넓힙니다.']
-    return { section: s.section, overview, strengths, needs, nextSteps }
+    return { section: s.section, overview, strengths, needs, nextSteps: nextSteps.map(teacherGuidance) }
   })
 }

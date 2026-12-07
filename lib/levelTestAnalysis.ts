@@ -3,6 +3,7 @@ import type { LevelTest, LevelTestItem, LevelTestResultRow, LevelTestSection } f
 import type { LevelTestAnalysis, LevelTestAnalysisEvidence, LevelTestAnalysisItem } from '@/types/levelTestReport'
 import { learningTarget } from '@/lib/levelTestLearningTargets'
 import { buildSectionDetails } from '@/lib/levelTestSectionDetails'
+import { teacherGuidance } from '@/lib/levelTestTeacherGuidance'
 
 // 문항이 실제로 요구하는 작업을 표시한다. 오답만으로 성향·집중력·원인을 추정하지 않는다.
 const M3_A: Record<string, [string, string]> = {
@@ -122,5 +123,5 @@ export function buildLevelTestAnalysis(test: LevelTest, row: Pick<LevelTestResul
       : `${strengths[0].text} ${order.length ? order.map(s => SECTION_LABELS[s.section]).join('·') + '의 미완성 항목을 우선 확인하며 학습을 이어가겠습니다.' : ''}`
   return { analysisVersion: 1, studentName: row.student_name, testId: test.id, testTitle: test.title,
     testRevision: test.revision ?? null, grade: test.grade, form: test.form, takenAt: row.taken_at,
-    total, max, items, sections, summary: [highSchoolReadiness(test, { sections }), summary].filter(Boolean).join(' '), strengths, priorities, suggestedPlan, detailVersion: 2, sectionDetails }
+    total, max, items, sections, summary: [highSchoolReadiness(test, { sections }), summary].filter(Boolean).join(' '), strengths, priorities, suggestedPlan: teacherGuidance(suggestedPlan), detailVersion: 2, sectionDetails }
 }
