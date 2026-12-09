@@ -9,6 +9,7 @@ export default function MaterialsPage() {
       <div className="grid gap-4 md:grid-cols-3">
         <HubCard icon="🖊️" title="전자칠판 수업" description="질문 확인 · 학생 근거 표시 · 종이에 고쳐 쓰기 · 새 지문 적용" href="/materials/classroom" />
         <HubCard icon="📝" title="문법 학습지" description="to부정사 세부 목표 선택 · 예제 검토 · 학습지 인쇄" href="/materials/grammar-practice" />
+        <HubCard icon="✍️" title="서술형 학습지" description="초3 Level 1 기본 문장 만들기 · 학생용 문제지와 교사용 정답지" href="/materials/writing-lab" />
         <HubCard
           icon="📄"
           title="지문"
@@ -34,3 +35,4 @@ export default function MaterialsPage() {
     </div>
   )
 }
+
