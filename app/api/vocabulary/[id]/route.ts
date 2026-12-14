@@ -5,7 +5,8 @@ import { REVIEW_DONE_REF_PREFIX, REVIEW_NOTE_ONLY_REF_PREFIX, reviewNoteText } f
 import type { VocabularyEntryRecord, VocabularyRejectReason, VocabularyStatus } from '@/types/vocabulary'
 
 // GET: 어휘 하나 + 출처 기록
-export async function GET(_request: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(_request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const supabase = await createClient()
   const { data: { user }, error: userError } = await supabase.auth.getUser()
   if (userError || !user) return NextResponse.json({ error: '로그인이 필요합니다.' }, { status: 401 })
@@ -26,7 +27,8 @@ export async function GET(_request: NextRequest, { params }: { params: { id: str
 //                | 'restore'(다시 사용하기) | 'reopen'(다시 검토하기), reject_reason?, reject_note?,
 //         review?: true (값 변경 없이 검수 완료만), review_reason?, review_note? (검수 판단 이유, 선택) }
 // 교사가 손댄 항목은 teacher_reviewed_at 을 남긴다 (이후 제작 스크립트가 값을 채우지 않는다).
-export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const supabase = await createClient()
   const { data: { user }, error: userError } = await supabase.auth.getUser()
   if (userError || !user) return NextResponse.json({ error: '로그인이 필요합니다.' }, { status: 401 })

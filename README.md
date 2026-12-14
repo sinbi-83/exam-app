@@ -1,38 +1,20 @@
-# AI 영어 시험문제 출제 프로그램 - 설치 안내
+# 보스턴S영어
 
-터미널이나 VS Code 없이, 웹사이트 클릭만으로 배포하는 방법입니다.
+수업 준비·출제·채점·학생 학습·학부모 보고서를 연결하는 교사용 웹 프로그램입니다.
 
-## 1. GitHub에 코드 올리기
-1. github.com 가입 → 오른쪽 위 `+` → `New repository`
-2. 이름을 `exam-app` 으로 정하고 `Create repository`
-3. 저장소 페이지에서 `Add file` → `Upload files` 클릭
-4. 이 zip 파일의 압축을 풀어서 나온 모든 파일과 폴더를 통째로 끌어다 놓기(드래그)
-5. 맨 아래 `Commit changes` 클릭
+## 사용하는 분께
 
-## 2. Vercel로 배포하기
-1. vercel.com 가입 (GitHub 계정으로 로그인 추천)
-2. `Add New` → `Project` → 방금 만든 `exam-app` 저장소 선택 → `Import`
-3. `Environment Variables`에서 아래 3개를 입력 (값은 3, 4단계에서 발급):
-   - `ANTHROPIC_API_KEY`
-   - `NEXT_PUBLIC_SUPABASE_URL`
-   - `NEXT_PUBLIC_SUPABASE_ANON_KEY`
-4. `Deploy` 클릭 → 몇 분 기다리면 `https://exam-app-xxxx.vercel.app` 같은 주소 완성
+- [업그레이드 사용 안내](docs/upgrade/운영안내.md)
+- [기능별 현재 상태](docs/upgrade/전체기능대장.md)
+- 화면의 **도움말**과 **설정 → 기능 가이드**에서도 순서를 확인할 수 있습니다.
+- 검토용 Preview는 가상 수업과 카드 출력용입니다. 실제 학생 자료와 운영 저장 기능을 연결하지 않습니다.
 
-## 3. Anthropic API 키 발급
-1. console.anthropic.com 가입/로그인
-2. `API Keys` 메뉴 → `Create Key`
-3. 생성된 키(sk-ant-로 시작)를 복사해서 Vercel의 `ANTHROPIC_API_KEY`에 붙여넣기
+## 이어서 개발하는 분께
 
-## 4. Supabase 설정
-1. supabase.com 가입 → `New project` 생성 (이름, 비밀번호 설정)
-2. 왼쪽 메뉴 `SQL Editor` → `New query`
-3. 이 프로젝트의 `supabase/schema.sql` 파일 내용 전체를 복사해서 붙여넣고 `Run`
-4. 왼쪽 메뉴 `Project Settings` → `API`
-5. `Project URL` → Vercel의 `NEXT_PUBLIC_SUPABASE_URL`에 붙여넣기
-6. `anon public` 키 → Vercel의 `NEXT_PUBLIC_SUPABASE_ANON_KEY`에 붙여넣기
-
-## 5. 다시 배포
-Vercel에서 환경변수를 새로 입력했다면, `Deployments` 탭 → 맨 위 배포 → `⋯` → `Redeploy`
-
-## 완성!
-Vercel이 알려준 주소로 들어가면 프로그램이 바로 열립니다.
+- [코드·데이터·후속 수정·검증·복구 인수인계](docs/upgrade/개발인수인계.md)
+- Next.js16.5.1 / React19.3.1 / Node24.x에서 검증했습니다. 잠금 파일을 유지하고 `npm ci`로 시작합니다.
+- `npm run check`는 타입 검사와 신규 학습 기능 검사를 수행합니다. Next16에서 없어진 `next lint`를 실행하지 않습니다.
+- 업무별 회귀 검사 후 `npm run build`를 확인합니다. `npm audit`결과와 실제 배포 환경도 별도로 확인합니다.
+- Supabase사용자 인증·기존26개 업무 표를 유지합니다. 새 기능은 기존 시험·문항·응시 대상 구조와 질문 스냅샷을 재사용하며 운영 SQL변경은 하지 않았습니다.
+- 실제 환경파일·키·학생 자료·상담 원문을 커밋하지 않습니다. main푸시는 운영 배포이므로 검토용 개발 승인과 구분합니다.
+- 초기 설치 설명은 [이전 README](docs/upgrade/legacy-README.md)로 보존했습니다. 현재 프로그램의 전체 DB복구 절차나 최신 설정으로 취급하지 않습니다.

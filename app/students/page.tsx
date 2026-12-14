@@ -308,8 +308,6 @@ export default function StudentsPage() {
 
               {/* 카드 헤더 - 클릭 시 펼침 */}
               <div
-                role="button" tabIndex={0} aria-expanded={expandedId === student.id}
-                onKeyDown={e=>{if(e.target===e.currentTarget&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setExpandedId(expandedId===student.id?null:student.id)}}}
                 className="flex items-center justify-between px-5 py-4 cursor-pointer hover:bg-gray-50 transition-colors"
                 onClick={() => setExpandedId(expandedId === student.id ? null : student.id)}
               >
@@ -345,7 +343,7 @@ export default function StudentsPage() {
                     className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-gray-200 text-xs text-gray-500 hover:bg-gray-50">
                     📝 보고서
                   </Link>
-                  <span className="text-gray-300 text-sm">{expandedId === student.id ? '▲' : '▼'}</span>
+                  <button type="button" aria-label={`${student.name} 상세 ${expandedId===student.id?'닫기':'열기'}`} aria-expanded={expandedId===student.id} onClick={e=>{e.stopPropagation();setExpandedId(expandedId===student.id?null:student.id)}} className="rounded border px-2 py-2 text-gray-500">{expandedId === student.id ? '▲' : '▼'}</button>
                 </div>
               </div>
 

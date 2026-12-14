@@ -15,7 +15,8 @@ function isMissingTable(error: { code?: string; message?: string } | null): bool
 }
 const MISSING_TABLE_MESSAGE = '단어장 저장 표(passage_wordbooks)가 아직 없습니다. Supabase SQL Editor 에서 passage-wordbooks-migration.sql 의 한 줄 SQL 을 실행해 주세요.'
 
-export async function GET(_request: NextRequest, { params }: { params: { passageId: string } }) {
+export async function GET(_request: NextRequest, props: { params: Promise<{ passageId: string }> }) {
+  const params = await props.params;
   const supabase = await createClient()
   const { data: { user }, error: userError } = await supabase.auth.getUser()
   if (userError || !user) return NextResponse.json({ error: '로그인이 필요합니다.' }, { status: 401 })
@@ -61,7 +62,8 @@ export async function GET(_request: NextRequest, { params }: { params: { passage
   })
 }
 
-export async function PUT(request: NextRequest, { params }: { params: { passageId: string } }) {
+export async function PUT(request: NextRequest, props: { params: Promise<{ passageId: string }> }) {
+  const params = await props.params;
   const supabase = await createClient()
   const { data: { user }, error: userError } = await supabase.auth.getUser()
   if (userError || !user) return NextResponse.json({ error: '로그인이 필요합니다.' }, { status: 401 })
@@ -87,7 +89,8 @@ export async function PUT(request: NextRequest, { params }: { params: { passageI
   return NextResponse.json({ data })
 }
 
-export async function DELETE(_request: NextRequest, { params }: { params: { passageId: string } }) {
+export async function DELETE(_request: NextRequest, props: { params: Promise<{ passageId: string }> }) {
+  const params = await props.params;
   const supabase = await createClient()
   const { data: { user }, error: userError } = await supabase.auth.getUser()
   if (userError || !user) return NextResponse.json({ error: '로그인이 필요합니다.' }, { status: 401 })

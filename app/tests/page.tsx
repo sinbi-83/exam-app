@@ -181,7 +181,7 @@ export default function TestsArchivePage() {
                     {exam.exam_date && <span>📅 {exam.exam_date}</span>}
                     {exam.total_questions && <span>📝 {exam.total_questions}문항</span>}
                     {exam.max_score && <span>🎯 만점 {exam.max_score}점</span>}
-                    <span className="text-gray-400">등록: {exam.created_at.slice(0, 10)}</span>
+                    <span className="text-gray-400">등록: {exam.created_at?.slice(0, 10)||'날짜 미지정'}</span>
                   </div>
                 </div>
                 <div className="flex flex-wrap gap-2">

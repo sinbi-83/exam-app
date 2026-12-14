@@ -1,6 +1,6 @@
 'use client'
 
-import { useSearchParams } from 'next/navigation'
+import { useSearchParams, useParams } from 'next/navigation'
 import { Suspense, useEffect, useState } from 'react'
 import { isWordTestExam } from '@/lib/wordTest'
 import { parsePrintView, type PrintView } from '@/lib/printView'
@@ -29,7 +29,8 @@ async function downloadPdf(filename: string) {
 
 function PrintContent() {
   const params = useSearchParams()
-  const examId = params.get('exam_id') ?? ''
+  const routeParams=useParams<{id:string}>()
+  const examId = routeParams.id || params.get('exam_id') || ''
   const title = params.get('title') ?? '시험지'
   const date = params.get('date') ?? ''
 

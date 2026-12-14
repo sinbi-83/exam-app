@@ -17,7 +17,8 @@ async function ownedResult(id: string) {
   return { supabase, user, row, test }
 }
 
-export async function GET(request: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const result = await ownedResult(params.id)
   if ('response' in result) return result.response
   const { row, test } = result
@@ -36,7 +37,8 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
   }
 }
 
-export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
+export async function POST(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const result = await ownedResult(params.id)
   if ('response' in result) return result.response
   const { supabase, user, row, test } = result

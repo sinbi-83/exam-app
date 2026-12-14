@@ -5,7 +5,8 @@ import { isColumnMissing } from '@/lib/reportStatus'
 import type { LevelTestAnswers, LevelTestOverrides } from '@/types/levelTest'
 
 // GET: 결과 한 개 (답 포함)
-export async function GET(_request: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(_request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const { id } = params
   const supabase = await createClient()
   const { data: { user }, error: userError } = await supabase.auth.getUser()
@@ -19,7 +20,8 @@ export async function GET(_request: NextRequest, { params }: { params: { id: str
 
 // PATCH { reviewed: true|false } : 확인함 표시만 바꾼다 (점수는 그대로)
 // PATCH { answers?, overrides?, student_name?, student_id?, memo? } : 채점 고치기 → 점수·추천 반 다시 계산
-export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PATCH(request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const { id } = params
   const supabase = await createClient()
   const { data: { user }, error: userError } = await supabase.auth.getUser()
@@ -68,7 +70,8 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
 }
 
 // DELETE: 결과 삭제 (화면에서 한 번 더 확인한 뒤)
-export async function DELETE(_request: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(_request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const { id } = params
   const supabase = await createClient()
   const { data: { user }, error: userError } = await supabase.auth.getUser()

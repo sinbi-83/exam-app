@@ -88,10 +88,10 @@ test('화면 연결: 학년 변경 시 자동 전환, 개수 표시, 요약 표�
 test('은은한 표시: 배지·초안 안내는 배경색만 2.5초로 오가고, 확인 필요 칸은 노란 점만. 빛 번짐·굵은 테두리 없음, 움직임 줄이기·인쇄 규칙', () => {
   const css = readFileSync(new URL('../app/globals.css', import.meta.url), 'utf8')
   // 배경색만 연한 노랑 ↔ 조금 진한 노랑, 1px 연한 노랑 테두리
-  assert.match(css, /@keyframes undecided-glow \{\s*0%, 100% \{ background-color: #fef9c3; \}\s*50% \{ background-color: #fef08a; \}\s*\}/)
+  assert.match(css, /@keyframes undecided-glow\s*\{\s*0%,\s*100%\s*\{\s*background-color:\s*#fef9c3;\s*\}\s*50%\s*\{\s*background-color:\s*#fef08a;\s*\}\s*\}/)
   assert.match(css, /\.undecided-glow \{\s*border: 1px solid #fde68a;\s*background-color: #fef9c3;\s*animation: undecided-glow 2\.5s ease-in-out infinite;\s*\}/)
   // 점: 8px, 흐려졌다 진해진다
-  assert.match(css, /@keyframes undecided-dot \{\s*0%, 100% \{ opacity: 0\.35; \}\s*50% \{ opacity: 1; \}\s*\}/)
+  assert.match(css, /@keyframes undecided-dot\s*\{\s*0%,\s*100%\s*\{\s*opacity:\s*0\.35;\s*\}\s*50%\s*\{\s*opacity:\s*1;\s*\}\s*\}/)
   assert.match(css, /\.undecided-dot \{[^}]*width: 8px;[^}]*height: 8px;[^}]*animation: undecided-dot 2\.5s ease-in-out infinite;/)
   // 빛 번짐·굵은 테두리·멈춤 없음
   const block = css.slice(css.indexOf("/* '교사 확인이 필요한 곳'"))

@@ -281,7 +281,7 @@ test('로그인 화면은 safeNextPath, 미들웨어는 next 로 원래 주소�
   const login = readFileSync(resolve(ROOT, 'app/login/page.tsx'), 'utf-8')
   assert.match(login, /safeNextPath\(/)
   assert.doesNotMatch(login, /router\.push\('\/'\)/)
-  const mw = readFileSync(resolve(ROOT, 'middleware.ts'), 'utf-8')
+  const mw = readFileSync(resolve(ROOT, 'proxy.ts'), 'utf-8')
   assert.match(mw, /searchParams\.set\('next'/)
 })
 

@@ -9,7 +9,8 @@ import { exclusionWarnings, type ExclusionFacts } from '@/lib/vocabularyExclusio
 import type { VocabularyEntryRecord } from '@/types/vocabulary'
 
 // GET: 영구 제외 전 자동 경고문 (읽기만 한다. AI 호출 없음 — DB 조회 결과로만 만든다)
-export async function GET(_request: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(_request: NextRequest, props: { params: Promise<{ id: string }> }) {
+  const params = await props.params;
   const supabase = await createClient()
   const { data: { user }, error: userError } = await supabase.auth.getUser()
   if (userError || !user) return NextResponse.json({ error: '로그인이 필요합니다.' }, { status: 401 })

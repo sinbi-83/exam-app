@@ -1,15 +1,16 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useState, use } from "react";
 import Link from "next/link";
 import { getExamSheetById, ExamSheetRow } from "@/lib/examSheets";
 import ResultView from "@/components/ResultView";
 
-export default function HistoryDetailPage({
-  params,
-}: {
-  params: { id: string };
-}) {
+export default function HistoryDetailPage(
+  props: {
+    params: Promise<{ id: string }>;
+  }
+) {
+  const params = use(props.params);
   const [sheet, setSheet] = useState<ExamSheetRow | null>(null);
   const [loading, setLoading] = useState(true);
 

@@ -48,6 +48,7 @@ export default function PortalShell({ children }: { children: React.ReactNode })
   if (standalone) return <>{children}</>
   return (
     <GuideProvider><div className="portal-shell">
+      {process.env.NEXT_PUBLIC_BOSTONS_PREVIEW_ONLY==='1'&&<aside className="learning-notice no-print" style={{margin:0,textAlign:'center'}}>검토용 미리보기 · 가상 수업 체험과 카드 출력용입니다. 실제 학생·운영 자료는 연결하지 않습니다.</aside>}
       <a href="#portal-content" className="portal-skip">본문으로 바로가기</a>
       <header className="portal-masthead no-print">
         <div className="portal-container portal-brand-row">

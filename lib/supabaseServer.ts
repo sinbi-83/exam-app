@@ -1,7 +1,9 @@
 import { createServerClient } from '@supabase/ssr'
 import { cookies } from 'next/headers'
+import {isIsolatedPreview} from './previewIsolation'
 
 export async function createClient() {
+  if(isIsolatedPreview())throw new Error('검토용 미리보기의 운영 자료 접근이 차단되었습니다.')
   const cookieStore = await cookies()
 
   return createServerClient(
