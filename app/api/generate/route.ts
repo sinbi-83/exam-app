@@ -2,8 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { GenerateRequestBody, GenerateResponse } from "@/types/exam";
 import { buildSystemPrompt, buildUserMessage } from "@/lib/promptBuilder";
 import { generateExamQuestions } from "@/lib/generateQuestions";
+import {createClient} from '@/lib/supabaseServer'
 
 export async function POST(req: NextRequest) {
+  const authClient=await createClient();const auth=await authClient.auth.getUser();if(auth.error||!auth.data.user)return NextResponse.json({ok:false,message:'로그인이 필요합니다.'},{status:401})
   let body: GenerateRequestBody;
 
   try {

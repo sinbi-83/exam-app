@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabaseServer'
+import {kstDateString} from '@/lib/dashboard'
 
 // GET: 로그인한 선생님이 등록한 성적 목록 가져오기 (최신순)
 export async function GET() {
@@ -47,15 +48,21 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: '필수 항목이 누락되었습니다.' }, { status: 400 })
   }
 
+  const max=Number(max_score??100),value=Number(score)
+  if(!Number.isFinite(max)||max<=0||!Number.isFinite(value)||value<0||value>max)return NextResponse.json({error:'점수와 총점을 확인해주세요.'},{status:400})
+  const student=await supabase.from('students').select('id').eq('id',student_id).eq('user_id',user.id).maybeSingle()
+  if(student.error||!student.data)return NextResponse.json({error:'학생을 확인할 수 없습니다.'},{status:403})
+  if(exam_id){const exam=await supabase.from('exams').select('id').eq('id',exam_id).eq('user_id',user.id).maybeSingle();if(exam.error||!exam.data)return NextResponse.json({error:'시험을 확인할 수 없습니다.'},{status:403})}
+
   const { data, error } = await supabase
     .from('exam_results')
     .insert({
       user_id: user.id,
       student_id,
       exam_title,
-      score,
-      max_score: max_score || 100,
-      exam_date: exam_date || new Date().toISOString().slice(0, 10),
+      score:value,
+      max_score:max,
+      exam_date: exam_date || kstDateString(new Date()),
       exam_id: exam_id || null,
     })
     .select()

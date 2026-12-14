@@ -308,6 +308,8 @@ export default function StudentsPage() {
 
               {/* 카드 헤더 - 클릭 시 펼침 */}
               <div
+                role="button" tabIndex={0} aria-expanded={expandedId === student.id}
+                onKeyDown={e=>{if(e.target===e.currentTarget&&(e.key==='Enter'||e.key===' ')){e.preventDefault();setExpandedId(expandedId===student.id?null:student.id)}}}
                 className="flex items-center justify-between px-5 py-4 cursor-pointer hover:bg-gray-50 transition-colors"
                 onClick={() => setExpandedId(expandedId === student.id ? null : student.id)}
               >
@@ -332,6 +334,7 @@ export default function StudentsPage() {
                   </div>
                 </div>
                 <div className="flex items-center gap-2">
+                  <Link href={`/students/${student.id}`} onClick={e=>e.stopPropagation()} className="learning-link">학습 보기</Link>
                   <Link href={`/analytics?student_id=${student.id}`}
                     onClick={e => e.stopPropagation()}
                     className="hidden sm:inline-flex items-center gap-1 px-2.5 py-1 rounded-md border border-gray-200 text-xs text-gray-500 hover:bg-gray-50">
@@ -357,6 +360,7 @@ export default function StudentsPage() {
                     />
                   ) : (
                     <div className="space-y-3">
+                      <div className="learning-context-links"><Link href={`/students/${student.id}`}>학습 기록 모아보기</Link><Link href={`/homework?student_id=${student.id}`}>숙제·복습</Link><Link href={`/grading?student_id=${student.id}`}>결과 입력</Link></div>
                       {/* 정보 그리드 */}
                       <div className="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm">
                         {student.student_phone && (

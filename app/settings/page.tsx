@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react'
 import { createClient } from '@/lib/supabaseBrowser'
+import Link from 'next/link'
 
 type BrandType = 'logo' | 'signature'
 
@@ -130,6 +131,7 @@ export default function SettingsPage() {
   return (
     <div className="mx-auto max-w-md space-y-6">
       <h1 className="mb-6 text-xl font-semibold text-gray-800">설정</h1>
+      <Link href="/settings/feature-guide" className="learning-panel block"><b>기능 가이드 →</b><p className="mt-2 text-sm">자동 안내 켜기·끄기와 도움말 모음을 확인하세요.</p></Link>
 
       {/* 계정 정보 */}
       <div className="rounded-lg border border-gray-200 bg-white p-6">

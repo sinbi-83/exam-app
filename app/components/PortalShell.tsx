@@ -8,6 +8,7 @@ import { isNavItemActive } from '@/config/navigation'
 import ScheduleAlertBell from './ScheduleAlertBell'
 import AppFooter from './AppFooter'
 import PortalIcon from './PortalIcon'
+import { GuideProvider, GuideDock } from './FeatureGuide'
 
 export default function PortalShell({ children }: { children: React.ReactNode }) {
   const path = usePathname() ?? ''
@@ -46,7 +47,7 @@ export default function PortalShell({ children }: { children: React.ReactNode })
   }, [menuOpen])
   if (standalone) return <>{children}</>
   return (
-    <div className="portal-shell">
+    <GuideProvider><div className="portal-shell">
       <a href="#portal-content" className="portal-skip">본문으로 바로가기</a>
       <header className="portal-masthead no-print">
         <div className="portal-container portal-brand-row">
@@ -78,8 +79,8 @@ export default function PortalShell({ children }: { children: React.ReactNode })
           <form action="/logout" method="POST"><button type="submit" className="portal-mobile-signout">로그아웃</button></form>
         </nav>
       )}
-      <main id="portal-content" tabIndex={-1} className="portal-container portal-content">{children}</main>
+      <main id="portal-content" tabIndex={-1} className="portal-container portal-content"><GuideDock />{children}</main>
       <AppFooter />
-    </div>
+    </div></GuideProvider>
   )
 }

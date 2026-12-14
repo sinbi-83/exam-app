@@ -42,11 +42,13 @@ export default function HomeworkPage() {
 
   // 배정 폼
   const [formStudentId, setFormStudentId] = useState('')
+  const [contextStudentId,setContextStudentId]=useState('')
   const [formTitle, setFormTitle] = useState('')
   const [formDueDate, setFormDueDate] = useState('')
   const [submitting, setSubmitting] = useState(false)
 
   useEffect(() => {
+    const id=new URLSearchParams(window.location.search).get('student_id')||'';setContextStudentId(id);setFormStudentId(id)
     setFilter(parseHomeworkView(new URLSearchParams(window.location.search).get('view')))
     loadStudents()
     loadHomework()
@@ -67,7 +69,8 @@ export default function HomeworkPage() {
   }
 
   async function loadHomework() {
-    const res = await fetch('/api/homework')
+    const id=new URLSearchParams(window.location.search).get('student_id')||''
+    const res = await fetch('/api/homework'+(id?'?student_id='+encodeURIComponent(id):''))
     const json = await res.json()
     setHomework(json.data ?? [])
     setLoading(false)
@@ -126,7 +129,7 @@ export default function HomeworkPage() {
 
   const today = kstDateString(new Date())
   const tomorrow = addDays(today, 1)
-  const filtered = homework.filter((h) => inHomeworkView(h, filter, today, tomorrow))
+  const filtered = homework.filter((h) => (!contextStudentId||h.student_id===contextStudentId)&&inHomeworkView(h, filter, today, tomorrow))
   const countOf = (view: HomeworkView) => homework.filter((h) => inHomeworkView(h, view, today, tomorrow)).length
   const shownFilters = filter === 'pending' ? [...ALWAYS_SHOWN, 'pending' as const] : ALWAYS_SHOWN
 

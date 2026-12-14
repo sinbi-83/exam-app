@@ -7,8 +7,8 @@ export const PORTAL_SECTIONS: PortalSection[] = [
   { key: 'materials', label: '수업 자료', href: '/materials', icon: 'book', items: group('자료') },
   { key: 'tests', label: '시험·채점', href: '/create', icon: 'exam', items: [...group('시험 출제'), ...group('시험 관리')] },
   { key: 'students', label: '학생·학습', href: '/students', icon: 'users', items: group('학생관리') },
-  { key: 'operations', label: '교습소 운영', href: '/schedule', icon: 'building', items: [...group('운영관리').filter((i) => i.href !== '/settings'), ...group('알림'), ...NAV_LEGACY] },
-  { key: 'settings', label: '설정', href: '/settings', icon: 'settings', items: group('운영관리').filter((i) => i.href === '/settings') },
+  { key: 'operations', label: '교습소 운영', href: '/schedule', icon: 'building', items: [...group('운영관리').filter((i) => !i.href.startsWith('/settings')), ...group('알림'), ...NAV_LEGACY] },
+  { key: 'settings', label: '설정', href: '/settings', icon: 'settings', items: group('운영관리').filter((i) => i.href.startsWith('/settings')) },
 ]
 const under = (path: string, prefix: string) => path === prefix || path.startsWith(prefix + '/')
 export function portalSectionFor(path: string): PortalSection | undefined {

@@ -84,7 +84,9 @@ export default function AnalyticsPage() {
         setData(json)
         const withHistory = Object.entries(json.perStudent as Record<string, StudentEntry>)
           .filter(([, s]) => s.history.length > 0)
-        if (withHistory.length > 0) setSelectedStudentId(withHistory[0][0])
+        const requested=new URLSearchParams(window.location.search).get('student_id')
+        if(requested&&Object.prototype.hasOwnProperty.call(json.perStudent,requested))setSelectedStudentId(requested)
+        else if (withHistory.length > 0) setSelectedStudentId(withHistory[0][0])
       })
       .catch(() => setError('서버와 통신 중 문제가 발생했어요.'))
       .finally(() => setLoading(false))
@@ -116,7 +118,7 @@ export default function AnalyticsPage() {
   if (error) return <p className="p-8 text-sm text-red-500">{error}</p>
   if (!data) return null
 
-  const studentOptions = Object.entries(data.perStudent).filter(([, s]) => s.history.length > 0)
+  const studentOptions = Object.entries(data.perStudent)
 
   return (
     <div>
@@ -169,7 +171,8 @@ export default function AnalyticsPage() {
                 <p className="text-sm font-medium text-gray-700">학생별 성적 추이</p>
                 <select
                   value={selectedStudentId}
-                  onChange={(e) => setSelectedStudentId(e.target.value)}
+                  aria-label="성적을 볼 학생"
+                  onChange={(e) => {setSelectedStudentId(e.target.value);const url=new URL(window.location.href);url.searchParams.set('student_id',e.target.value);window.history.replaceState(null,'',url)}}
                   className="rounded border border-gray-200 px-2 py-1 text-sm"
                 >
                   {studentOptions.map(([id, s]) => (

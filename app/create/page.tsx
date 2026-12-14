@@ -7,6 +7,7 @@ export default function CreateHubPage() {
       <h1 className="mb-1 text-xl font-semibold text-gray-800">시험 출제</h1>
       <p className="mb-6 text-sm text-gray-500">만든 시험은 시험 관리 &gt; 시험지 보관함에 모입니다.</p>
       <div className="grid gap-4 md:grid-cols-3">
+        <HubCard icon="🔎" title="조건 확인 훈련" description="함정 기본 꺼짐 · 전체 문항 안에 조건 훈련 포함 · 교사 확인 후 보관·배정" href="/create/condition-training" />
         <HubCard
           icon="📋"
           title="문제 시험"

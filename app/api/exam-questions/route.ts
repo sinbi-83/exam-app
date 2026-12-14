@@ -31,6 +31,8 @@ export async function POST(request: NextRequest) {
   const body = await request.json()
   const { exam_id, question_data, sort_order, points } = body
   if (!exam_id || !question_data) return NextResponse.json({ error: '필수 항목 누락.' }, { status: 400 })
+  const exam=await supabase.from('exams').select('id').eq('id',exam_id).eq('user_id',user.id).maybeSingle()
+  if(exam.error||!exam.data)return NextResponse.json({error:'문항을 추가할 시험을 확인할 수 없습니다.'},{status:403})
 
   const { data, error } = await supabase
     .from('exam_questions')

@@ -34,6 +34,8 @@ export async function POST(request: NextRequest) {
   if (!student_id || !title) {
     return NextResponse.json({ error: '학생과 숙제 내용을 입력해주세요.' }, { status: 400 })
   }
+  const student=await supabase.from('students').select('id').eq('id',student_id).eq('user_id',user.id).maybeSingle()
+  if(student.error||!student.data)return NextResponse.json({error:'배정할 학생을 확인할 수 없습니다.'},{status:403})
 
   const { data, error } = await supabase
     .from('homework')
