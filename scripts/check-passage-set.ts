@@ -76,10 +76,10 @@ if (errors.length === 0) {
     for (const [name, re] of ((process.argv.includes("--rocket") || file.endsWith("uncle-rocket-launch.json")) ? MUST_KEEP : []))
       if (!re.test(r.body)) errors.push(`${LABELS[r.v]}: "${name}" 이(가) 빠졌습니다.`)
 
-  // 학교형(초6)에 명백한 중등 문법이 없는지 (초등학교 6학년 금지 문법 기준표 기반, 대략적인 검사)
+  // 초급(초6)에 명백한 중등 문법이 없는지 (초등학교 6학년 금지 문법 기준표 기반, 대략적인 검사)
   const school = rows[0]
   for (const [name, re] of (set.level === "초6" ? SCHOOL_FORBIDDEN : []))
-    if (re.test(school.body)) errors.push(`기초에 초6에 맞지 않는 문법이 있습니다: ${name}`)
+    if (re.test(school.body)) errors.push(`초급 지문에 초6 수준에 맞지 않는 문법이 있습니다: ${name}`)
 
   // 난이도 상승: 문장 길이·단어 길이가 단계마다 줄지 않아야 한다
   for (let i = 1; i < Math.min(3, rows.length); i++) {

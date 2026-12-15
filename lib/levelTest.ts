@@ -56,7 +56,7 @@ export const LEVEL_TEST_GRADES = [
 ] as const
 
 export const LEVEL_TEST_FORMS: { form: LevelTestForm; label: string; range: string }[] = [
-  { form: 'A', label: 'A형', range: '기초~중급' },
+  { form: 'A', label: 'A형', range: '초급~중급' },
   { form: 'B', label: 'B형', range: '중급~고급' },
 ]
 
@@ -238,8 +238,8 @@ export function placementGuide(form: LevelTestForm, grade: string, score: LevelT
   const rec = recommendLevel(form, score.percent, grade, score)
   const level = rec.band.startsWith('추가') ? '추가 확인 필요' : rec.band.split(' · ')[0]
   const threshold = form === 'A'
-    ? 'A형은 65점 미만 기초, 65점 이상 중급입니다. 40점 미만은 이전 학년 보강도 검토합니다.'
-    : 'B형은 35점 미만 기초, 35점부터 중급, 60점부터 고급입니다.'
+    ? 'A형은 65점 미만 초급, 65점 이상 중급입니다. 40점 미만은 이전 학년 보강도 검토합니다.'
+    : 'B형은 35점 미만 초급, 35점부터 중급, 60점부터 고급입니다.'
   const gate = grade.startsWith('고') && score.sections.some(s=>s.section==='reading' && s.max===40)
     ? ' 독해와 쓰기에서 각각 절반 이상을 받아야 합니다.'
     : grade.startsWith('중') && (form==='A' ? score.percent>=65 : score.percent>=60)
@@ -248,7 +248,7 @@ export function placementGuide(form: LevelTestForm, grade: string, score: LevelT
   const evidence = level==='추가 확인 필요' ? '점수 기준과 함께 확인하는 독해 또는 쓰기 조건이 부족해, 새 문장으로 다시 확인하겠습니다.'
     : form==='A' && score.percent>=85 ? '현재 학년의 중급 자료로 시작하고 B형으로 고급 가능성을 확인하겠습니다.'
     : form==='B' && score.percent>=80 && grade!=='고3' ? '현재 학년의 고급 자료로 시작하고, 다음 학년 내용을 미리 다룰 수 있는지 영역별로 확인하겠습니다.'
-    : form==='B' && score.percent<35 ? 'A형으로 기초부터 다시 확인하겠습니다.'
+    : form==='B' && score.percent<35 ? 'A형으로 초급과 중급 중 어느 수준의 자료가 적합한지 확인하겠습니다.'
     : form==='A' && score.percent<40 ? '이전 학년의 학습에서 보강이 필요한 부분을 먼저 확인하겠습니다.'
     : '현재 학년의 '+level+' 자료로 시작해 영역별 수행에 따라 조절하겠습니다.'
   return { level, criteria: threshold+gate, evidence }

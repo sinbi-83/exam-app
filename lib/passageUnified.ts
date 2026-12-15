@@ -41,7 +41,7 @@ export function gradeSortKey(grade: string | null): number {
 //   AI 세트는 문항별 난이도가 섞여 있으므로, 가장 많은 난이도를 세트 난이도로 본다 (같은 수면 높은 쪽).
 export type UnifiedDifficulty = 1 | 2 | 3 | 4
 
-export const UNIFIED_DIFFICULTY_LABELS: Record<UnifiedDifficulty, string> = { 1: '기초', 2: '중급', 3: '고급', 4: '기존 선행 자료 · 수준 미확정' }
+export const UNIFIED_DIFFICULTY_LABELS: Record<UnifiedDifficulty, string> = { 1: '초급', 2: '중급', 3: '고급', 4: '기존 선행 자료 · 수준 미확정' }
 
 export const EXTERNAL_LEVEL_TO_UNIFIED: Record<string, UnifiedDifficulty> = { school: 1, academy: 2, advanced: 3, prestudy: 4 }
 

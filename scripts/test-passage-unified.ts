@@ -49,7 +49,7 @@ test('난이도 환산: 외부 4단계 → 1~4, AI beginner/intermediate/advance
   assert.equal(aiSetDifficulty(['beginner']), 1)
   assert.equal(aiSetDifficulty([3, '3']), 2)
   assert.equal(aiSetDifficulty(['advanced', 4]), 3)
-  assert.deepEqual(UNIFIED_DIFFICULTY_LABELS, { 1: '기초', 2: '중급', 3: '고급', 4: '기존 선행 자료 · 수준 미확정' })
+  assert.deepEqual(UNIFIED_DIFFICULTY_LABELS, { 1: '초급', 2: '중급', 3: '고급', 4: '기존 선행 자료 · 수준 미확정' })
 })
 
 test('AI 세트 난이도: 가장 많은 난이도, 같은 수면 높은 쪽, 문항 없으면 미정', () => {
@@ -119,7 +119,7 @@ test('외부지문 4단계 세트는 한 줄: 단계 배지·열기·문항 수 
   assert.equal(g.title, '로켓 삼촌')
   assert.equal(g.grade, '초6')
   assert.deepEqual(g.levels.map((l) => [l.label, l.href]), [
-    ['기초', '/materials/passages/external/p1'],
+    ['초급', '/materials/passages/external/p1'],
     ['중급', '/materials/passages/external/p2'],
     ['고급', '/materials/passages/external/p3'],
   ])

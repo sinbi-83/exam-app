@@ -55,7 +55,7 @@ function buildBlocks(row: LevelTestResultRow, test: LevelTest, brand: Brand): Pr
             <th className="border border-gray-300 bg-gray-50 px-2 py-1.5 text-left font-medium">시험지</th>
             <td className="border border-gray-300 px-2 py-1.5">{test.title}</td>
             <th className="border border-gray-300 bg-gray-50 px-2 py-1.5 text-left font-medium">수준</th>
-            <td className="border border-gray-300 px-2 py-1.5">{test.form === 'A' ? 'A형 (기초~중급)' : 'B형 (중급~고급)'}</td>
+            <td className="border border-gray-300 px-2 py-1.5">{test.form === 'A' ? 'A형 (초급~중급)' : 'B형 (중급~고급)'}</td>
           </tr>
         </tbody>
       </table>

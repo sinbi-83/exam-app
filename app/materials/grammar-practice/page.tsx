@@ -73,7 +73,7 @@ export default function GrammarPracticePage() {
           <p className="text-sm text-amber-700">선생님 검수용 · 시험 기능</p>
           <h1 className="mt-1 text-2xl font-bold text-slate-800">문법 학습지</h1>
           <p className="mt-2 text-sm text-slate-600">to부정사 세부 목표를 고르고, 문항을 확인한 뒤 인쇄하세요.</p>
-          <p className="mt-2 rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">총 60문항 · 기본·응용·심화는 출제 기준상 예상 난이도이며 선생님 검수로 조정합니다. 기존 9문항은 내용 검수 완료, 새 51문항은 검수 대기입니다. 학년이나 수업 수준(기초·중급·고급)과 별도로 정합니다.</p>
+          <p className="mt-2 rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">총 60문항 · 기본·응용·심화는 출제 기준상 예상 난이도이며 선생님 검수로 조정합니다. 기존 9문항은 내용 검수 완료, 새 51문항은 검수 대기입니다. 학년이나 수업 수준(초급·중급·고급)과 별도로 정합니다.</p>
           <p className="mt-3 text-sm text-slate-700">전체 {grammarPractice.length}문항 · 검수 완료 {grammarPractice.filter(approved).length} · 검수 대기 {grammarPractice.filter(q => !approved(q)).length}</p>
           <p className="mt-1 text-xs text-slate-600">기존 9문항은 선생님이 대화에서 내용 검수 완료하셨습니다. 추가 검수 상태는 이 브라우저에만 저장되며 다른 PC와 공유되지 않습니다. 브라우저 데이터를 지우면 추가 기록이 초기화됩니다. 학생 자료와 문항 선택은 저장하지 않습니다.</p>
           {storageMessage && <p role="status" className="mt-2 text-sm text-blue-800">{storageMessage}</p>}

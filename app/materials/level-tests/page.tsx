@@ -1,6 +1,6 @@
 'use client'
 
-// 레벨테스트 첫 화면: 학년 폴더 10개 (초3~고3). 폴더마다 A형(기초~중급) · B형(중급~고급) 시험지.
+// 레벨테스트 첫 화면: 학년 폴더 10개 (초3~고3). 폴더마다 A형(초급~중급) · B형(중급~고급) 시험지.
 // 시험지 내용은 data/level-tests/*.json, 응시 결과는 level_test_results 표 (lib/levelTest.ts).
 
 import { useEffect, useMemo, useState } from 'react'
@@ -58,7 +58,7 @@ export default function LevelTestsPage() {
     <div className="mx-auto max-w-4xl">
       <h1 className="mb-1 text-xl font-semibold text-gray-800">📏 레벨테스트</h1>
       <p className="mb-4 text-sm text-gray-500">
-        학년마다 <b>A형(기초~중급)</b>·<b>B형(중급~고급)</b> 시험지가 있어요. 종이로 인쇄하거나 태블릿·휴대폰으로 풀고,
+        학년마다 <b>A형(초급~중급)</b>·<b>B형(중급~고급)</b> 시험지가 있어요. 종이로 인쇄하거나 태블릿·휴대폰으로 풀고,
         채점하면 영역별 점수와 <b>추천 수업 수준</b>이 나옵니다.
       </p>
       {tableMissing && <TableMissingNotice />}

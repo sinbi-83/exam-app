@@ -6,7 +6,7 @@ export function passageKeys(parts: Record<string, unknown>) {
   if (!parts || typeof parts !== 'object' || Array.isArray(parts)) throw Error('수준별 자료가 없습니다.')
   const keys = 'prestudy' in parts ? [...levels, 'prestudy' as const] : [...levels]
   if (keys.some(k => !parts[k]) || Object.keys(parts).length !== keys.length)
-    throw Error('기초·중급·고급의 자료 구성 또는 기존 선행 자료를 확인하세요.')
+    throw Error('초급·중급·고급의 자료 구성 또는 기존 선행 자료를 확인하세요.')
   return keys
 }
 export function verifyItemLevels(data: {questions: unknown[], essays: unknown[]}, legacy = false) {

@@ -4,7 +4,7 @@ const path = require('node:path')
 const ts = require('typescript')
 const root = path.resolve(__dirname,'..')
 const {targets, ratioPick} = require('../lib/levelRatio.ts')
-const {levels,materialGrade,archiveTitle,questionRank} = require('../config/learningLevels.ts')
+const {levels,levelLabels,materialGrade,archiveTitle,questionRank} = require('../config/learningLevels.ts')
 const {passageKeys,verifyItemLevels} = require('../lib/passageLevels.ts')
 const cache = {}
 function load(file) {
@@ -16,6 +16,8 @@ function load(file) {
   new Function('exports','require',code)(m.exports,n=>n.startsWith('@/')?load(n.slice(2)):require(n))
   return m.exports
 }
+assert.deepEqual(levels.map(k=>levelLabels[k]),['초급','중급','고급'])
+assert.equal(archiveTitle('학교형 기초 문법'), '초급 기초 문법')
 assert.deepEqual(levels.map(k=>targets(k,10)),[[7,3,0],[3,5,2],[2,3,5]])
 for (const k of levels) for(let n=0;n<=150;n++) assert.equal(targets(k,n).reduce((a,b)=>a+b,0),n)
 const candidates=[]
@@ -45,11 +47,15 @@ assert.throws(()=>verifyItemLevels(sample.school))
 verifyItemLevels({questions:[{questionLevel:'기본'}],essays:[{questionLevel:'심화'}]})
 assert.throws(()=>verifyItemLevels({questions:[],essays:[{questionLevel:'중급'}]}))
 const l=load('lib/levelTest')
+assert.deepEqual(l.LEVEL_TEST_FORMS.map(f=>f.range),['초급~중급','중급~고급'])
 for (const grade of ['초5','중1','중2','중3','고1','고2','고3']) for(const form of ['A','B']) {
  const t=l.findLevelTest(grade,form)
  const full=l.scoreLevelTest(t,Object.fromEntries(t.items.map(q=>[q.id,q.answer])))
- for (const [percent,expected] of form==='A'?[[39,'기초'],[40,'기초'],[64,'기초'],[65,'중급'],[85,'중급']]:[[34,'기초'],[35,'중급'],[59,'중급'],[60,'고급'],[79,'고급'],[80,'고급']]) {
-   assert.equal(l.placementGuide(form,grade,{...full,percent,total:percent}).level,expected)
+ for (const [percent,expected] of form==='A'?[[39,'초급'],[40,'초급'],[64,'초급'],[65,'중급'],[85,'중급']]:[[34,'초급'],[35,'중급'],[59,'중급'],[60,'고급'],[79,'고급'],[80,'고급']]) {
+   const guide=l.placementGuide(form,grade,{...full,percent,total:percent})
+   assert.equal(guide.level,expected)
+   assert.ok(guide.criteria.includes('초급'))
+   assert.ok(levels.some(k=>levelLabels[k]===guide.level))
  }
  if(!grade.startsWith('초')){
    const insufficient=l.scoreLevelTest(t,Object.fromEntries(t.items.filter(q=>q.type==='mc').map(q=>[q.id,q.answer])))
