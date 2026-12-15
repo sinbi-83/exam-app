@@ -24,6 +24,8 @@ async function history(request:Request, context:Context){
     return NextResponse.json({data:saved.data})
   }
   const result=await table.select(columns).eq('user_id',user.id).eq('student_id',id).order('created_at',{ascending:false}).limit(100)
+  if(result.error?.code==='PGRST205' || result.error?.code==='42P01')
+    return NextResponse.json({available:false})
   if(result.error) return fail(503,'성장 기록 저장소를 이용할 수 없습니다.')
   return NextResponse.json({data:result.data})
 }

@@ -14,8 +14,8 @@ export default function Growth({id}:{id:string}) {
     const ctrl=new AbortController()
     fetch(url,{signal:ctrl.signal}).then(async r=>{
       if(!r.ok) throw Error()
-      const {data}=await r.json()
-      if(ctrl.signal.aborted)return
+      const {data,available}=await r.json()
+      if(ctrl.signal.aborted || available===false)return
       setRows(data.sort((a:GrowthEntry,b:GrowthEntry)=>b.created_at.localeCompare(a.created_at)))
       setReady(true)
     }).catch(()=>{if(!ctrl.signal.aborted)setMessage('성장 기록을 불러올 수 없습니다. 기존 학생 정보는 그대로 유지됩니다.')})
@@ -24,6 +24,7 @@ export default function Growth({id}:{id:string}) {
   const history=rows.filter(r=>r.area===area)
   const [notes,setNotes]=useState<Partial<Record<StudyArea,string>>>({})
   const date=(r:GrowthEntry)=>new Date(r.created_at).toLocaleDateString('ko-KR',{timeZone:'Asia/Seoul'})
+  if(!ready) return message ? <p role="status" className="print:hidden">{message}</p> : null
   return <section className="learning-panel print:hidden" data-growth>
     <div className="flex flex-wrap items-center justify-between gap-2">
       <h2>영역별 학습 수준과 성장 기록</h2>

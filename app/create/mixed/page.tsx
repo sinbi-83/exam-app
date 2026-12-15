@@ -330,7 +330,11 @@ export default function MixedTestPage() {
         {c.mix && <>
           <LevelMix level={c.mix} total={passageTotal} onChange={mix=>change({mix})}
             actual={draft.generatedFor ? DIFFS.map(d=>draft.items.filter(it=>it.source==='passage' && it.candidate.difficulty===d).length) : undefined}/>
-          <p className="mb-3 text-xs leading-5 text-slate-600">아래 유형별 문항 수를 합쳐 배분합니다. 단어는 별도입니다. 난이도 미지정 문항{candList ? ' '+candList.filter(q=>q.difficulty===null).length+'개' : ''}는 추천에서 제외합니다. 기존 자료를 그대로 쓰려면 추천 비율을 해제하세요.</p>
+          <p className="mb-3 text-xs leading-5 text-slate-600">아래 유형별 문항 수를 합쳐 배분합니다. 단어는 별도입니다. 난이도 미지정 문항{candList ? ' '+candList.filter(q=>q.difficulty===null).length+'개' : ''}는 추천에서 제외합니다.</p>
+          {!!candList?.length && candList.every(q=>q.difficulty===null) && <div className="mb-3 flex flex-wrap items-center gap-3 rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">
+            이 지문에는 아직 문항별 난이도가 없습니다.
+            <button type="button" onClick={()=>change({mix:null})} className="rounded border border-amber-500 bg-white px-3 py-1.5">추천 비율 없이 기존 문항 사용</button>
+          </div>}
         </>}
         {row?.isGroup && <div className="mb-3 flex flex-wrap items-center gap-2">
           <span className="text-xs text-gray-600">지문 수준</span>
