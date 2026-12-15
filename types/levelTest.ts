@@ -69,7 +69,7 @@ export interface LevelTestScore {
 }
 
 export interface LevelTestRecommendation {
-  band: string // 추천 반 (4단계: 학교형 / 일반학원형 / 상위학원형 / 선행형, 또는 기초반)
+  band: string // 수업 자료 선택을 위한 참고 결과. 과거 저장값도 그대로 열 수 있다.
   summary: string // 한 줄 판정
   advice: string // 다음 할 일 (B형 추가 응시 권장 등)
 }

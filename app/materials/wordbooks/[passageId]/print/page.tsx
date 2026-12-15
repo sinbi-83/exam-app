@@ -9,7 +9,6 @@ import { Suspense, useEffect, useMemo, useState } from 'react'
 import { useParams, useRouter, useSearchParams } from 'next/navigation'
 import A4SheetPrint, { type PrintBlock } from '@/components/A4SheetPrint'
 import { copyrightNotice } from '@/config/copyright'
-import { VARIANT_LABELS, type PassageVariantLevel } from '@/types/passageBank'
 import type { WordbookTestDirection, WordbookWord } from '@/types/wordbook'
 import { buildTestItems, shuffledOrder, splitSentenceOn, WORDBOOK_DIRECTION_LABELS } from '@/lib/wordbook'
 import { wordGridRows } from '@/lib/printPagination'
@@ -27,7 +26,7 @@ function Header({ data, subtitle, right, today }: { data: WordbookPrintPayload; 
         </div>
         <div className="text-right text-xs text-gray-500">
           <p>출력일: {today}</p>
-          <p>{data.level}{data.variant ? ` · ${data.variant}` : ''}</p>
+          <p>{data.level}</p>
         </div>
       </div>
       <div className="mt-3 grid grid-cols-3 gap-4 text-sm">
@@ -194,7 +193,7 @@ function PrintContent() {
       .then((json) => {
         if (json.error) { setError(json.error); return }
         const d = json.data
-        const variant = d.passage.variant_level ? VARIANT_LABELS[d.passage.variant_level as PassageVariantLevel] : null
+        const variant = null
         setData({ title: d.passage.title, level: d.passage.level, variant, words: d.saved ? d.saved.words : d.draft })
       })
       .catch(() => setError('단어장을 불러오지 못했습니다.'))

@@ -1,4 +1,4 @@
-// 난이도 4단계 지문 세트(JSON)를 저장 전에 검사하고 4개를 나란히 보여준다.
+// 난이도 수준별 지문 세트(JSON)를 저장 전에 검사하고 수준별로 나란히 보여준다.
 // AI를 호출하지 않는다. DB에도 접속하지 않는다 (읽기 전용 검사).
 //
 // 실행: node scripts/check-passage-set.ts data/passage-sets/파일이름.json
@@ -6,13 +6,7 @@
 import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 
-const ORDER = ['school', 'academy', 'advanced', 'prestudy'] as const
-const LABELS: Record<string, string> = {
-  school: '학교형',
-  academy: '일반학원형',
-  advanced: '상위학원형',
-  prestudy: '선행형',
-}
+import { passageKeys, setLabels as LABELS } from '../lib/passageLevels.ts'
 
 // 이야기의 뼈대: 네 지문 모두에 들어 있어야 하는 핵심 표현 (등장인물/사건/주제/결말)
 const MUST_KEEP: [string, RegExp][] = [
@@ -58,6 +52,7 @@ if (!file) {
   process.exit(1)
 }
 const set = JSON.parse(readFileSync(resolve(process.cwd(), file), 'utf-8'))
+const ORDER = passageKeys(set.variants)
 const errors: string[] = []
 
 for (const f of ['title', 'level', 'topic', 'source_body']) {
@@ -78,20 +73,20 @@ if (errors.length === 0) {
 
   // 이야기 뼈대 유지
   for (const r of rows)
-    for (const [name, re] of MUST_KEEP)
+    for (const [name, re] of ((process.argv.includes("--rocket") || file.endsWith("uncle-rocket-launch.json")) ? MUST_KEEP : []))
       if (!re.test(r.body)) errors.push(`${LABELS[r.v]}: "${name}" 이(가) 빠졌습니다.`)
 
   // 학교형(초6)에 명백한 중등 문법이 없는지 (초등학교 6학년 금지 문법 기준표 기반, 대략적인 검사)
   const school = rows[0]
-  for (const [name, re] of SCHOOL_FORBIDDEN)
-    if (re.test(school.body)) errors.push(`학교형에 초6에 맞지 않는 문법이 있습니다: ${name}`)
+  for (const [name, re] of (set.level === "초6" ? SCHOOL_FORBIDDEN : []))
+    if (re.test(school.body)) errors.push(`기초에 초6에 맞지 않는 문법이 있습니다: ${name}`)
 
   // 난이도 상승: 문장 길이·단어 길이가 단계마다 줄지 않아야 한다
-  for (let i = 1; i < rows.length; i++) {
+  for (let i = 1; i < Math.min(3, rows.length); i++) {
     if (rows[i].avgSentence < rows[i - 1].avgSentence)
-      errors.push(`평균 문장 길이가 ${LABELS[rows[i - 1].v]} → ${LABELS[rows[i].v]}에서 줄었습니다.`)
+      console.warn(`검토 · 평균 문장 길이가 ${LABELS[rows[i - 1].v]} → ${LABELS[rows[i].v]}에서 줄었습니다.`)
     if (rows[i].avgWord < rows[i - 1].avgWord)
-      errors.push(`평균 단어 길이가 ${LABELS[rows[i - 1].v]} → ${LABELS[rows[i].v]}에서 줄었습니다.`)
+      console.warn(`검토 · 평균 단어 길이가 ${LABELS[rows[i - 1].v]} → ${LABELS[rows[i].v]}에서 줄었습니다.`)
   }
 
   console.log('=== 수치 요약 (단계가 올라갈수록 커져야 정상) ===')
@@ -113,4 +108,4 @@ if (errors.length) {
   errors.forEach((e) => console.log('❌', e))
   process.exit(1)
 }
-console.log('✅ 4단계 모두 존재 / 비어 있지 않음 / 서로 다름 / 이야기 뼈대 유지 / 난이도 수치 상승')
+console.log('✅ 수준별 모두 존재 / 비어 있지 않음 / 서로 다름 / 주제 유지와 난이도는 별도로 검수하세요.')

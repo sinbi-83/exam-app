@@ -1,4 +1,6 @@
 'use client'
+import { LevelMix } from '@/components/LevelMix'
+import { ratioPick } from '@/lib/levelRatio'
 
 // 시험 출제 > 혼합 시험 (7단계): 지문 1개 + 유형(객관식/주관식/문법)·레벨별 문항 + 단어 문항 → 시험지 한 장.
 // 설계: docs/design-plan.md '7단계 혼합 출제'. 저장은 기존 exams + exam_questions (POST /api/exams/mixed).
@@ -53,8 +55,8 @@ import { generateWordTest, pickReplacement, toWordQuestionData, WORD_TEST_MODE_L
 import { generalTestCandidates } from '@/lib/vocabularyCalibration'
 
 type BankEntry = VocabularyEntryRecord & { vocabulary_sources?: { source_ref: string }[] }
-const LEVELS: PassageVariantLevel[] = ['school', 'academy', 'advanced', 'prestudy']
-const DIFFS: UnifiedDifficulty[] = [1, 2, 3, 4]
+import { levels as LEVELS, scopes, scopeLabel, materialGrade, type Scope, questionLabels } from '@/config/learningLevels'
+const DIFFS: UnifiedDifficulty[] = [1, 2, 3]
 
 export default function MixedTestPage() {
   const router = useRouter()
@@ -80,15 +82,20 @@ export default function MixedTestPage() {
     mixedDraftReducer,
     {
       passageKey: null,
-      level: 2,
-      counts: { mc: 10, subjective: 3, grammar: 2 },
-      word: { count: 10, grade: wordGrades.includes(DEFAULT_TEST_GRADE) ? DEFAULT_TEST_GRADE : wordGrades.find((g) => !isDraftBandGrade(g)) ?? wordGrades[0] ?? '중1', level: 'academy', direction: 'en_ko' },
+      level: 2, passageLevel: 2, mix: 'academy',
+      counts: { mc: 7, subjective: 3, grammar: 0 },
+      word: { count: 0, grade: wordGrades.includes(DEFAULT_TEST_GRADE) ? DEFAULT_TEST_GRADE : wordGrades.find((g) => !isDraftBandGrade(g)) ?? wordGrades[0] ?? '중1', level: 'academy', direction: 'en_ko' },
     } as MixedConditions,
     initialMixedDraft,
   )
+  useEffect(() => {
+    const requested = new URLSearchParams(window.location.search).get("mix")
+    const mix = LEVELS.find(k=>k===requested)
+    if (mix) dispatch({type:"setConditions",patch:{mix}})
+  },[])
   const c = draft.conditions
   const row = rows.find((r) => `${r.kind}:${r.id}` === c.passageKey) ?? null
-  const source = row ? resolvePassageSource(row, c.level) : null
+  const source = row ? resolvePassageSource(row, c.passageLevel ?? 2) : null
   const sourceKey = source ? `${source.kind}:${source.id}` : null
 
   // ── 고른 지문의 문항 후보 (지문·레벨이 바뀌면 다시 읽고, 늦게 온 응답은 버린다) ──
@@ -116,7 +123,8 @@ export default function MixedTestPage() {
 
   // ── 단어 ──
   const [entries, setEntries] = useState<BankEntry[] | null>(null)
-  const wordBand = findDifficultyBand(c.word.grade as VocabularyGrade, c.word.level as PassageVariantLevel, c.word.direction)
+  const wordGrade = materialGrade(wordGrades, c.word.grade, c.word.scope)
+  const wordBand = wordGrade ? findDifficultyBand(wordGrade, c.word.level as PassageVariantLevel, c.word.direction) : null
   async function fetchWords(): Promise<BankEntry[]> {
     // '사용 중' 단어만. Calibration 전용 단어는 뺀다 (단어시험과 같게)
     const res = await fetch('/api/vocabulary?status=approved', { cache: 'no-store' })
@@ -160,7 +168,7 @@ export default function MixedTestPage() {
     seqRef.current = seq
     setBusy(true)
     try {
-      const passagePick = selectPassageItems(listAtClick, conditions.counts, conditions.level)
+      const passagePick = conditions.mix ? ratioPick(listAtClick, conditions.counts, conditions.mix) : selectPassageItems(listAtClick, conditions.counts, conditions.level)
       let wordItems: WordTestItem[] = []
       let wordShort = false
       if (conditions.word.count > 0 && bandAtClick) {
@@ -179,10 +187,13 @@ export default function MixedTestPage() {
       dispatch({ type: 'generateDone', seq, conditions, items })
       const msgs: string[] = []
       for (const s of passagePick.shortages) {
-        msgs.push(`${MIXED_CATEGORY_LABELS[s.category]}: 이 지문에 ${s.picked}개뿐이라 ${s.picked}개만 넣었습니다 (요청 ${s.requested}개, 다른 지문에서 채우지 않음).`)
+        msgs.push(`${MIXED_CATEGORY_LABELS[s.category]}: 선택 조건에 맞는 문항이 ${s.picked}개라 ${s.picked}개만 넣었습니다 (요청 ${s.requested}개, 다른 지문에서 채우지 않음).`)
+      }
+      if (conditions.mix && passageTotal>0 && !passagePick.items.length) {
+        msgs.push("추천 구성에 맞는 지문 문항이 없습니다. 지문 수준을 바꾸거나 추천 비율을 해제하세요.")
       }
       if (passagePick.offLevel > 0) {
-        msgs.push(`고른 레벨(${UNIFIED_DIFFICULTY_LABELS[conditions.level]}) 문항이 모자라 같은 지문의 다른 레벨 문항 ${passagePick.offLevel}개를 넣었습니다 (미리보기에 레벨 표시).`)
+        msgs.push(`고른 난이도(${questionLabels[conditions.level - 1]}) 문항이 모자라 같은 지문의 다른 난이도 또는 미지정 문항 ${passagePick.offLevel}개를 넣었습니다 (미리보기에 난이도 표시).`)
       }
       if (wordShort) {
         msgs.push(`단어: 조건에 맞는 '사용 중' 단어가 ${wordItems.length}개라 ${wordItems.length}개만 넣었습니다 (요청 ${conditions.word.count}개, 확인 필요 단어는 넣지 않음).`)
@@ -203,12 +214,13 @@ export default function MixedTestPage() {
     if (it.source === 'passage') {
       if (!candList) return
       const current = draft.items.flatMap((x) => (x.source === 'passage' ? [x.candidate] : []))
-      const next = pickPassageReplacement(candList, current, it.candidate, draft.generatedFor.level, excluded)
+      const next = pickPassageReplacement(c.mix ? candList.filter(q => q.difficulty === it.candidate.difficulty) : candList, current, it.candidate, draft.generatedFor.level, excluded)
       if (!next) return setNotices([`${MIXED_CATEGORY_LABELS[it.candidate.category]}: 이 지문에 바꿀 문항이 더 없습니다.`])
       dispatch({ type: 'replace', index, item: { source: 'passage', candidate: next } })
     } else {
       const w = draft.generatedFor.word
-      const band = findDifficultyBand(w.grade as VocabularyGrade, w.level as PassageVariantLevel, w.direction)
+      const replacementGrade = materialGrade(wordGrades, w.grade, w.scope)
+      const band = replacementGrade ? findDifficultyBand(replacementGrade, w.level as PassageVariantLevel, w.direction) : null
       if (!entries || !band) return
       const wordItems = draft.items.flatMap((x) => (x.source === 'word' ? [x.item] : []))
       const wi = wordItems.findIndex((x) => x.entry.id === it.item.entry.id)
@@ -220,6 +232,7 @@ export default function MixedTestPage() {
   }
 
   async function save() {
+    if (!draft.items.length) return setError("저장할 문항을 먼저 선택하세요.")
     if (!mixedDraftIsCurrent(draft)) return setError('조건이 바뀌었습니다. 다시 뽑아 주세요.')
     // 배점: 기본은 100점으로 맞추기 (앞쪽 문항부터 1점씩 더 줌), 또는 문항당 같은 배점
     let pointList: number[]
@@ -296,7 +309,7 @@ export default function MixedTestPage() {
               const key = `${r.kind}:${r.id}`
               return (
                 <label key={key} className={`flex cursor-pointer items-center gap-2 border-b border-gray-100 px-3 py-2 text-sm last:border-0 hover:bg-blue-50 ${c.passageKey === key ? 'bg-blue-50' : ''}`}>
-                  <input type="radio" name="passage" checked={c.passageKey === key} onChange={() => change({ passageKey: key })} />
+                  <input type="radio" name="passage" checked={c.passageKey === key} onChange={() => change({ passageKey: key, passageLevel: r.difficulties.find(d=>d===(c.mix ? LEVELS.indexOf(c.mix)+1 : 2)) ?? r.difficulties[0] ?? 2 })} />
                   <span className={`rounded px-1.5 py-0.5 text-[11px] ${r.kind === 'ai' ? 'bg-purple-100 text-purple-700' : 'bg-teal-100 text-teal-700'}`}>{PASSAGE_KIND_LABELS[r.kind]}</span>
                   <span className="w-10 text-xs text-gray-500">{r.grade ?? r.gradeRaw ?? '-'}</span>
                   <span className="flex-1 text-gray-800">{r.title}</span>
@@ -312,15 +325,26 @@ export default function MixedTestPage() {
 
       {/* 2. 지문 문항 */}
       <section className="mb-5 rounded-lg border border-gray-200 bg-white p-4">
-        <h2 className="mb-2 text-sm font-semibold text-gray-800">2. 지문 문항 (레벨 · 유형별 개수)</h2>
-        <div className="mb-3 flex flex-wrap items-center gap-2">
-          <span className="text-xs text-gray-500">레벨</span>
+        <h2 className="mb-2 text-sm font-semibold text-gray-800">2. 지문 문항</h2>
+        <label className="mb-3 flex items-center gap-2 text-sm"><input type="checkbox" checked={!!c.mix} onChange={e=>change({mix:e.target.checked?'academy':null})}/>추천 비율로 뽑기</label>
+        {c.mix && <>
+          <LevelMix level={c.mix} total={passageTotal} onChange={mix=>change({mix})}
+            actual={draft.generatedFor ? DIFFS.map(d=>draft.items.filter(it=>it.source==='passage' && it.candidate.difficulty===d).length) : undefined}/>
+          <p className="mb-3 text-xs leading-5 text-slate-600">아래 유형별 문항 수를 합쳐 배분합니다. 단어는 별도입니다. 난이도 미지정 문항{candList ? ' '+candList.filter(q=>q.difficulty===null).length+'개' : ''}는 추천에서 제외합니다. 기존 자료를 그대로 쓰려면 추천 비율을 해제하세요.</p>
+        </>}
+        {row?.isGroup && <div className="mb-3 flex flex-wrap items-center gap-2">
+          <span className="text-xs text-gray-600">지문 수준</span>
+          {DIFFS.map(d => <button key={d} className={pill(c.passageLevel === d) + " disabled:opacity-40"} disabled={!row.difficulties.includes(d)} onClick={() => change({ passageLevel: d })}>{UNIFIED_DIFFICULTY_LABELS[d]}</button>)}
+          {row.difficulties.includes(4) && <button className={pill(c.passageLevel === 4)} onClick={() => change({ passageLevel: 4 })}>기존 선행 자료 열기</button>}
+        </div>}
+        {!c.mix && <div className="mb-3 flex flex-wrap items-center gap-2">
+          <span className="text-xs text-gray-500">문항 난이도</span>
           {DIFFS.map((d) => (
-            <button key={d} onClick={() => change({ level: d })} className={pill(c.level === d)}>{UNIFIED_DIFFICULTY_LABELS[d]}</button>
+            <button key={d} onClick={() => change({ level: d })} className={pill(c.level === d)}>{questionLabels[d - 1]}</button>
           ))}
-          <span className="text-xs text-gray-400">이 레벨 문항을 먼저, 모자라면 같은 지문의 가까운 레벨 문항</span>
-        </div>
-        {source?.levelLabel && <p className="mb-2 text-xs text-teal-700">4단계 세트: {source.levelLabel} 지문의 문항을 씁니다.</p>}
+          <span className="text-xs text-gray-400">선택한 난이도 우선 · 부족하면 같은 지문의 다른 난이도와 미지정 문항도 포함</span>
+        </div>}
+        {source?.levelLabel && <p className="mb-2 text-xs text-teal-700">선택한 자료 · {source.levelLabel} 지문의 문항을 씁니다.</p>}
         <div className="flex flex-wrap gap-4">
           {MIXED_CATEGORIES.map((k: MixedCategory) => (
             <label key={k} className="text-sm text-gray-700">
@@ -330,13 +354,13 @@ export default function MixedTestPage() {
                 min={0}
                 max={50}
                 value={c.counts[k]}
-                onChange={(e) => change({ counts: { [k]: Math.max(0, Math.min(50, Number(e.target.value) || 0)) } as Partial<CategoryCounts> })}
+                onChange={(e) => change({ counts: { [k]: Math.max(0, Math.min(50, Math.floor(Number(e.target.value) || 0))) } as Partial<CategoryCounts> })}
                 className="w-16 rounded border border-gray-300 px-2 py-1 text-sm"
               />
               개
               {avail && (
                 <span className="ml-1 text-xs text-gray-400">
-                  (이 지문 {avail.total[k]}개 · 이 레벨 {avail.atLevel[k]}개)
+                  (이 지문 {avail.total[k]}개{!c.mix && " · 이 난이도 "+avail.atLevel[k]+"개"})
                 </span>
               )}
             </label>
@@ -371,10 +395,13 @@ export default function MixedTestPage() {
               className="w-16 rounded border border-gray-300 px-2 py-1 text-sm"
             />
           </label>
-          <select value={c.word.grade} onChange={(e) => change({ word: { grade: e.target.value } })} className="rounded border border-gray-300 px-2 py-1 text-sm">
+          <select aria-label="학생 학년" value={c.word.grade} onChange={(e) => change({ word: { grade: e.target.value, scope: materialGrade(wordGrades, e.target.value, c.word.scope) ? c.word.scope : "현행" } })} className="rounded border border-gray-300 px-2 py-1 text-sm">
             {wordGrades.map((g) => <option key={g} value={g}>{g}{isDraftBandGrade(g) ? ' (승인 전 초안)' : ''}</option>)}
           </select>
-          <select value={c.word.level} onChange={(e) => change({ word: { level: e.target.value } })} className="rounded border border-gray-300 px-2 py-1 text-sm">
+          <select aria-label="단어 학습 범위" value={c.word.scope ?? "현행"} onChange={e => change({ word: { scope: e.target.value as Scope } })} className="rounded border border-gray-300 px-2 py-1 text-sm">
+            {scopes.map(s => <option key={s} value={s} disabled={!materialGrade(wordGrades, c.word.grade, s)}>{scopeLabel(s)} · {materialGrade(wordGrades, c.word.grade, s) ?? "자료 없음"}</option>)}
+          </select>
+          <select aria-label="교재 수준" value={c.word.level} onChange={(e) => change({ word: { level: e.target.value } })} className="rounded border border-gray-300 px-2 py-1 text-sm">
             {LEVELS.map((l) => <option key={l} value={l}>{VARIANT_LABELS[l]}</option>)}
           </select>
           {(['en_ko', 'ko_en'] as const).map((d) => (
@@ -382,8 +409,8 @@ export default function MixedTestPage() {
           ))}
           {wordBand && <span className="text-xs text-gray-400">난이도 {wordBand.min}~{wordBand.max}</span>}
         </div>
-        {isDraftBandGrade(c.word.grade as VocabularyGrade) && (
-          <p className="undecided-glow mt-2 inline-block rounded px-1.5 py-0.5 text-xs text-amber-700">{c.word.grade} 레벨 범위는 {DRAFT_BAND_LABEL}입니다.</p>
+        {wordGrade && isDraftBandGrade(wordGrade) && (
+          <p className="undecided-glow mt-2 inline-block rounded px-1.5 py-0.5 text-xs text-amber-700">{wordGrade} 어휘 범위는 {DRAFT_BAND_LABEL}입니다.</p>
         )}
       </section>
 
@@ -412,7 +439,7 @@ export default function MixedTestPage() {
                   <>
                     <span className="rounded bg-blue-50 px-1.5 py-0.5 text-[11px] text-blue-700">{MIXED_CATEGORY_LABELS[it.candidate.category]}</span>
                     <span className="rounded bg-gray-100 px-1.5 py-0.5 text-[11px] text-gray-600">
-                      {it.candidate.difficulty ? UNIFIED_DIFFICULTY_LABELS[it.candidate.difficulty] : '레벨 미정'}
+                      {it.candidate.difficulty ? questionLabels[it.candidate.difficulty - 1] : '난이도 미지정'}
                     </span>
                     <span className="flex-1 text-gray-800 line-clamp-2">{it.candidate.preview}</span>
                   </>

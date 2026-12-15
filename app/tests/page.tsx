@@ -1,4 +1,5 @@
 'use client'
+import { archiveTitle } from '@/config/learningLevels'
 
 // 시험 관리 > 시험지 보관함: 저장된 문제 시험과 단어 시험을 한곳에서 본다 (예전 /exams 목록).
 // 새 시험 만들기는 시험 출제(/create) 로 옮겼다. 이름 수정·삭제는 예전과 같다.
@@ -86,7 +87,7 @@ export default function TestsArchivePage() {
   // (예전에는 개수만 검색어와 상관없이 전체를 세어, 검색하면 개수와 목록이 달랐다 — 2026-09-29)
   const searched = useMemo(() => {
     const q = search.trim().toLowerCase()
-    return exams.filter((e) => !q || e.title.toLowerCase().includes(q))
+    return exams.filter((e) => !q || [e.title, archiveTitle(e.title)].some(title => title.toLowerCase().includes(q)))
   }, [exams, search])
 
   const counts = useMemo(
@@ -174,7 +175,8 @@ export default function TestsArchivePage() {
                           {TYPE_LABELS[exam.exam_type]}
                         </span>
                       )}
-                      {exam.title}
+                      {archiveTitle(exam.title)}
+                      {archiveTitle(exam.title) !== exam.title && <span className="block text-xs font-normal text-gray-500">저장 당시 제목 · {exam.title}</span>}
                     </h2>
                   )}
                   <div className="mt-2 flex flex-wrap gap-3 text-xs text-gray-500">

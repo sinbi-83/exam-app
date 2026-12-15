@@ -1,4 +1,4 @@
-import { highSchoolReadiness, levelTestItemPoints, orderedItems, SECTION_LABELS } from '@/lib/levelTest'
+import { placementGuide, scoreLevelTest, highSchoolReadiness, levelTestItemPoints, orderedItems, SECTION_LABELS } from '@/lib/levelTest'
 import type { LevelTest, LevelTestItem, LevelTestResultRow, LevelTestSection } from '@/types/levelTest'
 import type { LevelTestAnalysis, LevelTestAnalysisEvidence, LevelTestAnalysisItem } from '@/types/levelTestReport'
 import { learningTarget } from '@/lib/levelTestLearningTargets'
@@ -123,5 +123,6 @@ export function buildLevelTestAnalysis(test: LevelTest, row: Pick<LevelTestResul
       : `${strengths[0].text} ${order.length ? order.map(s => SECTION_LABELS[s.section]).join('·') + '의 미완성 항목을 우선 확인하며 학습을 이어가겠습니다.' : ''}`
   return { analysisVersion: 1, studentName: row.student_name, testId: test.id, testTitle: test.title,
     testRevision: test.revision ?? null, grade: test.grade, form: test.form, takenAt: row.taken_at,
+    placement: placementGuide(test.form, test.grade, scoreLevelTest(test, row.answers, row.overrides ?? {})),
     total, max, items, sections, summary: [highSchoolReadiness(test, { sections }), summary].filter(Boolean).join(' '), strengths, priorities, suggestedPlan: teacherGuidance(suggestedPlan), detailVersion: 2, sectionDetails }
 }

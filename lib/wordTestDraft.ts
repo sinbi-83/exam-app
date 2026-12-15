@@ -13,6 +13,7 @@ import type { WordTestItem, WordTestMode } from './wordTest'
 
 export interface WordTestConditions {
   grade: string
+  scope?: import('../config/learningLevels').Scope
   level: string
   mode: WordTestMode
 }
@@ -37,7 +38,7 @@ export function initialWordTestDraft(conditions: WordTestConditions): WordTestDr
 }
 
 export function sameConditions(a: WordTestConditions | null, b: WordTestConditions | null): boolean {
-  return !!a && !!b && a.grade === b.grade && a.level === b.level && a.mode === b.mode
+  return !!a && !!b && a.grade === b.grade && a.scope === b.scope && a.level === b.level && a.mode === b.mode
 }
 
 export function wordTestDraftReducer(state: WordTestDraft, action: WordTestDraftAction): WordTestDraft {

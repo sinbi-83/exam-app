@@ -146,7 +146,7 @@ function buildBlocks(test: LevelTest, mode: Mode): PrintBlock[] {
       gapMm: 0,
       node: (
         <div className="mt-2 rounded border border-gray-300 p-3 text-[12px]">
-          <p className="mb-1 font-semibold text-gray-800">{test.profile ? '고등 진단 결과 확인' : `추천 반 기준 (${test.form}형)`}</p>
+          <p className="mb-1 font-semibold text-gray-800">{test.profile ? '고등 진단 결과 확인' : `추천 수업 수준 기준 (${test.form}형)`}</p>
           {test.profile ? <p className="text-gray-700">내신 준비 문항 60점과 모의고사형 독해 40점을 나누어 확인합니다. 독해·쓰기 각각 절반 이상을 충족한 경우에도 추천은 후보이며 선생님이 최종 판단합니다. 듣기·수능 등급은 판정하지 않습니다.</p> : <>
           {levelTestReviewNote(test.grade) && <p className="mb-2 text-gray-700">{levelTestReviewNote(test.grade)}</p>}
           {LEVEL_TEST_BANDS[test.form].map((b, i, arr) => (

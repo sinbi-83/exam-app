@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, use } from "react";
 import Link from "next/link";
+import Growth from "./Growth";
 type Student = {
   id: string;
   name: string;
@@ -108,6 +109,7 @@ export default function StudentLearning(props: {
           {e}
         </p>
       ))}
+      <Growth key={student.id} id={student.id} />
       <div className="learning-summary-grid">
         <section className="learning-panel">
           <h2>최근 결과</h2>

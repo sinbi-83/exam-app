@@ -1,3 +1,4 @@
+import { questionRank } from '@/config/learningLevels'
 import { NextRequest, NextResponse } from 'next/server'
 import { createClient } from '@/lib/supabaseServer'
 import { inspectQids, qidErrors } from '@/lib/passageQid'
@@ -31,6 +32,9 @@ export async function PATCH(request: NextRequest, props: { params: Promise<{ id:
   // 문항 영구 ID(qid) 보호: 이미 qid 가 있는 지문이면, 저장 후에도 모든 문항이 qid 를 가져야 한다
   // (편집 화면 버그 등으로 qid 가 빠지면 사용이력이 끊기므로 저장을 막는다). 중복/형식 오류는 항상 막는다.
   // qid 가 하나도 없는 legacy 지문은 예전처럼 그대로 저장된다 (qid 를 여기서 몰래 채우지 않는다).
+  for (const items of [questions, essays]) {
+    if (items !== undefined && (!Array.isArray(items) || items.some(item => !item || (item.questionLevel !== undefined && !questionRank(item.questionLevel))))) return NextResponse.json({ error: "문항 난이도를 확인하세요." }, { status: 400 })
+  }
   if (questions !== undefined || essays !== undefined) {
     const { data: stored, error: storedError } = await supabase
       .from('passages')
@@ -39,6 +43,12 @@ export async function PATCH(request: NextRequest, props: { params: Promise<{ id:
       .eq('user_id', user.id)
       .single()
     if (storedError || !stored) return NextResponse.json({ error: '해당 지문을 찾을 수 없습니다.' }, { status: 404 })
+    for (const [next, prior] of [[questions, stored.questions], [essays, stored.essays]]) {
+      if (!next) continue
+      const unclassified = new Set((prior ?? []).flatMap((q: { qid?: string; questionLevel?: string }, i: number)=>q.questionLevel ? [] : [q.qid ?? i]))
+      if (next.some((q: { qid?: string; questionLevel?: string }, i: number) => !q.questionLevel && !unclassified.has(q.qid ?? i)))
+        return NextResponse.json({error:"새 문항은 난이도를 지정해주세요."},{status:400})
+    }
     const storedReport = inspectQids(stored.questions ?? [], stored.essays ?? [])
     const storedHasQid = storedReport.questionsWithQid + storedReport.essaysWithQid > 0
     const nextReport = inspectQids(questions ?? stored.questions ?? [], essays ?? stored.essays ?? [])

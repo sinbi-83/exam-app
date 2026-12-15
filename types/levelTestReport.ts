@@ -54,6 +54,7 @@ export interface LevelTestAnalysis {
   max: number
   items: LevelTestAnalysisItem[]
   sections: LevelTestAnalysisSection[]
+  placement?: { level: string; criteria: string; evidence: string }
   summary: string
   strengths: LevelTestAnalysisEvidence[]
   priorities: LevelTestAnalysisEvidence[]

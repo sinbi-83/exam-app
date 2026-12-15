@@ -1,4 +1,7 @@
 'use client'
+import { LevelMix } from '@/components/LevelMix'
+import { targets } from '@/lib/levelRatio'
+import { levels, type MaterialLevel } from '@/config/learningLevels'
 
 import { useEffect, useState } from 'react'
 import { grammarGoals, grammarPractice, grammarReviewKey, selectGrammarItems, isNewGrammarItem, type PracticeItem } from '@/lib/grammarWorksheet'
@@ -38,6 +41,26 @@ export default function GrammarPracticePage() {
   const candidates = selectGrammarItems(goals, activity).filter(q =>
     (difficulty === 'all' || q.difficulty === difficulty) &&
     (reviewFilter === 'all' || (reviewFilter === 'pending' && !approved(q)) || (reviewFilter === 'done' && approved(q)) || (reviewFilter === 'new' && isNewGrammarItem(q))))
+  const [mix,setMix]=useState<MaterialLevel>('academy')
+  useEffect(()=>{
+    const requested=new URLSearchParams(window.location.search).get("mix")
+    const preset=levels.find(k=>k===requested)
+    if(preset) setMix(preset)
+  },[])
+  const [amount,setAmount]=useState(10)
+  const labels=['기본','응용','심화']
+  const chooseMix=()=>{
+    const goal=targets(mix,amount)
+    const chosen=labels.flatMap((label,i)=>{
+      const pool=candidates.filter(q=>q.difficulty===label)
+      for(let x=pool.length-1;x>0;x--){
+        const y=Math.floor(Math.random()*(x+1))
+        ;[pool[x],pool[y]]=[pool[y],pool[x]]
+      }
+      return pool.slice(0,goal[i]).map(q=>q.fixtureId)
+    })
+    setSelected(chosen)
+  }
   const questions = candidates.filter(q => selected.includes(q.fixtureId))
   function toggleGoal(id: string) {
     setGoals(old => old.includes(id) ? old.filter(x => x !== id) : [...old, id])
@@ -50,7 +73,7 @@ export default function GrammarPracticePage() {
           <p className="text-sm text-amber-700">선생님 검수용 · 시험 기능</p>
           <h1 className="mt-1 text-2xl font-bold text-slate-800">문법 학습지</h1>
           <p className="mt-2 text-sm text-slate-600">to부정사 세부 목표를 고르고, 문항을 확인한 뒤 인쇄하세요.</p>
-          <p className="mt-2 rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">총 60문항 · 기본·응용·심화는 출제 기준상 예상 난이도이며 선생님 검수로 조정합니다. 기존 9문항은 내용 검수 완료, 새 51문항은 검수 대기입니다. 학년이나 학교형·일반학원형 등과 자동 대응하지 않습니다.</p>
+          <p className="mt-2 rounded border border-amber-200 bg-amber-50 p-3 text-sm text-amber-900">총 60문항 · 기본·응용·심화는 출제 기준상 예상 난이도이며 선생님 검수로 조정합니다. 기존 9문항은 내용 검수 완료, 새 51문항은 검수 대기입니다. 학년이나 수업 수준(기초·중급·고급)과 별도로 정합니다.</p>
           <p className="mt-3 text-sm text-slate-700">전체 {grammarPractice.length}문항 · 검수 완료 {grammarPractice.filter(approved).length} · 검수 대기 {grammarPractice.filter(q => !approved(q)).length}</p>
           <p className="mt-1 text-xs text-slate-600">기존 9문항은 선생님이 대화에서 내용 검수 완료하셨습니다. 추가 검수 상태는 이 브라우저에만 저장되며 다른 PC와 공유되지 않습니다. 브라우저 데이터를 지우면 추가 기록이 초기화됩니다. 학생 자료와 문항 선택은 저장하지 않습니다.</p>
           {storageMessage && <p role="status" className="mt-2 text-sm text-blue-800">{storageMessage}</p>}
@@ -69,6 +92,12 @@ export default function GrammarPracticePage() {
             <label className="text-sm">검수 상태 <select className="ml-2 rounded border p-2" value={reviewFilter} onChange={e => { setReviewFilter(e.target.value); setSelected([]) }}><option value="all">전체</option><option value="new">새 문항만</option><option value="pending">검수 대기만</option><option value="done">검수 완료만</option></select></label>
           </div>
         </section>
+        <LevelMix level={mix} total={amount} onChange={setMix} actual={questions.length ? labels.map(label=>questions.filter(q=>q.difficulty===label).length) : undefined}>
+          <select className="rounded border bg-white p-2" aria-label="추천 문항 수" value={amount} onChange={e=>setAmount(Number(e.target.value))}>{[5,10,15,20].map(n=><option key={n} value={n}>{n}문항</option>)}</select>
+          <button type="button" className="rounded bg-[#1b344c] px-3 py-2 text-white" onClick={chooseMix}>추천 비율로 선택</button>
+          <p className="w-full text-xs">현재 검색 범위에서 선택을 새로 합니다. 검수된 자료만 쓰려면 검수 상태에서 ‘검수 완료만’을 선택하세요.</p>
+          {labels.every((label,i)=>!candidates.some(q=>q.difficulty===label) || !targets(mix,amount)[i]) && <p className="text-amber-900">조건에 맞는 문항이 없습니다.</p>}
+        </LevelMix>
         <section className="rounded-lg border bg-white p-5" aria-labelledby="question-heading">
           <div className="flex flex-wrap items-center justify-between gap-2"><h2 id="question-heading" className="font-bold">2. 문항 확인 · 선택</h2>
             <button type="button" disabled={!candidates.length} onClick={() => setSelected(candidates.map(q => q.fixtureId))} className="rounded border px-3 py-2 text-sm disabled:opacity-40">현재 문항 전체 선택</button></div>
@@ -102,7 +131,7 @@ export default function GrammarPracticePage() {
         <p className="my-3 border-b pb-3 text-sm">이름: ____________________　 총 {questions.length}문항</p>
         {!questions.length && <p className="text-sm text-slate-500">문항을 선택하면 이곳에 학습지가 표시됩니다.</p>}
         {questions.map((q,i) => <article key={q.fixtureId} className="worksheet-question mb-6">
-          <p className="mb-1 text-xs text-slate-600">{q.difficulty} · {grammarGoals.find(g => g.id === q.goal)?.label} · {q.activity}</p>
+          <p className="mb-1 text-xs text-slate-600">{teacher && q.difficulty+" · "}{grammarGoals.find(g => g.id === q.goal)?.label} · {q.activity}</p>
           <p className="mb-2 whitespace-pre-line text-sm leading-6"><strong>{i+1}. </strong>{q.prompt}</p>
           {q.choices && <ol className="space-y-1 text-sm">{q.choices.map((v,j) => <li key={v}>{['①','②','③','④','⑤'][j]} {v}</li>)}</ol>}
           <p className="mt-4 text-sm">답: __________________________________________________</p>

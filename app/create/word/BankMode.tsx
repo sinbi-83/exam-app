@@ -22,7 +22,7 @@ import { draftIsCurrent, initialWordTestDraft, wordTestDraftReducer, type WordTe
 // 목록 API 는 출처 식별값도 함께 준다 (Calibration 전용 단어 제외용)
 type BankEntry = VocabularyEntryRecord & { vocabulary_sources?: { source_ref: string }[] }
 
-const LEVELS: PassageVariantLevel[] = ['school', 'academy', 'advanced', 'prestudy']
+import { levels as LEVELS, scopes, scopeLabel, materialGrade, type Scope } from '@/config/learningLevels'
 const COUNT_PRESETS = [20, 40, 60, 80]
 
 export default function BankMode() {
@@ -55,9 +55,11 @@ export default function BankMode() {
   seqRef.current = draft.seq
 
   // 지금 기준표(초안)는 영→한/한→영 범위가 같다. 방향별로 달라지면 이 부분을 방향별 범위로 바꾼다.
-  const band = findDifficultyBand(grade, level, 'en_ko')
+  const scope = draft.conditions.scope ?? '현행'
+  const target = materialGrade(grades, grade, scope)
+  const band = target ? findDifficultyBand(target, level, 'en_ko') : null
   const titleFor = (c: WordTestConditions) =>
-    `${c.grade} ${VARIANT_LABELS[c.level as PassageVariantLevel]} 단어시험 (${WORD_TEST_MODE_LABELS[c.mode]})`
+    `단어시험 (${WORD_TEST_MODE_LABELS[c.mode]})`
   const defaultTitle = titleFor(draft.generatedFor ?? draft.conditions)
 
   function changeConditions(patch: Partial<WordTestConditions>) {
@@ -177,19 +179,23 @@ export default function BankMode() {
       <div className="space-y-4">
         <p className="rounded bg-amber-50 px-3 py-2 text-xs text-amber-700">레벨 범위: {VOCABULARY_BANDS_NOTE}</p>
         <div>
-          <label className="mb-1 block text-sm font-medium text-gray-700">학년</label>
-          <select value={grade} onChange={(e) => changeConditions({ grade: e.target.value })} className="w-full rounded border border-gray-300 px-3 py-2 text-sm">
+          <label className="mb-1 block text-sm font-medium text-gray-700">학생 학년</label>
+          <select value={grade} onChange={(e) => changeConditions({ grade: e.target.value, scope: materialGrade(grades, e.target.value, scope) ? scope : "현행" })} className="w-full rounded border border-gray-300 px-3 py-2 text-sm">
             {grades.map((g) => <option key={g} value={g}>{g}{isDraftBandGrade(g) ? ' (승인 전 초안)' : ''}</option>)}
           </select>
-          {isDraftBandGrade(grade) && (
-            <p className="undecided-glow mt-1 inline-block rounded px-1.5 py-0.5 text-xs text-amber-700">{grade} 레벨 범위는 {DRAFT_BAND_LABEL}입니다.</p>
+          {target && isDraftBandGrade(target) && (
+            <p className="undecided-glow mt-1 inline-block rounded px-1.5 py-0.5 text-xs text-amber-700">{target} 어휘 범위는 {DRAFT_BAND_LABEL}입니다.</p>
           )}
         </div>
         <div>
-          <label className="mb-1 block text-sm font-medium text-gray-700">레벨</label>
+          <label className="mb-1 block text-sm font-medium text-gray-700">학습 범위</label>
+          <select aria-label="학습 범위" className="mb-3 w-full rounded border border-gray-300 px-3 py-2 text-sm" value={scope} onChange={e => changeConditions({ scope: e.target.value as Scope })}>
+            {scopes.map(s => <option key={s} value={s} disabled={!materialGrade(grades, grade, s)}>{scopeLabel(s)} · {materialGrade(grades, grade, s) ?? "자료 없음"}</option>)}
+          </select>
+          <label className="mb-1 block text-sm font-medium text-gray-700">교재 수준</label>
           <div className="flex flex-wrap gap-2">
             {LEVELS.map((l) => {
-              const b = findDifficultyBand(grade, l, 'en_ko')
+              const b = target ? findDifficultyBand(target, l, 'en_ko') : null
               return (
                 <button key={l} onClick={() => changeConditions({ level: l })} className={pill(level === l)}>
                   {VARIANT_LABELS[l]}{b ? <span className="ml-1 text-[10px] opacity-70">{b.min}~{b.max}</span> : null}
@@ -240,7 +246,7 @@ export default function BankMode() {
                 미리보기 ({items.length}문항)
                 {draft.generatedFor && (
                   <span className="ml-1 rounded bg-blue-50 px-1.5 py-0.5 text-xs font-normal text-blue-700">
-                    {draft.generatedFor.grade} {VARIANT_LABELS[draft.generatedFor.level as PassageVariantLevel]} · {WORD_TEST_MODE_LABELS[draft.generatedFor.mode]} 기준
+                    {draft.generatedFor.grade} · {scope}({target}) · {VARIANT_LABELS[draft.generatedFor.level as PassageVariantLevel]} · {WORD_TEST_MODE_LABELS[draft.generatedFor.mode]} 기준
                     {band ? ` (난이도 ${band.min}~${band.max})` : ''}
                   </span>
                 )}{' '}

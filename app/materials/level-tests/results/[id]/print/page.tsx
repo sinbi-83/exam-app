@@ -1,4 +1,5 @@
 'use client'
+import { placementGuide } from '@/lib/levelTest'
 
 // 레벨테스트 상담용 결과지 (학부모 상담·안내용 A4). 로고·서명은 /api/settings/academy (없으면 public/brand 기본 파일).
 
@@ -17,6 +18,7 @@ interface Brand {
 }
 
 function buildBlocks(row: LevelTestResultRow, test: LevelTest, brand: Brand): PrintBlock[] {
+  const placement = placementGuide(test.form, test.grade, row.score)
   const { strengths, weaknesses } = strengthsAndWeaknesses(row.score)
   const items = orderedItems(test)
   const academy = brand.academy_name || '보스턴S영어'
@@ -53,7 +55,7 @@ function buildBlocks(row: LevelTestResultRow, test: LevelTest, brand: Brand): Pr
             <th className="border border-gray-300 bg-gray-50 px-2 py-1.5 text-left font-medium">시험지</th>
             <td className="border border-gray-300 px-2 py-1.5">{test.title}</td>
             <th className="border border-gray-300 bg-gray-50 px-2 py-1.5 text-left font-medium">수준</th>
-            <td className="border border-gray-300 px-2 py-1.5">{test.form === 'A' ? 'A형 (초급~중급)' : 'B형 (중급~고급)'}</td>
+            <td className="border border-gray-300 px-2 py-1.5">{test.form === 'A' ? 'A형 (기초~중급)' : 'B형 (중급~고급)'}</td>
           </tr>
         </tbody>
       </table>
@@ -70,9 +72,9 @@ function buildBlocks(row: LevelTestResultRow, test: LevelTest, brand: Brand): Pr
           <p className="text-3xl font-bold text-gray-900">{row.score.total}<span className="text-sm font-normal text-gray-400"> / {row.score.max}</span></p>
         </div>
         <div className="flex-1 rounded border-2 border-blue-300 p-3">
-          <p className="text-[11px] text-blue-600">추천 반</p>
-          <p className="text-2xl font-bold text-blue-800">{row.recommendation.band}</p>
-          <p className="mt-0.5 text-[13px] text-gray-700">{row.recommendation.summary}</p>
+          <p className="text-[11px] text-blue-600">추천 수업 수준</p>
+          <p className="text-2xl font-bold text-blue-800">{placement.level}</p>
+          <p className="mt-0.5 text-[13px] text-gray-700">{placement.evidence}</p><p className="mt-1 text-xs leading-5 text-slate-600">{placement.criteria}</p>
         </div>
       </div>
     ),
@@ -135,7 +137,7 @@ function buildBlocks(row: LevelTestResultRow, test: LevelTest, brand: Brand): Pr
     node: (
       <div className="rounded border border-gray-300 p-3 text-[13px] leading-6">
         <p className="mb-1 font-semibold text-gray-800">선생님 의견</p>
-        {row.recommendation.advice && <p className="text-gray-800">{row.recommendation.advice}</p>}
+
       </div>
     ),
   })

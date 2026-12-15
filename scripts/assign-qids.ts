@@ -2,7 +2,7 @@
 // 이미 qid 가 있는 문항은 절대 바꾸지 않고, 없는 문항에만 새 UUID 를 붙인다 (여러 번 실행해도 안전).
 //
 // 실행: npm run assign-qids -- data/passages/파일이름.json            (단일 지문 파일)
-//       npm run assign-qids -- data/passage-sets/파일이름.content.json  (4단계 content 파일)
+//       npm run assign-qids -- data/passage-sets/파일이름.content.json  (수준별 content 파일)
 //       --check 를 붙이면 파일을 고치지 않고 상태만 보여준다.
 //
 // ⚠️ 이미 DB에 저장된 지문의 원본 파일에는 쓰지 않는다. 그런 지문은 DB 쪽에서
@@ -12,7 +12,7 @@ import { readFileSync, writeFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { inspectQids, qidErrors, withQids } from '../lib/passageQid.ts'
 
-const ORDER = ['school', 'academy', 'advanced', 'prestudy'] as const
+import { passageKeys } from '../lib/passageLevels.ts'
 
 const filePath = process.argv[2]
 const checkOnly = process.argv.includes('--check')
@@ -27,10 +27,10 @@ const data = JSON.parse(readFileSync(fullPath, 'utf-8'))
 // 단일 지문 파일은 최상위에 questions/essays, content 파일은 난이도별로 들어 있다.
 const parts: { label: string; target: any }[] = Array.isArray(data.questions)
   ? [{ label: '단일 지문', target: data }]
-  : ORDER.filter((v) => data[v]).map((v) => ({ label: v, target: data[v] }))
+  : passageKeys(data).map((v) => ({ label: v, target: data[v] }))
 
 if (parts.length === 0) {
-  console.error('questions/essays 를 찾지 못했습니다. 단일 지문 JSON 또는 4단계 content.json 인지 확인해주세요.')
+  console.error('questions/essays 를 찾지 못했습니다. 단일 지문 JSON 또는 수준별 content.json 인지 확인해주세요.')
   process.exit(1)
 }
 

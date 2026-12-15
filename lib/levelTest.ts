@@ -56,7 +56,7 @@ export const LEVEL_TEST_GRADES = [
 ] as const
 
 export const LEVEL_TEST_FORMS: { form: LevelTestForm; label: string; range: string }[] = [
-  { form: 'A', label: 'A형', range: '초급~중급' },
+  { form: 'A', label: 'A형', range: '기초~중급' },
   { form: 'B', label: 'B형', range: '중급~고급' },
 ]
 
@@ -156,18 +156,19 @@ export function scoreLevelTest(test: LevelTest, answers: LevelTestAnswers, overr
   return { total, max, percent: max ? Math.round((total / max) * 100) : 0, sections, correctIds, itemScores }
 }
 
-// 기초반 안내(알파벳·기초 단어부터)는 초등용 — 중·고등은 안내 문구를 비운다 (2026-10-26 향미님)
-export function bandAdvice(band: LevelTestBand, grade: string): string {
-  return band.band === '기초반' && !grade.startsWith('초') ? '' : band.advice
+// 이전 학년 보강은 모든 학년에서 공통 안내한다. 초등 전용 알파벳 안내는 포함하지 않는다.
+export function bandAdvice(band: LevelTestBand, _grade: string): string {
+  return band.advice
 }
 
-export const M1_RECOMMENDATION_NOTE = '중1 추천은 검수용 기준입니다. A형 일반·B형 상위 후보는 독해 12/24점·쓰기 4/16점·문장 영작 합계 2점 이상, B형 선행 후보는 독해 16/24점·쓰기 8/16점·두 영작 각각 2점 이상을 함께 확인합니다. 최종 반은 선생님이 결정합니다.'
+export const M1_RECOMMENDATION_NOTE = '중1 추천은 검수용 기준입니다. A형 중급·B형 고급 후보는 독해 12/24점·쓰기 4/16점·문장 영작 합계 2점 이상, B형 선행 후보는 독해 16/24점·쓰기 8/16점·두 영작 각각 2점 이상을 함께 확인합니다. 영역별 수업 수준은 선생님이 결정합니다.'
 export function levelTestReviewNote(grade: string): string {
   return ['중1', '중2', '중3'].includes(grade) ? M1_RECOMMENDATION_NOTE.replace('중1', grade) : ''
 }
 
 export function recommendLevel(form: LevelTestForm, percent: number, grade: string, score?: LevelTestScore): LevelTestRecommendation {
-  const band = LEVEL_TEST_BANDS[form].find((b) => percent >= b.min) ?? LEVEL_TEST_BANDS[form][LEVEL_TEST_BANDS[form].length - 1]
+  const match = LEVEL_TEST_BANDS[form].find((b) => percent >= b.min) ?? LEVEL_TEST_BANDS[form][LEVEL_TEST_BANDS[form].length - 1]
+  const band = grade === "고3" && form === "B" && percent >= 80 ? { ...match, band: "고급 · 현행", summary: "고급 자료에서 적용을 확인해 보세요.", advice: "고등 과정 내에서 영역별로 어려운 문제에 도전해 보세요." } : match
   if (grade.startsWith('고') && score?.sections.find(s => s.section === 'reading')?.max === 40) {
     const reading = score?.sections.find(s => s.section === 'reading')
     const writing = score?.sections.find(s => s.section === 'writing')
@@ -188,7 +189,7 @@ export function recommendLevel(form: LevelTestForm, percent: number, grade: stri
       summary: `총점은 ${band.band} 범위이나 독해·영작 확인 조건을 아직 충족하지 않았습니다.`,
       advice: '답안과 부분점수를 확인하고, 새 문장에서 도움 없이 읽고 쓸 수 있는지 선생님이 최종 확인해주세요.'
     }
-    return { band: `${band.band} 후보`, summary: '총점과 독해·쓰기 확인 조건을 충족한 참고 결과입니다. 확정 반 판정은 아닙니다.', advice: '새 지문과 영작에서 독립 적용을 확인한 뒤 선생님이 최종 반을 결정해주세요.' }
+    return { band: `${band.band} 후보`, summary: '총점과 독해·쓰기 확인 조건을 충족한 참고 결과입니다. 영역별로 적합한 교재를 확인하세요.', advice: '새 지문과 영작에서 독립 적용을 확인한 뒤 선생님이 영역별 수업 수준을 결정해주세요.' }
   }
   return { band: band.band, summary: band.summary, advice: bandAdvice(band, grade) }
 }
@@ -230,4 +231,25 @@ export function levelTestProblems(test: LevelTest): string[] {
   const max = test.items.reduce((a, i) => a + i.points, 0)
   if (max !== 100) errors.push(`총점이 100점이 아니라 ${max}점`)
   return errors
+}
+
+/** 학부모와 공유하는 수업 출발점. 기존 시험지별 배점과 독해·쓰기 조건을 그대로 따른다. */
+export function placementGuide(form: LevelTestForm, grade: string, score: LevelTestScore) {
+  const rec = recommendLevel(form, score.percent, grade, score)
+  const level = rec.band.startsWith('추가') ? '추가 확인 필요' : rec.band.split(' · ')[0]
+  const threshold = form === 'A'
+    ? 'A형은 65점 미만 기초, 65점 이상 중급입니다. 40점 미만은 이전 학년 보강도 검토합니다.'
+    : 'B형은 35점 미만 기초, 35점부터 중급, 60점부터 고급입니다.'
+  const gate = grade.startsWith('고') && score.sections.some(s=>s.section==='reading' && s.max===40)
+    ? ' 독해와 쓰기에서 각각 절반 이상을 받아야 합니다.'
+    : grade.startsWith('중') && (form==='A' ? score.percent>=65 : score.percent>=60)
+      ? form==='B' && score.percent>=80 ? ' 독해 16점·쓰기 8점 이상, 두 영작 각각 2점 이상도 확인합니다.' : ' 독해 12점·쓰기 4점 이상, 문장 영작 합계 2점 이상도 확인합니다.'
+      : ''
+  const evidence = level==='추가 확인 필요' ? '점수 기준과 함께 확인하는 독해 또는 쓰기 조건이 부족해, 새 문장으로 다시 확인하겠습니다.'
+    : form==='A' && score.percent>=85 ? '현재 학년의 중급 자료로 시작하고 B형으로 고급 가능성을 확인하겠습니다.'
+    : form==='B' && score.percent>=80 && grade!=='고3' ? '현재 학년의 고급 자료로 시작하고, 다음 학년 내용을 미리 다룰 수 있는지 영역별로 확인하겠습니다.'
+    : form==='B' && score.percent<35 ? 'A형으로 기초부터 다시 확인하겠습니다.'
+    : form==='A' && score.percent<40 ? '이전 학년의 학습에서 보강이 필요한 부분을 먼저 확인하겠습니다.'
+    : '현재 학년의 '+level+' 자료로 시작해 영역별 수행에 따라 조절하겠습니다.'
+  return { level, criteria: threshold+gate, evidence }
 }

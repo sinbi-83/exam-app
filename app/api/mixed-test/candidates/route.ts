@@ -4,7 +4,8 @@ import { selectAllPages } from '@/lib/supabasePaging'
 import { buildBankExamQuestionData } from '@/lib/questionBankExam'
 import { buildExternalExamQuestionData } from '@/lib/externalPassageExam'
 import { aiCategory, externalCategory, externalItemKey, type MixedCandidate } from '@/lib/mixedTest'
-import { aiItemDifficulty, externalDifficulty } from '@/lib/passageUnified'
+import { questionRank } from '@/config/learningLevels'
+import { aiItemDifficulty } from '@/lib/passageUnified'
 import { isGrammarLeak } from '@/lib/grammarLeak'
 import type { PassageEssay, PassageQuestion } from '@/types/passageBank'
 
@@ -76,14 +77,13 @@ export async function GET(request: NextRequest) {
     .single()
   if (error || !p) return NextResponse.json({ error: '지문을 찾을 수 없습니다.' }, { status: 404 })
 
-  const difficulty = externalDifficulty(p.variant_level)
   const build = (k: 'question' | 'essay', item: PassageQuestion | PassageEssay, index: number): MixedCandidate => {
     const key = externalItemKey(p.id, k, index, item.qid)
     const snapshot = buildExternalExamQuestionData({ id: p.id, body: p.body }, k, index, item)
     return {
       key,
       category: externalCategory(k, k === 'question' ? (item as PassageQuestion).type : undefined),
-      difficulty,
+      difficulty: questionRank(item.questionLevel),
       preview: snapshot.question,
       question_data: item.qid ? { ...snapshot } : { ...snapshot, source_legacy_key: key },
     }

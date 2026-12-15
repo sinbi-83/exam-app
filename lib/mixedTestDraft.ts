@@ -11,12 +11,15 @@ import type { WordTestItem } from './wordTest'
 export interface MixedWordConditions {
   count: number
   grade: string
+  scope?: import('../config/learningLevels').Scope
   level: string // school / academy / advanced / prestudy
   direction: 'en_ko' | 'ko_en'
 }
 
 export interface MixedConditions {
   passageKey: string | null // 통합 목록 한 줄 (kind:id)
+  mix?: import('../config/learningLevels').MaterialLevel | null
+  passageLevel?: UnifiedDifficulty
   level: UnifiedDifficulty
   counts: CategoryCounts
   word: MixedWordConditions

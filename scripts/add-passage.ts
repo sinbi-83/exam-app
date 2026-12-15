@@ -1,3 +1,4 @@
+import { verifyItemLevels } from '../lib/passageLevels.ts'
 // 지문 JSON 파일을 읽어 Supabase passages 테이블에 그대로 저장하는 스크립트.
 // AI API를 호출하지 않는다 — 이미 만들어진 JSON 내용을 저장만 한다.
 //
@@ -79,6 +80,7 @@ async function main() {
 
   // 문항 영구 ID(qid) 검사 — 중복/형식 오류는 항상 중단, qid 없음은 --allow-legacy 일 때만 허용
   const allowLegacy = process.argv.includes('--allow-legacy')
+  verifyItemLevels(input, allowLegacy)
   const qidProblems = qidErrors(inspectQids(input.questions, input.essays), !allowLegacy)
   if (qidProblems.length > 0) {
     qidProblems.forEach((m) => console.error('❌', m))

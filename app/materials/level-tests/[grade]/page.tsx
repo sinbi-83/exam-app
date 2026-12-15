@@ -1,4 +1,5 @@
 'use client'
+import { placementGuide } from '@/lib/levelTest'
 
 // 학년 폴더: A형·B형 시험지 카드 (인쇄 / 태블릿 응시 / 종이 채점 입력) + 이 학년 응시 결과 목록.
 
@@ -107,7 +108,7 @@ export default function LevelTestGradePage() {
                 <th className="px-3 py-2 text-left">학생</th>
                 <th className="px-3 py-2 text-left">시험지</th>
                 <th className="px-3 py-2 text-right">점수</th>
-                <th className="px-3 py-2 text-left">추천 반</th>
+                <th className="px-3 py-2 text-left">추천 수업 수준</th>
                 <th className="px-3 py-2 text-left">방식</th>
                 <th className="px-3 py-2" />
               </tr>
@@ -124,7 +125,7 @@ export default function LevelTestGradePage() {
                   </td>
                   <td className="px-3 py-2"><FormBadge form={r.form} /></td>
                   <td className="px-3 py-2 text-right font-semibold">{r.score?.total ?? 0}점</td>
-                  <td className="px-3 py-2 text-gray-700">{r.recommendation?.band ?? '-'}</td>
+                  <td className="px-3 py-2 text-gray-700">{placementGuide(r.form, info.grade, r.score).level}</td>
                   <td className="px-3 py-2 text-xs text-gray-500">{r.mode === 'online' ? '📱 태블릿' : '🖨️ 종이'}</td>
                   <td className="px-3 py-2 text-right">
                     <Link href={`/materials/level-tests/results/${r.id}`} className="text-xs text-blue-600 hover:underline">결과 보기</Link>

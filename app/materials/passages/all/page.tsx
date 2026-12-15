@@ -60,8 +60,7 @@ export default function UnifiedPassagesPage() {
       </div>
       <p className="mb-4 text-xs text-gray-500">
         보기 전용입니다. 수정·삭제·보관은 각 지문의 &lsquo;열기&rsquo;로 원래 화면에서 하세요.
-        외부지문 4단계 세트는 한 줄로 묶어 가진 단계를 배지로 보여줍니다 (배지를 누르면 그 단계 지문).
-        난이도는 두 체계를 한 눈금으로 맞춘 값입니다 (기초 = 학교형·AI 쉬움, 표준 = 일반학원형·AI 보통, 심화 = 상위학원형·AI 어려움, 선행 = 선행형).
+        지문 수준은 기초·중급·고급으로 구분합니다. AI 지문은 문항 분포를 바탕으로 추정합니다. 기존 선행 자료는 수준을 따로 확인하세요.
       </p>
 
       {/* 필터 */}
@@ -84,12 +83,13 @@ export default function UnifiedPassagesPage() {
         </select>
       </div>
       <div className="mb-3 flex flex-wrap items-center gap-2">
-        <span className="text-xs text-gray-500">난이도</span>
-        {(['all', 1, 2, 3, 4, 'unknown'] as const).map((d) => (
+        <span className="text-xs text-gray-500">지문 수준</span>
+        {(['all', 1, 2, 3, 'unknown'] as const).map((d) => (
           <button key={d} onClick={() => set({ difficulty: d })} className={pill(filter.difficulty === d)}>
             {d === 'all' ? '전체' : d === 'unknown' ? '미정' : UNIFIED_DIFFICULTY_LABELS[d as UnifiedDifficulty]}
           </button>
         ))}
+        <button className={pill(filter.difficulty === 4)} onClick={() => set({ difficulty: filter.difficulty === 4 ? "all" : 4 })}>기존 선행 자료만 보기</button>
         <label className="ml-2 flex items-center gap-1 text-xs text-gray-600">
           <input type="checkbox" checked={filter.includeArchived} onChange={(e) => set({ includeArchived: e.target.checked })} />
           보관된 외부지문도 보기
@@ -111,7 +111,7 @@ export default function UnifiedPassagesPage() {
                 <th className="px-3 py-2">종류</th>
                 <th className="px-3 py-2">학년</th>
                 <th className="px-3 py-2">제목·주제</th>
-                <th className="px-3 py-2">난이도</th>
+                <th className="px-3 py-2">지문 수준</th>
                 <th className="px-3 py-2 text-center">문항 수</th>
                 <th className="px-3 py-2">만든 날</th>
                 <th className="px-3 py-2 text-center">원래 화면</th>

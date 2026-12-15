@@ -1,4 +1,5 @@
 'use client'
+import { questionLabels, type QuestionLevel } from '@/config/learningLevels'
 
 import { useEffect, useState } from 'react'
 import { useParams, useRouter, useSearchParams } from 'next/navigation'
@@ -326,8 +327,9 @@ export default function ExternalPassageDetailPage() {
         <h2 className="mb-4 text-sm font-semibold text-gray-800">문제 ({current.questions.length}개)</h2>
         <div className="space-y-3">
           {current.questions.map((q, idx) => (
-            <QuestionRow
-              key={q.qid ?? idx}
+            <div key={q.qid ?? idx}>
+              <QuestionLevelField value={q.questionLevel} editing={editMode} onChange={questionLevel => updateQuestion(idx, item => ({...item,questionLevel}))} />
+              <QuestionRow
               index={idx}
               question={q}
               editMode={editMode}
@@ -335,6 +337,7 @@ export default function ExternalPassageDetailPage() {
               onChange={(updater) => updateQuestion(idx, updater)}
               onDelete={() => removeQuestion(idx)}
             />
+            </div>
           ))}
         </div>
       </div>
@@ -344,8 +347,9 @@ export default function ExternalPassageDetailPage() {
         <h2 className="mb-4 text-sm font-semibold text-gray-800">서술형 ({current.essays.length}개)</h2>
         <div className="space-y-3">
           {current.essays.map((e, idx) => (
-            <EssayRow
-              key={e.qid ?? idx}
+            <div key={e.qid ?? idx}>
+              <QuestionLevelField value={e.questionLevel} editing={editMode} onChange={questionLevel => updateEssay(idx, item => ({...item,questionLevel}))} />
+              <EssayRow
               index={idx}
               essay={e}
               editMode={editMode}
@@ -353,11 +357,23 @@ export default function ExternalPassageDetailPage() {
               onChange={(updater) => updateEssay(idx, updater)}
               onDelete={() => removeEssay(idx)}
             />
+            </div>
           ))}
         </div>
       </div>
     </div>
   )
+}
+
+function QuestionLevelField({value, editing, onChange}: {value?: QuestionLevel; editing: boolean; onChange: (next?: QuestionLevel)=>void}) {
+  return <label className="mb-1 flex items-center gap-2 text-xs text-slate-600 print:hidden">
+    문항 난이도
+    {editing ? <select className="rounded border px-2 py-1" value={value ?? ""}
+      onChange={event=>onChange(questionLabels.find(label=>label===event.target.value))}>
+      <option value="" disabled={!!value}>미지정</option>
+      {questionLabels.map(level=><option key={level}>{level}</option>)}
+    </select> : <strong>{value ?? "미지정"}</strong>}
+  </label>
 }
 
 const QTYPE_LABEL: Record<PassageQuestion['type'], string> = {

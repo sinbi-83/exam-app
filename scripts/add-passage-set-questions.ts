@@ -1,6 +1,6 @@
-// STEP 5: 이미 저장된 4단계 지문(school/academy/advanced/prestudy)에
+// STEP 5: 이미 저장된 수준별 지문(school/academy/advanced/prestudy)에
 // tagged_body(태그) + questions(20) + essays(5)를 채워 넣는다.
-// 새 passages 줄을 만들지 않고, 기존 4줄을 그대로 UPDATE한다 (group_id/variant_level 유지).
+// 새 passages 줄을 만들지 않고, 기존 자료을 그대로 UPDATE한다 (group_id/variant_level 유지).
 // AI API를 호출하지 않는다.
 //
 // 실행: npm run add-passage-set-questions -- data/passage-sets/파일이름.content.json "묶음 제목"
@@ -22,7 +22,7 @@ import { createClient } from '@supabase/supabase-js'
 import { inspectQids, qidErrors } from '../lib/passageQid.ts'
 import { saveWordbookFromScript, wordbookSaveMessage } from '../lib/wordbookSave.ts'
 
-const ORDER = ['school', 'academy', 'advanced', 'prestudy'] as const
+import { passageKeys, verifyItemLevels } from '../lib/passageLevels.ts'
 
 function loadEnvLocal(): Record<string, string> {
   const env: Record<string, string> = {}
@@ -45,7 +45,9 @@ async function main() {
     process.exit(1)
   }
   const content = JSON.parse(readFileSync(resolve(process.cwd(), contentPath), 'utf-8'))
+  const ORDER = passageKeys(content)
   for (const v of ORDER) {
+    if (!process.argv.includes('--wordbook-only')) verifyItemLevels(content[v], ORDER.length === 4)
     if (!content[v]) {
       console.error(`content.json에 "${v}" 데이터가 없습니다.`)
       process.exit(1)
@@ -92,8 +94,8 @@ async function main() {
     .from('passages')
     .select('id, variant_level, tagged_body, tags, questions, essays')
     .eq('group_id', group.id)
-  if (rErr || !rows || rows.length !== 4) {
-    console.error('기존 4개 지문을 찾지 못했습니다.', rErr?.message, '개수:', rows?.length)
+  if (rErr || !rows || rows.length !== ORDER.length || ORDER.some(key => !rows.some(row => row.variant_level === key))) {
+    console.error('원본과 올리려는 지문 구성이 달라 중단했습니다.', rErr?.message, '개수:', rows?.length)
     process.exit(1)
   }
 
@@ -151,7 +153,7 @@ async function main() {
     console.log(`✅ ${v} 저장 완료`)
   }
 
-  console.log(`\n저장 완료: "${title}" 4단계 모두 문제·서술형·태그 반영됨 (묶음 id: ${group.id})`)
+  console.log(`\n저장 완료: "${title}" 수준별 모두 문제·서술형·태그 반영됨 (묶음 id: ${group.id})`)
   // 단어장은 문제 저장과 따로 (실패해도 문제는 그대로, --wordbook-only 로 다시 저장)
   await saveWordbooks()
   process.exit(0)

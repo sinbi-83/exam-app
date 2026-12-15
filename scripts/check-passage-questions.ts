@@ -1,4 +1,4 @@
-// STEP 5: 4단계 지문에 붙일 문제(questions)·서술형(essays)·태그(tags) 콘텐츠를
+// STEP 5: 수준별 지문에 붙일 문제(questions)·서술형(essays)·태그(tags) 콘텐츠를
 // 저장 전에 검사한다. AI를 호출하지 않는다. DB에도 접속하지 않는다 (읽기 전용 검사).
 //
 // 실행: node scripts/check-passage-questions.ts data/passage-sets/파일이름.content.json data/passage-sets/파일이름.json
@@ -12,13 +12,7 @@ import { resolve } from 'node:path'
 import { inspectQids, qidErrors } from '../lib/passageQid.ts'
 import { wordbookCoverageProblems } from '../lib/wordbook.ts'
 
-const ORDER = ['school', 'academy', 'advanced', 'prestudy'] as const
-const LABELS: Record<string, string> = {
-  school: '학교형',
-  academy: '일반학원형',
-  advanced: '상위학원형',
-  prestudy: '선행형',
-}
+import { passageKeys, setLabels as LABELS, verifyItemLevels } from '../lib/passageLevels.ts'
 
 function stripMarkup(text: string): string {
   return text.replace(/\{\{(v|g|t):([^|}]+)(?:\|[^}]+)?\}\}/g, '$2')
@@ -47,12 +41,15 @@ if (!contentFile || !setFile) {
 }
 const content = JSON.parse(readFileSync(resolve(process.cwd(), contentFile), 'utf-8'))
 const set = JSON.parse(readFileSync(resolve(process.cwd(), setFile), 'utf-8'))
+const ORDER = passageKeys(content)
+if (ORDER.join() !== passageKeys(set.variants).join()) throw Error('본문과 문항의 수준 구성이 다릅니다.')
 
 const errors: string[] = []
 const warnings: string[] = []
 const summaryRows: any[] = []
 
 for (const v of ORDER) {
+  verifyItemLevels(content[v], ORDER.length === 4)
   const c = content[v]
   const label = LABELS[v]
   if (!c) {
@@ -194,7 +191,7 @@ const avgQLen = ORDER.map((v) => {
   const words = qs.reduce((sum: number, q: any) => sum + normalize(q.q).split(' ').length, 0)
   return qs.length ? +(words / qs.length).toFixed(1) : 0
 })
-for (let i = 1; i < avgQLen.length; i++) {
+for (let i = 1; i < Math.min(3, avgQLen.length); i++) {
   if (avgQLen[i] < avgQLen[i - 1] - 1) {
     warnings.push(`문제 문장 평균 길이가 ${LABELS[ORDER[i - 1]]}(${avgQLen[i - 1]}) → ${LABELS[ORDER[i]]}(${avgQLen[i]})에서 줄었습니다.`)
   }
@@ -214,4 +211,4 @@ if (errors.length) {
   errors.forEach((e) => console.log('❌', e))
   process.exit(1)
 }
-console.log('✅ 4단계 모두 20문제+5서술형 / 정답·해설·예시답안 존재 / 근거 단어 확인 / 태그 존재 / qid 중복 없음 / 단어장 확인')
+console.log('✅ 수준별 모두 20문제+5서술형 / 정답·해설·예시답안 존재 / 근거 단어 확인 / 태그 존재 / qid 중복 없음 / 단어장 확인')

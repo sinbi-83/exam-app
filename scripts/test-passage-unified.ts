@@ -49,7 +49,7 @@ test('난이도 환산: 외부 4단계 → 1~4, AI beginner/intermediate/advance
   assert.equal(aiSetDifficulty(['beginner']), 1)
   assert.equal(aiSetDifficulty([3, '3']), 2)
   assert.equal(aiSetDifficulty(['advanced', 4]), 3)
-  assert.deepEqual(UNIFIED_DIFFICULTY_LABELS, { 1: '기초', 2: '표준', 3: '심화', 4: '선행' })
+  assert.deepEqual(UNIFIED_DIFFICULTY_LABELS, { 1: '기초', 2: '중급', 3: '고급', 4: '기존 선행 자료 · 수준 미확정' })
 })
 
 test('AI 세트 난이도: 가장 많은 난이도, 같은 수면 높은 쪽, 문항 없으면 미정', () => {
@@ -83,7 +83,7 @@ test('한 줄 모양: 종류·학년·난이도·문항 수·원래 화면 링�
   )
   assert.deepEqual(
     { kind: ext.kind, grade: ext.grade, difficulty: ext.difficulty, raw: ext.difficultyRaw, count: ext.questionCount, href: ext.href },
-    { kind: 'external', grade: '중1', difficulty: 3, raw: '상위학원형', count: 25, href: '/materials/passages/external/e1' },
+    { kind: 'external', grade: '중1', difficulty: 3, raw: '고급', count: 25, href: '/materials/passages/external/e1' },
   )
   // 그룹 소속 지문은 그룹 보관 여부를 따른다
   assert.equal(extArchivedByGroup.archived, true)
@@ -119,9 +119,9 @@ test('외부지문 4단계 세트는 한 줄: 단계 배지·열기·문항 수 
   assert.equal(g.title, '로켓 삼촌')
   assert.equal(g.grade, '초6')
   assert.deepEqual(g.levels.map((l) => [l.label, l.href]), [
-    ['학교형', '/materials/passages/external/p1'],
-    ['일반학원형', '/materials/passages/external/p2'],
-    ['상위학원형', '/materials/passages/external/p3'],
+    ['기초', '/materials/passages/external/p1'],
+    ['중급', '/materials/passages/external/p2'],
+    ['고급', '/materials/passages/external/p3'],
   ])
   assert.deepEqual(g.difficulties, [1, 2, 3])
   assert.equal(g.href, '/materials/passages/external/p1') // 열기 = 가장 쉬운 단계 지문

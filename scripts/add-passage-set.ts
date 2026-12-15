@@ -1,5 +1,5 @@
-// 난이도 4단계 지문 세트(JSON)를 Supabase에 저장한다. AI API를 호출하지 않는다.
-// passage_groups 1줄 + passages 4줄(school/academy/advanced/prestudy)을 한 묶음으로 저장하고,
+// 난이도 수준별 지문 세트(JSON)를 Supabase에 저장한다. AI API를 호출하지 않는다.
+// passage_groups 1줄 + passages 수준별 자료을 한 묶음으로 저장하고,
 // 중간에 실패하면 묶음을 지워서 일부만 저장되는 일이 없게 한다.
 // 문제(questions)와 서술형(essays)은 STEP 5에서 만들므로 지금은 빈 배열로 저장한다.
 //
@@ -10,7 +10,7 @@ import { readFileSync } from 'node:fs'
 import { resolve } from 'node:path'
 import { createClient } from '@supabase/supabase-js'
 
-const ORDER = ['school', 'academy', 'advanced', 'prestudy'] as const
+import { passageKeys } from '../lib/passageLevels.ts'
 
 function loadEnvLocal(): Record<string, string> {
   const env: Record<string, string> = {}
@@ -32,6 +32,7 @@ async function main() {
     process.exit(1)
   }
   const set = JSON.parse(readFileSync(resolve(process.cwd(), filePath), 'utf-8'))
+  const ORDER = passageKeys(set.variants)
   for (const f of ['title', 'level', 'topic', 'source_body']) {
     if (!set[f]) {
       console.error(`JSON에 "${f}" 값이 없습니다.`)
@@ -108,7 +109,7 @@ async function main() {
   }
 
   await supabase.from('passage_groups').update({ status: 'completed' }).eq('id', group.id)
-  console.log(`저장 완료: ${set.title} (묶음 id: ${group.id}) — 4단계 지문 저장`)
+  console.log(`저장 완료: ${set.title} (묶음 id: ${group.id}) — 수준별 지문 저장`)
   process.exit(0)
 }
 

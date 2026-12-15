@@ -355,15 +355,16 @@ export default function ExternalPassagesPage() {
           ))}
         </select>
         <select
-          value={variantFilter}
+          aria-label="지문 수준" value={variantFilter === "prestudy" ? "all" : variantFilter}
           onChange={(e) => setVariantFilter(e.target.value as 'all' | PassageVariantLevel)}
           className="rounded border border-gray-300 px-2 py-1.5 text-sm"
         >
-          <option value="all">전체 난이도</option>
-          {VARIANT_ORDER.map((v) => (
+          <option value="all">전체 지문 수준</option>
+          {VARIANT_ORDER.filter(v => v !== "prestudy").map((v) => (
             <option key={v} value={v}>{VARIANT_LABELS[v]}</option>
           ))}
         </select>
+        <label className="flex items-center gap-1 text-sm"><input type="checkbox" checked={variantFilter === "prestudy"} onChange={e => setVariantFilter(e.target.checked ? "prestudy" : "all")} />기존 선행 자료만 보기</label>
         <select
           value={sortKey}
           onChange={(e) => setSortKey(e.target.value as SortKey)}
@@ -453,7 +454,7 @@ export default function ExternalPassagesPage() {
                           )}
                           <StatusBadge complete={groupComplete} />
                         </div>
-                        <p className="mt-1.5 text-xs text-gray-500">{variantLabels.join(' · ') || '(난이도 없음)'}</p>
+                        <p className="mt-1.5 text-xs text-gray-500">{variantLabels.join(' · ') || '(수준 미지정)'}</p>
                         <p className="mt-0.5 text-[11px] text-gray-400">
                           {createdAt}
                           {tab === 'archived' && row.archivedAt && ` · 보관 ${row.archivedAt.slice(0, 10)}`}
@@ -487,7 +488,7 @@ export default function ExternalPassagesPage() {
                           <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-1.5">
                               <span className="text-sm font-medium text-gray-700">
-                                {child.variant_level ? VARIANT_LABELS[child.variant_level] : '(난이도 없음)'}
+                                {child.variant_level ? VARIANT_LABELS[child.variant_level] : '(수준 미지정)'}
                               </span>
                               <StatusBadge complete={isComplete(child)} />
                             </div>

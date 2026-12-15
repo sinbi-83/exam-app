@@ -833,7 +833,7 @@ export default function ExamDetailPage() {
                                       · 검색 일치:{' '}
                                       {row.items
                                         .filter((i) => row.matchedIds.includes(i.id))
-                                        .map((i) => (i.variant_level ? VARIANT_LABELS[i.variant_level] : '난이도 없음'))
+                                        .map((i) => (i.variant_level ? VARIANT_LABELS[i.variant_level] : '수준 미지정'))
                                         .join(', ')}
                                     </span>
                                   )}
@@ -849,7 +849,7 @@ export default function ExamDetailPage() {
                                     onClick={() => selectExtPassage(child.id)}
                                   >
                                     <p className="text-sm text-gray-700">
-                                      {child.variant_level ? VARIANT_LABELS[child.variant_level] : '(난이도 없음)'}
+                                      {child.variant_level ? VARIANT_LABELS[child.variant_level] : '(수준 미지정)'}
                                       <span className="ml-2 text-xs text-gray-400">
                                         {child.question_count + child.essay_count}문제 ·{' '}
                                         <span className={isPassageComplete(child) ? 'text-green-600' : 'text-amber-600'}>
@@ -901,7 +901,7 @@ export default function ExamDetailPage() {
                                   : 'border-gray-300 text-gray-600 hover:bg-gray-100'
                               }`}
                             >
-                              {s.variant_level ? VARIANT_LABELS[s.variant_level] : '(난이도 없음)'}
+                              {s.variant_level ? VARIANT_LABELS[s.variant_level] : '(수준 미지정)'}
                             </button>
                           ))}
                         </div>

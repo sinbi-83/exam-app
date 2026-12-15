@@ -240,7 +240,7 @@ export default function LevelTestTakePage() {
       {error && <p className="mt-3 text-center text-sm text-red-500">{error}</p>}
       {localResult && (
         <p className="mt-2 text-center text-sm text-gray-700">
-          (저장은 안 됐지만) 점수 {localResult.total}점 · 추천 반 {localResult.band}
+          (저장은 안 됐지만) 점수 {localResult.total}점 · 추천 수업 수준 {localResult.band}
         </p>
       )}
       <p className="mt-6 text-center">

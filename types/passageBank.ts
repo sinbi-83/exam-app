@@ -6,6 +6,7 @@
 // 예전(legacy) 지문에는 없을 수 있어서 optional. 새로 만드는 지문은 반드시 가진다.
 export interface PassageItemIdentity {
   qid?: string;
+  questionLevel?: import('../config/learningLevels').QuestionLevel;
 }
 
 export interface PassageMultipleChoice extends PassageItemIdentity {
@@ -63,14 +64,12 @@ export interface PassageTags {
   topic: string[]; // 주제 표현 목록
 }
 
-// 난이도 4단계 내부 값 (화면에는 한글로 표시)
+import { levelLabels, archiveLabel } from '../config/learningLevels'
 export type PassageVariantLevel = "school" | "academy" | "advanced" | "prestudy";
 
 export const VARIANT_LABELS: Record<PassageVariantLevel, string> = {
-  school: "학교형",
-  academy: "일반학원형",
-  advanced: "상위학원형",
-  prestudy: "선행형",
+  ...levelLabels,
+  prestudy: archiveLabel,
 };
 
 // 같은 주제 4단계 세트의 묶음 (passage_groups 테이블)

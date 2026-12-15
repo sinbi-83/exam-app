@@ -1,7 +1,9 @@
 'use client'
+import { levels, levelLabels } from '@/config/learningLevels'
+import { placementGuide } from '@/lib/levelTest'
 
-// 레벨테스트 결과: 총점·영역별 점수·추천 반·강점/약점·문항별 O/X.
-// 쓰기 문항은 여기서도 맞음/틀림을 고칠 수 있다 (고치면 점수·추천 반을 서버에서 다시 계산해 저장).
+// 레벨테스트 결과: 총점·영역별 점수·추천 수업 수준·강점/약점·문항별 O/X.
+// 쓰기 문항은 여기서도 맞음/틀림을 고칠 수 있다 (고치면 점수·추천 수업 수준을 서버에서 다시 계산해 저장).
 
 import { useEffect, useMemo, useState } from 'react'
 import Link from 'next/link'
@@ -39,8 +41,10 @@ export default function LevelTestResultPage() {
   if (!row) return <p className="py-20 text-center text-sm text-gray-400">결과를 찾을 수 없습니다.</p>
   if (!test) return <p className="py-20 text-center text-sm text-gray-400">이 결과의 시험지({row.test_id})를 찾을 수 없습니다.</p>
 
+  const placement = placementGuide(test.form, test.grade, row.score)
   const { strengths, weaknesses } = strengthsAndWeaknesses(row.score)
   const slug = slugOfGrade(row.grade)
+  const suggested = levels.find(k => levelLabels[k] === placement.level)
 
   async function patch(body: { overrides?: LevelTestOverrides; memo?: string; reviewed?: boolean }, done: string) {
     setBusy(true)
@@ -60,7 +64,7 @@ export default function LevelTestResultPage() {
     const next = { ...(row!.overrides ?? {}) }
     if (v === null) delete next[itemId]
     else next[itemId] = v
-    patch({ overrides: next }, '채점을 고쳤어요. 점수·추천 반이 다시 계산됐습니다.')
+    patch({ overrides: next }, '채점을 고쳤어요. 점수·추천 수업 수준이 다시 계산됐습니다.')
   }
 
   async function remove() {
@@ -119,10 +123,14 @@ export default function LevelTestResultPage() {
           <p className="text-4xl font-bold text-gray-900">{row.score.total}<span className="text-base font-normal text-gray-400"> / {row.score.max}</span></p>
         </div>
         <div className="rounded-lg border border-blue-200 bg-blue-50 p-5 md:col-span-2">
-          <p className="text-xs text-blue-600">추천 반</p>
-          <p className="text-2xl font-bold text-blue-800">{row.recommendation.band}</p>
-          <p className="mt-1 text-sm text-gray-700">{row.recommendation.summary}</p>
-          {row.recommendation.advice && <p className="mt-1 text-sm font-medium text-gray-800">👉 {row.recommendation.advice}</p>}
+          <p className="text-xs text-blue-600">추천 수업 수준</p>
+          <p className="text-2xl font-bold text-blue-800">{placement.level}</p>
+          <p className="mt-1 text-sm text-gray-700">{placement.evidence}</p><p className="mt-1 text-xs leading-5 text-slate-600">{placement.criteria}</p>
+          {suggested && <div className="mt-3 flex flex-wrap gap-4 text-sm font-semibold text-blue-800 print:hidden">
+            <Link className="underline" href={"/create/mixed?mix="+suggested}>추천 비율로 혼합 시험 만들기</Link>
+            <Link className="underline" href={"/materials/grammar-practice?mix="+suggested}>문법 학습지에 적용</Link>
+          </div>}
+
         </div>
       </div>
 

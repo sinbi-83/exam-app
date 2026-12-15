@@ -56,7 +56,7 @@ const vgScore=lib.scoreLevelTest(b,vg);check('B 어휘문법60점만으로 상�
 check('축약형·진행형 허용',lib.isItemCorrect(b.items.find(q=>q.id==='w4'),{w4:"I've been learning piano for 3 years."}));
 check('B24 배열 제거',!b.items.find(q=>q.id==='w3').prompt.includes('배열'));
 const allB=Object.fromEntries(b.items.map(q=>[q.id,q.answer]));
-for(const [manual,expected] of [[{w1:4,w2:4,w3:0,w4:0},'추가 확인 필요'],[{w1:4,w2:0,w3:2,w4:2},'선행형 후보'],[{w1:4,w2:0,w3:1,w4:3},'추가 확인 필요']]){
+for(const [manual,expected] of [[{w1:4,w2:4,w3:0,w4:0},'추가 확인 필요'],[{w1:4,w2:0,w3:2,w4:2},'고급 · 선행 검토 후보'],[{w1:4,w2:0,w3:1,w4:3},'추가 확인 필요']]){
  const s=lib.scoreLevelTest(b,allB,manual);check('B 영작 수행 조건 '+JSON.stringify(manual),lib.recommendLevel('B',s.percent,'중2',s).band===expected);
 }
 const lowReading={...allB};for(const q of b.items.filter(q=>q.section==='reading').slice(3))delete lowReading[q.id];

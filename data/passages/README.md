@@ -41,7 +41,11 @@
   (이미 있는 qid는 절대 바뀌지 않음). qid는 문제를 수정·삭제·순서변경해도 그 문제의 사용이력을 이어주는 ID입니다.
   - ⚠️ 이미 DB에 저장된 지문의 파일에는 실행하지 않습니다 (DB 쪽 qid와 달라짐).
 - 지문 단어장: `"wordbook": [{ "word", "surface", "pos", "meaning", "sentence" }, …]` 칸에 🔵 단어 전부를 넣으면 저장 때 단어장도 같이 저장됩니다
-  (형식: `data/wordbooks/README.md`). 4단계 세트 content 파일은 난이도마다 `wordbook` 이 있어야 검사를 통과합니다.
+  (형식: `data/wordbooks/README.md`). 수준별 세트 content 파일은 지문 수준마다 `wordbook` 이 있어야 검사를 통과합니다.
 - 저장: `npm run add-passage -- data/passages/파일이름.json`
-- 4단계 세트 content 파일도 같습니다: `npm run assign-qids -- data/passage-sets/파일이름.content.json`
+- 수준별 세트 content 파일도 같습니다: `npm run assign-qids -- data/passage-sets/파일이름.content.json`
   → `check-passage-questions` → `add-passage-set-questions`
+
+## 2026-12-15 출제 기준
+
+신규 묶음은 school(기초), academy(중급), advanced(고급) 세 지문이다. 기존 prestudy는 선행 자료로 보존한다. 각 지문은 문제 20개와 서술형 5개, 단어장으로 구성한다. 모든 새 문제와 서술형 객체에 questionLevel 값으로 기본, 응용, 심화 중 하나를 넣는다. 학생용에는 노출하지 않는다. 지문 수준에서 문항 난이도를 추정하지 않는다. 구형 자료의 누락 필드는 검수 전까지 미지정으로 둔다.

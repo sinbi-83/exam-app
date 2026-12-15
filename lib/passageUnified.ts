@@ -35,13 +35,13 @@ export function gradeSortKey(grade: string | null): number {
 }
 
 // ── 난이도: 통합 눈금 1~4 ──
-// 1 기초 / 2 표준 / 3 심화 / 4 선행
+// 지문 수준 1~3. 4는 과거 선행 자료를 찾는 키로만 사용한다.
 //   외부지문 4단계: 학교형 → 1, 일반학원형 → 2, 상위학원형 → 3, 선행형 → 4
 //   AI 문항 난이도(1~5 척도 숫자 2~4): beginner(2) → 1, intermediate(3) → 2, advanced(4) → 3  (AI 에는 선행 단계가 없다)
 //   AI 세트는 문항별 난이도가 섞여 있으므로, 가장 많은 난이도를 세트 난이도로 본다 (같은 수면 높은 쪽).
 export type UnifiedDifficulty = 1 | 2 | 3 | 4
 
-export const UNIFIED_DIFFICULTY_LABELS: Record<UnifiedDifficulty, string> = { 1: '기초', 2: '표준', 3: '심화', 4: '선행' }
+export const UNIFIED_DIFFICULTY_LABELS: Record<UnifiedDifficulty, string> = { 1: '기초', 2: '중급', 3: '고급', 4: '기존 선행 자료 · 수준 미확정' }
 
 export const EXTERNAL_LEVEL_TO_UNIFIED: Record<string, UnifiedDifficulty> = { school: 1, academy: 2, advanced: 3, prestudy: 4 }
 
@@ -131,7 +131,7 @@ export interface ExternalPassageLike {
 }
 
 const AI_RAW_LABEL: Record<UnifiedDifficulty, string> = { 1: 'beginner', 2: 'intermediate', 3: 'advanced', 4: '-' }
-const VARIANT_RAW_LABEL: Record<string, string> = { school: '학교형', academy: '일반학원형', advanced: '상위학원형', prestudy: '선행형' }
+const VARIANT_RAW_LABEL: Record<string, string> = Object.fromEntries(Object.entries(EXTERNAL_LEVEL_TO_UNIFIED).map(([key, rank]) => [key, UNIFIED_DIFFICULTY_LABELS[rank]]))
 
 export function aiSetToRow(s: AiSetLike): UnifiedPassageRow {
   const lists = [s.questions, s.summary_questions, s.reading_questions, s.essay_questions].map((l) => (Array.isArray(l) ? l : []))

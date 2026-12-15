@@ -117,7 +117,7 @@ export default function WordbooksPage() {
                   </span>
                   <span className="font-medium text-gray-800">{head.title}</span>
                   {head.topic && <span className="text-xs text-gray-400">{head.topic}</span>}
-                  {row.kind === 'group' && <span className="text-[11px] text-gray-400">4단계 세트</span>}
+                  {row.kind === 'group' && <span className="text-[11px] text-gray-400">수준별 지문 묶음</span>}
                 </div>
                 {row.kind === 'single' ? (
                   <WordbookLink item={row.item} saved={saved.get(row.item.id)} label="단어장 열기" />
