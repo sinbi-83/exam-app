@@ -108,14 +108,14 @@ function buildBlocks(
     gapMm: 5,
     node: (
       <div className="border-b-2 border-gray-800 pb-3">
-        <div className="flex items-end justify-between">
-          <div>
+        <div className="flex items-end justify-between gap-3">
+          <div className="min-w-0 [overflow-wrap:anywhere]">
             <p className="text-xs text-gray-500">보스턴S영어</p>
-            <h1 className="text-2xl font-bold text-gray-900">{record.title}</h1>
+            <h1 className="text-balance text-2xl font-bold text-gray-900">{record.title}</h1>
           </div>
           <div className="text-right text-xs text-gray-500">
-            <p>출력일: {today}</p>
-            <p>{record.level} · {record.topic}</p>
+            <p className="whitespace-nowrap">출력일: {today}</p>
+            <p className="[overflow-wrap:anywhere]">{record.level} · {record.topic}</p>
           </div>
         </div>
         <div className="mt-3 grid grid-cols-3 gap-4 text-sm">
