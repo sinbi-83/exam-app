@@ -312,9 +312,37 @@
   margin-top: 3px;
 }
 .card-meta {
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
   font-size: 11px;
   color: #64748b;
   margin: 10px 0;
+}
+.card-name-line {
+  width: 52mm;
+  height: 7mm;
+  margin-right: 8px;
+  border-bottom: 1px solid #748399;
+}
+.card-fill-row,
+.card-fill-end {
+  display: flex;
+  align-items: baseline;
+}
+.card-fill-row {
+  margin: 2mm 0;
+  gap: 0.35em;
+}
+.card-fill-end {
+  flex: 1;
+  gap: 0.15em;
+}
+.card-fill-blank {
+  flex: 1;
+  min-width: 16mm;
+  height: 10mm;
+  border-bottom: 1px solid currentColor;
 }
 .card-prompt {
   font-size: 15px;

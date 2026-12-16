@@ -9,6 +9,30 @@ import {
 } from "@/lib/learningCards";
 import LearningSetSave from "@/app/components/LearningSetSave";
 const pool = learningCardPool();
+const blankPattern = /_{3,}/;
+
+function CardPrompt({ prompt }: { prompt: string }) {
+  return (
+    <div className="card-prompt">
+      {prompt.split("\n").map((line, i) => {
+        if (!blankPattern.test(line)) return <p key={i}>{line}</p>;
+        return (
+          <p className="card-fill-row" key={i}>
+            {line.split(blankPattern).map((part, j) =>
+              j === 0 ? part.trim() : (
+                <span className="card-fill-end" key={j}>
+                  <span className="card-fill-blank" aria-label="빈칸 답란" />
+                  {part.trim()}
+                </span>
+              ),
+            )}
+          </p>
+        );
+      })}
+    </div>
+  );
+}
+
 export default function ActivityCards() {
   const [topic, setTopic] = useState("간접의문문"),
     [use, setUse] = useState<CardUse>("lesson"),
@@ -178,10 +202,10 @@ export default function ActivityCards() {
                         </div>
                       </header>
                       <p className="card-meta">
-                        이름 __________　
-                        {use === "lesson" ? q.topic : "누적 복습"}
+                        이름 <span className="card-name-line" aria-hidden="true" />
+                        <span>{use === "lesson" ? q.topic : "누적 복습"}</span>
                       </p>
-                      <p className="card-prompt">{q.prompt}</p>
+                      <CardPrompt prompt={q.prompt} />
                       {q.hint && <p className="card-hint">단서: {q.hint}</p>}
                       {teacher ? (
                         <div className="card-key">
@@ -189,7 +213,7 @@ export default function ActivityCards() {
                           <p>{q.explanation}</p>
                           <p>{q.rubric}</p>
                         </div>
-                      ) : (
+                      ) : blankPattern.test(q.prompt) ? null : (
                         <div
                           className="card-answer-lines"
                           aria-label="손글씨 답란"
