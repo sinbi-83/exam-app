@@ -4,6 +4,7 @@ import {
   grammarReviewKey,
   grammarGoals,
 } from "./grammarWorksheet";
+import type { QuestionLevel } from "../config/learningLevels";
 import { englishWordCount } from "./answerConditions";
 import teacherApprovals from "../config/grammarReviewApprovals.json";
 // Teacher-reviewed source items keep their provenance; newly authored cards need review.
@@ -22,6 +23,7 @@ export type CardItem = {
   source: string;
   uses?:CardUse[];
   targetWords?: number;
+  questionLevel?: QuestionLevel;
 };
 export const wordCount = englishWordCount;
 export const cardDimensions = { width: 148.5, height: 105 } as const;
@@ -46,66 +48,80 @@ export function cardVersionKey(q: CardItem) {
     q.targetWords,
     q.explanation,
     q.uses,
+    ...(q.questionLevel ? [q.questionLevel] : []),
   ]);
 }
 export const indirectCards: CardItem[] = [
   {
     id: "indirect-1",
-    version: 1,
+    version: 2,
     topic: "간접의문문",
-    prompt: "그녀가 어디에 사는지 아니?\nDo you know where __________?",
-    hint: "she / live · 필요하면 형태를 바꾸세요.",
-    answer: "she lives",
-    accepted: ["she lives", "Do you know where she lives?"],
-    explanation: "간접의문문은 where 뒤에 주어 she와 동사 lives를 놓습니다.",
-    rubric: "빈칸의 she와 lives를 확인합니다. 전체 문장으로 써도 인정합니다.",
+    questionLevel: "기본",
+    prompt: "그녀가 무엇을 좋아하는지 아니? (빈칸 2단어)\nDo you know what __________?",
+    hint: "she / like · 필요하면 형태를 바꾸세요.",
+    answer: "she likes",
+    accepted: [
+      "she likes",
+      "Do you know what she likes?",
+    ],
+    explanation: "what 뒤에 주어 she를 먼저 쓰고 like에 s를 붙입니다.",
+    rubric: "she likes의 어순과 동사 형태를 확인합니다. 완성 문장도 인정합니다.",
+    targetWords: 2,
     reviewed: false,
     source: "신규 시범 카드",
   },
   {
     id: "indirect-2",
-    version: 1,
+    version: 2,
     topic: "간접의문문",
-    prompt: "그가 몇 시에 일어나는지 아니?\nDo you know what time __________?",
+    questionLevel: "응용",
+    prompt: "그가 몇 시에 일어나는지 아니? (빈칸 5단어)\nDo you know __________?",
     hint: "he / get up · 필요하면 형태를 바꾸세요.",
-    answer: "he gets up",
-    accepted: ["he gets up", "Do you know what time he gets up?"],
-    explanation:
-      "what time 뒤에 he gets up을 씁니다. 직접의문문의 does는 남기지 않습니다.",
-    rubric: "he gets up의 어순과 3인칭 단수형 gets를 확인합니다.",
+    answer: "what time he gets up",
+    accepted: [
+      "what time he gets up",
+      "Do you know what time he gets up?",
+    ],
+    explanation: "‘몇 시에’를 뜻하는 what time 뒤에 he gets up을 씁니다.",
+    rubric: "시간을 묻는 표현, 주어와 동사의 순서, gets의 형태를 확인합니다. 완성 문장도 인정합니다.",
+    targetWords: 5,
     reviewed: false,
     source: "신규 시범 카드",
   },
   {
     id: "indirect-3",
-    version: 1,
+    version: 2,
     topic: "간접의문문",
-    prompt: "“미나가 어디에 사는지 아니?”를 영어 한 문장으로 쓰세요.",
+    questionLevel: "응용",
+    prompt: "미나(Mina)가 어디에 사는지 아니? (빈칸 3단어)\nDo you know __________?",
     hint: "",
-    answer: "Do you know where Mina lives?",
-    accepted: ["Do you know where Mina lives?"],
-    explanation: "Do you know 뒤에 where Mina lives를 연결합니다.",
-    rubric:
-      "앞선 카드의 답은 가리고 작성하게 합니다. Do you know + where + Mina lives의 연결을 확인합니다. Mina의 대문자와 물음표는 별도로 지도합니다.",
+    answer: "where Mina lives",
+    accepted: [
+      "where Mina lives",
+      "Do you know where Mina lives?",
+    ],
+    explanation: "where 뒤에는 does를 넣지 않고 주어 Mina와 동사 lives를 차례로 씁니다.",
+    rubric: "where 선택, Mina lives의 어순, lives의 형태를 따로 확인합니다. 완성 문장도 인정합니다.",
+    targetWords: 3,
     reviewed: false,
     source: "신규 시범 카드",
   },
   {
     id: "indirect-4",
-    version: 1,
+    version: 2,
     topic: "간접의문문",
-    prompt:
-      "처음 간 도서관의 문 여는 시간을 물어보려고 합니다.\n“도서관이 몇 시에 문을 여는지 알려주실 수 있나요?”를 영어로 쓰세요.\n조건: Can you tell me로 시작하세요.",
-    hint: "library: 도서관 / open: 문을 열다",
+    questionLevel: "심화",
+    prompt: "“도서관이 몇 시에 문을 여는지 알려 주실 수 있나요?”\n영어 한 문장으로 쓰세요. (9단어, 문장부호 제외)",
+    hint: "",
     answer: "Can you tell me what time the library opens?",
     accepted: [
       "Can you tell me what time the library opens?",
-      "Can you tell me at what time the library opens?",
+      "Could you tell me what time the library opens?",
+      "Would you tell me what time the library opens?",
     ],
-    explanation:
-      "상황을 시간 질문으로 해석하고 what time + the library opens를 연결합니다.",
-    rubric:
-      "Can you tell me 시작 조건, 시간 질문, 주어+동사 어순을 확인합니다. at what time도 인정합니다. 교사가 다른 자연스러운 답도 의미·구조로 검토합니다.",
+    explanation: "정중하게 묻는 말에 what time과 the library opens를 이어 씁니다.",
+    rubric: "요청 표현, 주어와 동사의 순서, opens를 확인합니다. 다른 자연스러운 답도 검토하고 9단어 조건은 따로 확인합니다.",
+    targetWords: 9,
     reviewed: false,
     source: "신규 시범 카드",
   },

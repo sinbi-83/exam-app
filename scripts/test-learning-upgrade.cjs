@@ -9,6 +9,14 @@ for(let total=1;total<=20;total++)for(let count=0;count<=total;count++){for(cons
 assert.throws(()=>c.composeTraining(20,true,5,['negative']));passed++;assert.throws(()=>c.composeTraining(21,true,3,c.conditionKinds));passed++;
 for(const q of c.conditionPool)for(const v of [q.base,q.condition]){check(q.id+' 정답 개수 일관',v.options.length?v.options.length===5&&v.correct.length>0&&v.correct.every(i=>i>=0&&i<5):!!v.answer.trim());if(v.targetWords)check(q.id+' 모범답안 단어수',cards.wordCount(v.answer)===v.targetWords);if(v.required)check(q.id+' 필수단어 존재',v.required.every(w=>v.answer.toLowerCase().includes(w.toLowerCase())))}
 const multi=c.composeTraining(1,true,1,['multiple'])[0];check('일부 정답을 부주의로 단정하지 않음',c.observeAnswer(multi,[multi.correct[0]],'').includes('정답 일부 선택')&&!c.observeAnswer(multi,[multi.correct[0]],'').includes('부주의'));
+assert.deepEqual(cards.indirectCards.map(q=>q.questionLevel),['기본','응용','응용','심화']);
+for(const [i,q] of cards.indirectCards.entries()){
+  check('간접의문문 빈칸 3장과 독립 영작 1장', /_{3,}/.test(q.prompt)===(i<3));
+  check('뒤 두 장에는 어휘 단서 없음',i<2||!q.hint);
+  check('단어 수 조건과 모범답안 일치',q.prompt.includes(q.targetWords+'단어')&&cards.wordCount(q.answer)===q.targetWords);
+  if(i<3)check('빈칸 완성 문장 허용',q.accepted.includes(q.prompt.split('\n')[1].replace(/_{3,}/,q.answer)));
+  else check('통문장 허용답 단어 수 일치',q.accepted.every(a=>cards.wordCount(a)===q.targetWords));
+}
 for(const q of cards.learningCardPool()){check('카드 허용답 포함',q.accepted.includes(q.answer));check('해설 변경은 재검수 지문 변경',cards.cardVersionKey({...q,explanation:q.explanation+' changed'})!==cards.cardVersionKey(q));const mutated={...q,answer:q.answer+' changed'};check('답 변경은 버전 지문 변경',cards.cardVersionKey(mutated)!==cards.cardVersionKey(q));if(q.topic==='간접의문문')check('새 문항 자동 검수 금지',!q.reviewed)}
 check('누적 복습 문법명 노출 배제',cards.cardsForUse('review').every(q=>!/to부정사|동명사|간접의문문/.test(q.prompt)));check('누적 복습 여러 문법 지원',new Set(cards.cardsForUse('review').map(q=>q.topic)).size>=2);
 check('화면 도움말 가장 구체적인 경로',guides.guideForPath('/create/condition-training').id==='conditions');check('학생 학습 상세 도움말',guides.guideForPath('/students/any').id==='students');
@@ -18,6 +26,8 @@ f=fake({authenticated:false});db=f.fake;r=await api.POST({json:async()=>input});
 f=fake();db=f.fake;r=await api.POST({json:async()=>({...input,reviewed:false})});check('교사 확인 전 저장 거절',r.status===400&&f.calls.length===0);
 f=fake({student:false});db=f.fake;r=await api.POST({json:async()=>({...input,studentId:'other-owner-student'})});check('다른 소유자 학생 배정 차단',r.status===403&&f.calls.length===0);
 f=fake({failQuestions:true});db=f.fake;r=await api.POST({json:async()=>input});check('실패시 생성 시험 정리',r.status===500&&f.calls.some(x=>x.table==='exams'&&x.mode==='delete'));
-f=fake();db=f.fake;r=await api.POST({json:async()=>({source:'cards',title:'가상 카드',reviewed:true,ids:['indirect-1']})});check('카드 스냅샷 허용답·기준 보존',r.status===200&&f.calls.find(x=>x.table==='exam_questions'&&x.mode==='insert').values[0].question_data.accepted_answers.length===2);
+f=fake();db=f.fake;r=await api.POST({json:async()=>({source:'cards',title:'가상 카드',reviewed:true,ids:cards.indirectCards.map(q=>q.id)})});check('카드 스냅샷 허용답·기준 보존',r.status===200&&f.calls.find(x=>x.table==='exam_questions'&&x.mode==='insert').values[0].question_data.accepted_answers.length===2);
+const savedCards=f.calls.find(x=>x.table==='exam_questions'&&x.mode==='insert').values.map(x=>x.question_data);
+assert.deepEqual(savedCards.map(q=>[q.questionLevel,q.target_words,q.source_version,q.answer]),cards.indirectCards.map(q=>[q.questionLevel,q.targetWords,q.version,q.answer]));
 f=fake();db=f.fake;r=await pref.PUT({json:async()=>({enabled:false,seenVersion:1})});check('교사별 안내 저장 구조',r.status===200&&f.state.metadata.data.bostons_guide.enabled===false);r=await pref.PUT({json:async()=>({enabled:'false',seenVersion:-1})});check('안내 잘못된 설정 거절',r.status===400);
 console.log(JSON.stringify({passed,conditionFixtures:c.conditionPool.length,cardPool:cards.learningCardPool().length,scope:'local fixtures, server validation, permissions, versions, dimensions, word count; no production data'}))})().catch(e=>{console.error(e);process.exitCode=1});

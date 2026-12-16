@@ -60,7 +60,7 @@ export default function ActivityCards() {
     <div className="learning-page cards-page">
       <div className="no-print">
         <header className="learning-heading">
-          <p className="portal-eyebrow">수업 자료 · 중1~2 첫 시범</p>
+          <p className="portal-eyebrow">수업 자료 · {topic === "간접의문문" ? "중2 간접의문문" : "중1~2 첫 시범"}</p>
           <h1>영작 활동 카드</h1>
           <p>
             단서 있는 쓰기에서 직접 영작으로. 사용 목적과 실제 검수 상태를
@@ -100,7 +100,10 @@ export default function ActivityCards() {
             </label>
           </div>
           <p className="learning-notice">
-            간접의문문4장과 새 누적 복습2장은 검수 대기입니다. 기존 승인 원문은 내용 지문과 대조해 재사용합니다. 누적 복습에서는 문법명이 직접 적힌 원문을 제외하며, 여러 문법을 함께 고를 수 있습니다. 인쇄된 어휘·문장 단서는 별도로 확인하세요.
+            {topic === "간접의문문"
+              ? "기본 1장 · 응용 2장 · 심화 1장입니다. 앞의 세 장은 빈칸에 쓰고, 마지막 장은 한 문장을 직접 씁니다. 앞 카드가 힌트가 되지 않도록 한 장씩 건네주세요."
+              : "기존 승인 원문과 검수 대기 문항을 구분해 확인하세요."}
+            {use === "review" && " 누적 복습에서는 학생용 문법명을 숨깁니다. 인쇄된 단서는 따로 확인하세요."}
           </p>
           <div className="learning-selection">
             {pool
@@ -120,7 +123,7 @@ export default function ActivityCards() {
                     }}
                   />
                   <span>
-                    {q.id} · {q.reviewed ? "기존 승인 원문" : "검수 대기"}
+                    {q.questionLevel ? q.questionLevel + " · " : ""}{q.id} · {q.reviewed ? "기존 승인 원문" : "검수 대기"}
                     <small>{q.prompt.split("\n")[0]}</small>
                   </span>
                 </label>
@@ -131,7 +134,7 @@ export default function ActivityCards() {
             {questions.map((q) => (
               <article className="learning-answer" key={q.id}>
                 <b>
-                  {q.id} · {q.answer}
+                  {q.questionLevel ? q.questionLevel + " · " : ""}{q.id} · {q.answer}
                 </b>
                 <p>답안 단어 수: {wordCount(q.answer)}단어 · 문장부호 제외</p>
                 <p>{q.explanation}</p>
@@ -197,7 +200,7 @@ export default function ActivityCards() {
                           <b>{BRAND.name}</b>
                           <small>
                             {title} · {i * 4 + j + 1}
-                            {teacher ? " · 교사용" : ""}
+                            {teacher ? " · 교사용" + (q.questionLevel ? " · " + q.questionLevel : "") : ""}
                           </small>
                         </div>
                       </header>

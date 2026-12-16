@@ -58,6 +58,8 @@ export async function POST(request: NextRequest) {
           rubric: q.rubric,
           options: [],
           source: "learning_card",
+          questionLevel: q.questionLevel,
+          target_words: q.targetWords,
           source_question_id: q.id,
           source_version: q.version,
           activity_use:cardUse,

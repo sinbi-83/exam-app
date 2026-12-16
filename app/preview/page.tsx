@@ -207,15 +207,15 @@ export default function Preview() {
           <section className="learning-panel">
             <h2>시범 카드 4장 확인</h2>
             <p>
-              앞 2장은 단서가 있고, 3번째는 전체 문장 쓰기, 4번째는 상황
-              변경입니다. 신규 시범 문항이므로 실제 사용 전 검수해야 합니다.
+              기본 1장, 응용 2장, 심화 1장입니다. 1~3번은 빈칸을 채우고 4번은 한 문장을 직접 씁니다. 신규 시범 문항이므로 실제 사용 전 검수해야 합니다.
             </p>
             <div className="learning-list">
               {indirectCards.map((q, i) => (
                 <article key={q.id}>
                   <b>
-                    {i + 1}. {q.prompt.split("\n")[0]}
+                    {i + 1}. {q.questionLevel} · {q.prompt.split("\n")[0]}
                   </b>
+                  {q.prompt.split("\n").slice(1).map((line) => <p key={line}>{line}</p>)}
                   <p>{q.hint || "추가 단서 없음"}</p>
                   <details>
                     <summary>정답·허용답·기준</summary>
